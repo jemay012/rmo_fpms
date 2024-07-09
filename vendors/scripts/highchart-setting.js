@@ -293,7 +293,7 @@ Highcharts.chart('chart6', {
 		}
 	},
 	title: {
-		text: 'Contents of Highsoft\'s weekly fruit delivery'
+		text: 'Research Published yearly'
 	},
 	subtitle: {
 		text: '3D donut in Highcharts'
@@ -305,17 +305,17 @@ Highcharts.chart('chart6', {
 		}
 	},
 	series: [{
-		name: 'Delivered amount',
+		name: 'Research Published',
 		data: [
-		['Bananas', 8],
-		['Kiwi', 3],
-		['Mixed nuts', 1],
-		['Oranges', 6],
-		['Apples', 8],
-		['Pears', 4],
-		['Clementines', 4],
-		['Reddish (bag)', 1],
-		['Grapes (bunch)', 1]
+		['2024', 8],
+		['2023', 3],
+		['2022', 1],
+		['2021', 6],
+		['2020', 8],
+		['2019', 4],
+		['2018', 4],
+		['2017', 1],
+		['2016', 1]
 		]
 	}]
 });

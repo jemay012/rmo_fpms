@@ -270,7 +270,7 @@
 							<span class="user-icon">
 								<img src="vendors/images/photo1.jpg" alt="" />
 							</span>
-							<span class="user-name">Adminstrator</span>
+							<span class="user-name">Administrator</span>
 						</a>
 						<div
 							class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list"
@@ -495,14 +495,14 @@
 						<div class="card-box height-100-p widget-style3">
 							<div class="d-flex flex-wrap">
 								<div class="widget-data">
-									<div class="weight-700 font-24 text-dark">124,551</div>
+									<div class="weight-700 font-24 text-dark">1,000</div>
 									<div class="font-14 text-secondary weight-500">
 										Active Research
 									</div>
 								</div>
 								<div class="widget-icon">
 									<div class="icon" data-color="#ff5b5b">
-										<span class="icon-copy ti-heart"></span>
+									<i class="icon-copy bi bi-book"></i>
 									</div>
 								</div>
 							</div>
@@ -512,17 +512,14 @@
 						<div class="card-box height-100-p widget-style3">
 							<div class="d-flex flex-wrap">
 								<div class="widget-data">
-									<div class="weight-700 font-24 text-dark">400+</div>
+									<div class="weight-700 font-24 text-dark">213</div>
 									<div class="font-14 text-secondary weight-500">
 										Inactive Research
 									</div>
 								</div>
 								<div class="widget-icon">
 									<div class="icon">
-										<i
-											class="icon-copy fa fa-stethoscope"
-											aria-hidden="true"
-										></i>
+									<i class="icon-copy bi bi-book"></i>
 									</div>
 								</div>
 							</div>
@@ -532,24 +529,25 @@
 						<div class="card-box height-100-p widget-style3">
 							<div class="d-flex flex-wrap">
 								<div class="widget-data">
-									<div class="weight-700 font-24 text-dark">0</div>
-									<div class="font-14 text-secondary weight-500">Pending</div>
+									<div class="weight-700 font-24 text-dark">1,213</div>
+									<div class="font-14 text-secondary weight-500">Published Research</div>
 								</div>
 								<div class="widget-icon">
 									<div class="icon" data-color="#09cc06">
-										<i class="icon-copy fa fa-money" aria-hidden="true"></i>
+									<i class="icon-copy bi bi-book"></i>
 									</div>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
+				
 
-				<div class="title pb-20 pt-20">
+				<div class="title pb-20 pt-20 d-none">
 					<h2 class="h3 mb-0">Quick Start</h2>
 				</div>
 
-				<div class="row">
+				<div class="row d-none">
 					<div class="col-md-4 mb-20">
 						<a href="#" class="card-box d-block mx-auto pd-20 text-secondary">
 							<div class="img pb-30">
@@ -591,14 +589,14 @@
 					</div>
 				</div>
 
-				<div class="row pb-10 d-none">
+				<div class="row pb-10 ">
 					<div class="col-md-8 mb-20">
 						<div class="card-box height-100-p pd-20">
 							<div
 								class="d-flex flex-wrap justify-content-between align-items-center pb-0 pb-md-3"
 							>
 								<div class="h5 mb-md-0">Hospital Activities</div>
-								<div class="form-group mb-md-0">
+								<div class="form-group mb-md-0 d-none">
 									<select class="form-control form-control-sm selectpicker">
 										<option value="">Last Week</option>
 										<option value="">Last Month</option>
@@ -621,14 +619,14 @@
 									<!-- <i class="icon-copy fa fa-stethoscope" aria-hidden="true"></i> -->
 								</div>
 								<div class="font-14 text-right">
-									<div><i class="icon-copy ion-arrow-up-c"></i> 2.69%</div>
+									<div><i class="icon-copy ion-arrow-up-c"></i> 55</div>
 									<div class="font-12">Since last month</div>
 								</div>
 							</div>
 							<div class="d-flex justify-content-between align-items-end">
 								<div class="text-white">
-									<div class="font-14">Appointment</div>
-									<div class="font-24 weight-500">1865</div>
+									<div class="font-14">Pending Registration</div>
+									<div class="font-24 weight-500">23</div>
 								</div>
 								<div class="max-width-150">
 									<div id="appointment-chart"></div>
@@ -638,16 +636,20 @@
 						<div class="card-box min-height-200px pd-20" data-bgcolor="#265ed7">
 							<div class="d-flex justify-content-between pb-20 text-white">
 								<div class="icon h1 text-white">
-									<i class="fa fa-stethoscope" aria-hidden="true"></i>
+								<div class="widget-icon">
+									<div class="icon" data-color="#ff5b5b">
+									<i class="icon-copy bi bi-book"></i>
+									</div>
+								</div>
 								</div>
 								<div class="font-14 text-right">
-									<div><i class="icon-copy ion-arrow-down-c"></i> 3.69%</div>
+									<div><i class="icon-copy ion-arrow-down-c"></i> 77</div>
 									<div class="font-12">Since last month</div>
 								</div>
 							</div>
 							<div class="d-flex justify-content-between align-items-end">
 								<div class="text-white">
-									<div class="font-14">Surgery</div>
+									<div class="font-14">Newly Inserted Research</div>
 									<div class="font-24 weight-500">250</div>
 								</div>
 								<div class="max-width-150">
@@ -872,11 +874,11 @@
 						<thead>
 							<tr>
 								<th class="table-plus">Name</th>
+								<th>Total Published Article</th>
+								<th>Education</th>
 								<th>Test</th>
-								<th>Test</th>
-								<th>Test</th>
-								<th>Test</th>
-								<th>Updated info</th>
+								<th>Account Created</th>
+								<th>Verified(?)</th>
 								<th class="datatable-nosort">Actions</th>
 							</tr>
 						</thead>
@@ -898,7 +900,7 @@
 										</div>
 									</div>
 								</td>
-								<td>Female</td>
+								<td>23</td>
 								<td>45 kg</td>
 								<td>Dr. Callie Reed</td>
 								<td>19 Oct 2020</td>
@@ -907,7 +909,7 @@
 										class="badge badge-pill"
 										data-bgcolor="#e7ebf5"
 										data-color="#265ed7"
-										>Typhoid</span
+										>Account Verified</span
 									>
 								</td>
 								<td>
@@ -938,7 +940,7 @@
 										</div>
 									</div>
 								</td>
-								<td>Male</td>
+								<td>11</td>
 								<td>76 kg</td>
 								<td>Dr. Ren Delan</td>
 								<td>22 Jul 2020</td>
@@ -947,7 +949,7 @@
 										class="badge badge-pill"
 										data-bgcolor="#e7ebf5"
 										data-color="#265ed7"
-										>Dengue</span
+										>Account Verified</span
 									>
 								</td>
 								<td>
@@ -978,7 +980,7 @@
 										</div>
 									</div>
 								</td>
-								<td>Male</td>
+								<td>2</td>
 								<td>90 kg</td>
 								<td>Dr. Allen Hannagan</td>
 								<td>15 Nov 2020</td>
@@ -987,7 +989,7 @@
 										class="badge badge-pill"
 										data-bgcolor="#e7ebf5"
 										data-color="#265ed7"
-										>Infection</span
+										>Account Verified</span
 									>
 								</td>
 								<td>
@@ -1018,7 +1020,7 @@
 										</div>
 									</div>
 								</td>
-								<td>Female</td>
+								<td>3</td>
 								<td>45 kg</td>
 								<td>Dr. Garrett Kincy</td>
 								<td>08 Oct 2020</td>
@@ -1027,7 +1029,7 @@
 										class="badge badge-pill"
 										data-bgcolor="#e7ebf5"
 										data-color="#265ed7"
-										>Covid 19</span
+										>Account Verified</span
 									>
 								</td>
 								<td>
@@ -1058,7 +1060,7 @@
 										</div>
 									</div>
 								</td>
-								<td>Male</td>
+								<td>8</td>
 								<td>76 kg</td>
 								<td>Dr. Maxwell Soltes</td>
 								<td>12 Dec 2020</td>
@@ -1067,7 +1069,7 @@
 										class="badge badge-pill"
 										data-bgcolor="#e7ebf5"
 										data-color="#265ed7"
-										>Asthma</span
+										>Account Verified</span
 									>
 								</td>
 								<td>
@@ -1098,7 +1100,7 @@
 										</div>
 									</div>
 								</td>
-								<td>Male</td>
+								<td>4</td>
 								<td>60 kg</td>
 								<td>Dr. Sebastian Tandon</td>
 								<td>30 Oct 2020</td>
@@ -1107,7 +1109,7 @@
 										class="badge badge-pill"
 										data-bgcolor="#e7ebf5"
 										data-color="#265ed7"
-										>Diabetes</span
+										>Account Verified</span
 									>
 								</td>
 								<td>
@@ -1138,7 +1140,7 @@
 										</div>
 									</div>
 								</td>
-								<td>Male</td>
+								<td>7</td>
 								<td>80 kg</td>
 								<td>Dr. Sebastian Tandon</td>
 								<td>15 Jun 2020</td>
@@ -1147,7 +1149,7 @@
 										class="badge badge-pill"
 										data-bgcolor="#e7ebf5"
 										data-color="#265ed7"
-										>Diabetes</span
+										>Account Verified</span
 									>
 								</td>
 								<td>
@@ -1178,7 +1180,7 @@
 										</div>
 									</div>
 								</td>
-								<td>Male</td>
+								<td>1</td>
 								<td>76 kg</td>
 								<td>Dr. Ren Delan</td>
 								<td>22 Jul 2020</td>
@@ -1187,7 +1189,7 @@
 										class="badge badge-pill"
 										data-bgcolor="#e7ebf5"
 										data-color="#265ed7"
-										>Dengue</span
+										>Account Verified</span
 									>
 								</td>
 								<td>
@@ -1208,10 +1210,7 @@
 
 
 				<div class="footer-wrap pd-20 mb-20 mt-10 card-box d-none">
-					DeskApp - Bootstrap 4 Admin Template By
-					<a href="https://github.com/dropways" target="_blank"
-						>Ankit Hingarajiya</a
-					>
+						Faculty Profile Management System 2024
 				</div>
 
 				<div class="row mt-2">
