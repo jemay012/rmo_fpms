@@ -169,7 +169,7 @@
 				</div>
 			</div>
 			<div class="header-right">
-				<div class="dashboard-setting user-notification">
+				<div class="dashboard-setting user-notification d-none">
 					<div class="dropdown">
 						<a
 							class="dropdown-toggle no-arrow"
@@ -180,7 +180,7 @@
 						</a>
 					</div>
 				</div>
-				<div class="user-notification">
+				<div class="user-notification d-none">
 					<div class="dropdown">
 						<a
 							class="dropdown-toggle no-arrow"
@@ -275,10 +275,10 @@
 						<div
 							class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list"
 						>
-							<a class="dropdown-item" href="profile.html"
+							<a class="dropdown-item d-none" href="profile.html"
 								><i class="dw dw-user1"></i> Profile</a
 							>
-							<a class="dropdown-item" href="profile.html"
+							<a class="dropdown-item d-none" href="profile.html"
 								><i class="dw dw-settings2"></i> Setting</a
 							>
 							<a class="dropdown-item" href="faq.html"
@@ -463,6 +463,7 @@
 				</div>
 			</div>
 		</div>
+
 <?php require 'includes/sidebar.php' ?>
 
 		<div class="mobile-menu-overlay"></div>
@@ -595,7 +596,7 @@
 							<div
 								class="d-flex flex-wrap justify-content-between align-items-center pb-0 pb-md-3"
 							>
-								<div class="h5 mb-md-0">Hospital Activities</div>
+								<div class="h5 mb-md-0">Activities</div>
 								<div class="form-group mb-md-0 d-none">
 									<select class="form-control form-control-sm selectpicker">
 										<option value="">Last Week</option>
@@ -870,25 +871,25 @@
 
 				<div class="card-box pb-10">
 					<div class="h5 pd-20 mb-0">List of Faculty</div>
-					<table class="data-table table nowrap">
+					<table class="	data-table table stripe hover nowrap">
 						<thead>
 							<tr>
 								<th class="table-plus">Name</th>
 								<th>Total Published Article</th>
 								<th>Education</th>
-								<th>Test</th>
+								<th>Expertise</th>
 								<th>Account Created</th>
 								<th>Verified(?)</th>
 								<th class="datatable-nosort">Actions</th>
 							</tr>
 						</thead>
 						<tbody>
-							<tr>
+						<tr>
 								<td class="table-plus">
 									<div class="name-avatar d-flex align-items-center">
 										<div class="avatar mr-2 flex-shrink-0">
 											<img
-												src="vendors/images/photo4.jpg"
+												src="vendors/images/photo1.jpg"
 												class="border-radius-100 shadow"
 												width="40"
 												height="40"
@@ -901,8 +902,8 @@
 									</div>
 								</td>
 								<td>23</td>
-								<td>45 kg</td>
-								<td>Dr. Callie Reed</td>
+								<td>Professional Degree</td>
+								<td>PHP, Python</td>
 								<td>19 Oct 2020</td>
 								<td>
 									<span
@@ -928,7 +929,7 @@
 									<div class="name-avatar d-flex align-items-center">
 										<div class="avatar mr-2 flex-shrink-0">
 											<img
-												src="vendors/images/photo5.jpg"
+												src="vendors/images/photo1.jpg"
 												class="border-radius-100 shadow"
 												width="40"
 												height="40"
@@ -936,94 +937,14 @@
 											/>
 										</div>
 										<div class="txt">
-											<div class="weight-600">Doris L. Larson</div>
+											<div class="weight-600">Jennifer O. Oster</div>
 										</div>
 									</div>
 								</td>
-								<td>11</td>
-								<td>76 kg</td>
-								<td>Dr. Ren Delan</td>
-								<td>22 Jul 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
-							<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="vendors/images/photo6.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Joseph Powell</div>
-										</div>
-									</div>
-								</td>
-								<td>2</td>
-								<td>90 kg</td>
-								<td>Dr. Allen Hannagan</td>
-								<td>15 Nov 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
-							<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="vendors/images/photo9.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Jake Springer</div>
-										</div>
-									</div>
-								</td>
-								<td>3</td>
-								<td>45 kg</td>
-								<td>Dr. Garrett Kincy</td>
-								<td>08 Oct 2020</td>
+								<td>23</td>
+								<td>Professional Degree</td>
+								<td>PHP, Python</td>
+								<td>19 Oct 2020</td>
 								<td>
 									<span
 										class="badge badge-pill"
@@ -1056,134 +977,14 @@
 											/>
 										</div>
 										<div class="txt">
-											<div class="weight-600">Paul Buckland</div>
+											<div class="weight-600">Jennifer O. Oster</div>
 										</div>
 									</div>
 								</td>
-								<td>8</td>
-								<td>76 kg</td>
-								<td>Dr. Maxwell Soltes</td>
-								<td>12 Dec 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
-							<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="vendors/images/photo2.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Neil Arnold</div>
-										</div>
-									</div>
-								</td>
-								<td>4</td>
-								<td>60 kg</td>
-								<td>Dr. Sebastian Tandon</td>
-								<td>30 Oct 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
-							<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="vendors/images/photo8.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Christian Dyer</div>
-										</div>
-									</div>
-								</td>
-								<td>7</td>
-								<td>80 kg</td>
-								<td>Dr. Sebastian Tandon</td>
-								<td>15 Jun 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
-							<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="vendors/images/photo1.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Doris L. Larson</div>
-										</div>
-									</div>
-								</td>
-								<td>1</td>
-								<td>76 kg</td>
-								<td>Dr. Ren Delan</td>
-								<td>22 Jul 2020</td>
+								<td>23</td>
+								<td>Professional Degree</td>
+								<td>PHP, Python</td>
+								<td>19 Oct 2020</td>
 								<td>
 									<span
 										class="badge badge-pill"

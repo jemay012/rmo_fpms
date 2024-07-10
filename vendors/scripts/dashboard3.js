@@ -1,13 +1,14 @@
 var options = {
 	series: [
 	{
-		name: "Patients",
-		data: [10, 15, 12, 20, 18, 26, 24, 25, 20, 25, 22, 30]
+		name: "Data 1",
+		data: [100, 15, 12, 20, 18, 26, 24, 25, 20, 25, 22, 30]
 	},
 	{
-		name: "Consultations",
-		data: [15, 10, 17, 15, 23, 21, 30, 20, 26, 20, 28, 25]
+		name: "Data 2",
+		data: [25, 10, 17, 15, 23, 21, 30, 20, 26, 20, 28, 25]
 	}
+
 	],
 	chart: {
 		height: 300,
@@ -57,7 +58,7 @@ var options = {
 	},
 	yaxis: {
 		min: 0,
-		max: 35,
+		max: 100,
 		labels:{
 			style:{
 				colors: '#8c9094'
