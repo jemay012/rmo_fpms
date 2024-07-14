@@ -11,12 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-/*
-       $fname = ucwords(strtolower(htmlspecialchars($_POST['fname'], ENT_QUOTES, 'UTF-8')));
-       $mname = ucwords(strtolower(htmlspecialchars($_POST['mname'], ENT_QUOTES, 'UTF-8')));
-       $lname = ucwords(strtolower(htmlspecialchars($_POST['lname'], ENT_QUOTES, 'UTF-8')));
-       $suffix = ucwords(strtolower(htmlspecialchars($_POST['suffix'], ENT_QUOTES, 'UTF-8')));
-*/
+
        function sanitizeInput($input) {
         // Remove leading and trailing whitespace
         $input = trim($input);
@@ -128,7 +123,7 @@ else {
 /* ////////////////////////////////////////////////////////////////////////////////////////// */
 /* ///////////////                                                            /////////////// */
 /* ///////////////                                                            /////////////// */
-/* ///////////////                   LNAME                                     /////////////// */
+/* ///////////////                   suffx                                    /////////////// */
 /* ////////////////                                                          ////////////// */
 /* ///////////////                                                            ////////////// */
 /* ////////////////////////////////////////////////////////////////////////////////////////// */
@@ -152,53 +147,89 @@ else {
               echo "Invalid suffix.";
           }
        */ 
-  exit;
-       $email = filter_var($_POST['email'], FILTER_VALIDATE_EMAIL);
-       if (!$email) {
-        // Handle invalid email format
+      /* ////////////////////////////////////////////////////////////////////////////////////////// */
+/* ////////////////////////////////////////////////////////////////////////////////////////// */
+/* ///////////////                                                            /////////////// */
+/* ///////////////                                                            /////////////// */
+/* ///////////////                   email                                    /////////////// */
+/* ////////////////                                                          ////////////// */
+/* ///////////////                                                            ////////////// */
+/* ////////////////////////////////////////////////////////////////////////////////////////// */
+    // Sanitize email input
+    $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
+
+    // Validate sanitized email format
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         ?>
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>';
-        <script>
-            Swal.fire({
-                icon: "error",
-                title: "Oops...",
-                text: "Invalid email address",
-                }).then(function() {
-                  history.go(-1);
-                });
+        <script> Swal.fire({ icon: "error", title: "Oops...", text: "Invalid Email Format",
+        }).then(function() { history.go(-1); });
         </script>
-         <?php
-        // Generate verification token (you can use a library for this)
-        $verification_token = md5(uniqid(rand(), true));
+        <?php
         exit;
+    } else {
+        // Check if email ends with allowed domains
+        $allowed_domains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com', 'me.com', 'mac.com', 'zoho.com', 'fastmail.com', 'mail.com', 'gmx.com', 'bulsu.edu.ph'];
+        
+        $domain = substr($email, strpos($email, '@') + 1);
+        if (!in_array(strtolower($domain), $allowed_domains)) {
+         //   echo "Please enter an email ending with one of these domains: " . implode(', ', $allowed_domains);
+         ?>
+         <script> Swal.fire({ icon: "error", title: "Oops...", text: "Invalid Email Domain",
+         }).then(function() { history.go(-1); });
+         </script>
+         <?php
+          exit;
+        } else {
+            //valid email
+            $account_status = 'not verified';
+          $verification_token = md5(uniqid(rand(), true));
+        }
     }
-        $hashed_password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-        $password_verify = password_verify($_POST['cpassword'], $hashed_password); // usage is password (password_verify(confirmpassword,hashpassword) to database)
+
+
+      /* ////////////////////////////////////////////////////////////////////////////////////////// */
+/* ////////////////////////////////////////////////////////////////////////////////////////// */
+/* ///////////////                                                            /////////////// */
+/* ///////////////                                                            /////////////// */
+/* ///////////////                   password                                    /////////////// */
+/* ////////////////                                                          ////////////// */
+/* ///////////////                                                            ////////////// */
+/* ////////////////////////////////////////////////////////////////////////////////////////// */
+     $faculty_password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+        $password_verify = password_verify($_POST['cpassword'], $faculty_password); // usage is password (password_verifye(confirmpassword,hashpassword) to database)
 
       if($password_verify==true){
-        echo "password is true";
+        //yep
       }
+
       else{
         ?>
         <script>
         Swal.fire({
         icon: "error",
         title: "Oops...",
-        text: "The password is not the same.",
+        text: "The password is not the same, please try again",
         }).then(function() {
           history.go(-1);
         });
         </script>
         <?php
+        exit;
         }
-       
+
+  
        require_once '../database/connection.php';
-       
+      
+  
 // Prepare SQL statement using a prepared statement to prevent SQL injection
-$stmt = $conn->prepare("INSERT INTO faculty_users (faculty_fname,faculty_lname) VALUES (:fname, :lname)"); //this is to insert 
+$stmt = $conn->prepare("INSERT INTO faculty_users (faculty_first_name,faculty_last_name, faculty_email, faculty_password, account_status) VALUES (:fname, :lname, :femail, :fpassword, :account_status )"); //this is to insert 
 //$stmt = $conn->prepare("UPDATE faculty_users SET faculty_fname = :fname WHERE id =:id"); // this is to 
 $stmt->bindParam(':fname', $fname);
-$stmt->bindParam(':id', $id);
+$stmt->bindParam(':lname', $lname);
+$stmt->bindParam(':femail', $email);
+$stmt->bindParam(':fpassword', $faculty_password);
+$stmt->bindParam(':account_status', $account_status);
+
 // Execute the prepared statement
 try {
     $stmt->execute();
@@ -207,7 +238,7 @@ try {
         Swal.fire({
         icon: "success",
         title: "Success",
-        text: "An email has been sent to your email for verification",
+        text: "Account Created!",
         }).then(function() {
             // go to login or blank page
         });
@@ -219,20 +250,20 @@ try {
 
     ?>
     <script>
-    Swal.fire({
-    icon: "success",
-    title: "Success",
-    text: "An email has been sent to your email for verification",
-    }).then(function() {
-        // go to login or blank page
-    });
+        Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Something went wrong",
+        }).then(function() {
+          history.go(-1);
+        });
     </script>
     <?php
 }
        
        $conn = null;
 
-}
+} // end of request post
 
 
 else{
@@ -247,19 +278,10 @@ else{
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Example usage of SweetAlert2
-            Swal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: 'Something went wrong!',
-            });
-        });
-    </script>
+
 </head>
 <body>
     
-    <!-- Your HTML content -->
+  
 </body>
 </html>
