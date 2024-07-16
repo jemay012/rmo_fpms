@@ -859,7 +859,7 @@ role="dialog"
 			<div class="task-list-form">
 				<ul>
 					<li>
-						<form>
+						<form action="processAddResearch.php " method="post">
 							<div class="form-group row">
 								<label class="col-md-4"
 									>Title: </label
@@ -873,14 +873,18 @@ role="dialog"
 							</div>
 							<div class="form-group row">
 								<label class="col-md-4"
-									>Authors: </label
+									>Co-Authors: </label
 								>
 							
 								<div class="col-md-8">
 									<input
+									style="width:100%; font-size:0.5em"
 									type="text"
 									class="form-control date-picker"
 									data-role="tagsinput"
+									placeholder="Use comma (,) as separator if multiple authors"
+									value="Sample N. Name"
+									name="name"
 								/>
 								
 								</div>
@@ -980,15 +984,9 @@ role="dialog"
 									/>
 								</div>
 							</div>
-						</form>
-					</li>
-				</ul>
-			</div>
-
-		</div>
-		<div class="modal-footer">
+							<div class="modal-footer">
 			<button
-				type="button"
+				type="submit"
 				class="btn btn-primary"
 			>
 				Add
@@ -1001,6 +999,13 @@ role="dialog"
 				Close
 			</button>
 		</div>
+						</form>
+					</li>
+				</ul>
+			</div>
+
+		</div>
+
 	</div>
 </div>
 </div>
@@ -1008,7 +1013,7 @@ role="dialog"
 													<div class="profile-timeline">
 														<div class="row">
 															<div class="col-md-4 ml-auto">
-															  <a href="task-add" data-toggle="modal" data-target="#task-add" class="bg-light-blue btn text-blue weight-500">
+															  <a href="task-add" data-toggle="modal" data-target="#task-add" class="pull-right bg-light-blue btn text-blue weight-500">
 															    <i class="ion-plus-round"></i> Add article/research
 															  </a>
 															</div>
@@ -1019,7 +1024,7 @@ role="dialog"
 																	<div class="list-group-item list-group-item-action flex-column align-items-start">
 																		<h5 class="mb-1 h5 color-black"><a href="#">Sample Research Title</a></h5>
 																		<div class="pb-1">
-																			<small class="weight-500 " style="color:#006621">Authors: Juan Dela Cruz, FH Alhosani, SZ Ahmad</small>
+																			<small class="weight-500 " style="color:#006621">Co-Authors: Juan Dela Cruz, FH Alhosani, SZ Ahmad</small>
 																			<small class="weight-500 " style="color:#006621"> | West Science Business and Management </small>
 																		</div>
 																		<p class="mb-1 font-14">
