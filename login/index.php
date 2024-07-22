@@ -53,10 +53,11 @@ if ($folderLevel === 'one'){
 							<div class="login-title">
 								<h2 class="text-center text-warning">Login To FMS</h2>
 							</div>
-							<form>
+							<form action="toLogin.php" method="POST">
 								<div class="input-group custom">
 									<input
 										type="email"
+										name="email"
 										class="form-control form-control-lg"
 										placeholder="Email"
 									/>
@@ -69,6 +70,8 @@ if ($folderLevel === 'one'){
 								<div class="input-group custom">
 									<input
 										type="password"
+										required
+										name="password"
 										class="form-control form-control-lg"
 										placeholder="**********"
 									/>

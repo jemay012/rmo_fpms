@@ -147,14 +147,7 @@ else {
               echo "Invalid suffix.";
           }
        */ 
-      /* ////////////////////////////////////////////////////////////////////////////////////////// */
-/* ////////////////////////////////////////////////////////////////////////////////////////// */
-/* ///////////////                                                            /////////////// */
-/* ///////////////                                                            /////////////// */
-/* ///////////////                   email                                    /////////////// */
-/* ////////////////                                                          ////////////// */
-/* ///////////////                                                            ////////////// */
-/* ////////////////////////////////////////////////////////////////////////////////////////// */
+//email
     // Sanitize email input
     $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
 
@@ -167,7 +160,7 @@ else {
         <?php
         exit;
     } else {
-        // Check if email ends with allowed domains
+        // Check if email ends with allowed domains add if applicable
         $allowed_domains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com', 'me.com', 'mac.com', 'zoho.com', 'fastmail.com', 'mail.com', 'gmx.com', 'bulsu.edu.ph'];
         
         $domain = substr($email, strpos($email, '@') + 1);
@@ -181,20 +174,14 @@ else {
           exit;
         } else {
             //valid email
-            $account_status = 'not verified';
+            $account_status = 'Active';
           $verification_token = md5(uniqid(rand(), true));
         }
     }
 
 
-      /* ////////////////////////////////////////////////////////////////////////////////////////// */
-/* ////////////////////////////////////////////////////////////////////////////////////////// */
-/* ///////////////                                                            /////////////// */
-/* ///////////////                                                            /////////////// */
-/* ///////////////                   password                                    /////////////// */
-/* ////////////////                                                          ////////////// */
-/* ///////////////                                                            ////////////// */
-/* ////////////////////////////////////////////////////////////////////////////////////////// */
+//passwordw
+
      $faculty_password = password_hash($_POST['password'], PASSWORD_DEFAULT);
         $password_verify = password_verify($_POST['cpassword'], $faculty_password); // usage is password (password_verifye(confirmpassword,hashpassword) to database)
 
@@ -220,46 +207,74 @@ else {
   
        require_once '../database/connection.php';
       
-  
+//check if the user already exist
+$sql = "SELECT * FROM faculty_users WHERE faculty_email = :email";
+$stmt = $conn->prepare($sql);
+$stmt->bindParam(':email', $email);
+$stmt->execute();
+$exists = $stmt->fetch();
+if (!$exists) {
+    // no match found
+    echo "no exist";
+    
+$no = 'No';
 // Prepare SQL statement using a prepared statement to prevent SQL injection
-$stmt = $conn->prepare("INSERT INTO faculty_users (faculty_first_name,faculty_last_name, faculty_email, faculty_password, account_status) VALUES (:fname, :lname, :femail, :fpassword, :account_status )"); //this is to insert 
-//$stmt = $conn->prepare("UPDATE faculty_users SET faculty_fname = :fname WHERE id =:id"); // this is to 
-$stmt->bindParam(':fname', $fname);
-$stmt->bindParam(':lname', $lname);
-$stmt->bindParam(':femail', $email);
-$stmt->bindParam(':fpassword', $faculty_password);
-$stmt->bindParam(':account_status', $account_status);
+$stmt2 = $conn->prepare("INSERT INTO faculty_users (faculty_first_name,faculty_last_name, faculty_email, faculty_password, account_status, isAccount_verified) VALUES (:fname, :lname, :femail, :fpassword, :account_status, :isAccount_verified )"); //this is to insert 
+//$stmt = $conn->prepare("UPDATE faculty_users SET faculty_fname = :fname WHERE id =:id"); // this is query for updating
+$stmt2->bindParam(':fname', $fname);
+$stmt2->bindParam(':lname', $lname);
+$stmt2->bindParam(':femail', $email);
+$stmt2->bindParam(':fpassword', $faculty_password);
+$stmt2->bindParam(':account_status', $account_status);
+$stmt2->bindParam(':isAccount_verified', $no);
+
 
 // Execute the prepared statement
 try {
-    $stmt->execute();
-    ?>
-        <script>
-        Swal.fire({
-        icon: "success",
-        title: "Success",
-        text: "Account Created!",
-        }).then(function() {
-            // go to login or blank page
-        });
-        </script>
-        <?php
-
-} catch(PDOException $e) {
-    echo "Error: " . $e->getMessage();
-
-    ?>
+$stmt2->execute();
+?>
     <script>
-        Swal.fire({
-        icon: "error",
-        title: "Oops...",
-        text: "Something went wrong",
-        }).then(function() {
-          history.go(-1);
-        });
+    Swal.fire({
+    icon: "success",
+    title: "Success",
+    text: "Account Created!",
+    }).then(function() {
+        // go to login or blank page
+    });
     </script>
     <?php
+
+} catch(PDOException $e) {
+echo "Error: " . $e->getMessage();
+
+?>
+<script>
+    Swal.fire({
+    icon: "error",
+    title: "Oops...",
+    text: "Something went wrong",
+    }).then(function() {
+      history.go(-1);
+    });
+</script>
+<?php
 }
+   
+}
+else {
+    ?>
+<script>
+    Swal.fire({
+    icon: "error",
+    title: "Oops...",
+    text: "Email already exist",
+    }).then(function() {
+      history.go(-1);
+    });
+</script>
+<?php
+}
+
        
        $conn = null;
 
@@ -267,7 +282,7 @@ try {
 
 
 else{
-    echo "invalid";
+    echo "invalid request";
 }
 ?>
 
