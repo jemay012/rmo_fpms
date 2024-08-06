@@ -22,21 +22,26 @@
 							</a>
 						</li>
 						<li class="dropdown">
-							<a href="javascript:;" class="dropdown-toggle">
+							<a href="#" class="dropdown-toggle">
 								<span class="micon bi bi-table"></span
 								><span class="mtext">Tables</span>
 							</a>
 							<ul class="submenu">
-								<li><a href="adm_table_faculty.php">List of Faculty</a></li>
+								<li><a href="#">List of Faculty</a></li>
 								<li><a href="adm_table_research.php">List of Research</a></li>
 							</ul>
 						</li>
-						<li>
-							<a href="sitemap.html" class="dropdown-toggle no-arrow">
+						<li class="dropdown">
+							<a href="#" class="dropdown-toggle">
 								<span class="micon bi bi-diagram-3"></span
-								><span class="mtext">Create User</span>
+								><span class="mtext">Manage Users</span>
 							</a>
+							<ul class="submenu">
+								<li><a href="#">Create User</a></li>
+								<li><a href="adm_table_faculty.php">View Users List</a></li>
+							</ul>
 						</li>
+
 		
 					
 						
@@ -45,11 +50,18 @@
 						<li>
 							<div class="dropdown-divider"></div>
 						</li>
-						<li>
-							<a href="adm_query.php" class="dropdown-toggle no-arrow">
+
+						<li class="dropdown">
+							<a href="#" class="dropdown-toggle">
 								<span class="micon bi bi-chat-right-dots"></span
 								><span class="mtext">Query</span>
 							</a>
+							<ul class="submenu">
+								<li><a href="#">New</a></li>
+								<li><a href="#">In Review</a></li>
+								<li><a href="#">Resolved</a></li>
+	
+							</ul>
 						</li>
 						
 			
