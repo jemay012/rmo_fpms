@@ -21,7 +21,10 @@ if ($folderLevel === 'one'){
 		<title>Login</title>
 
 		<?php 
-		require ''.$setDirectory.'includes/headlinks.php';
+	
+	//	require ''.$setDirectory.'includes/headlinks.php';
+		require ''.$_SERVER['DOCUMENT_ROOT'].'/rmo_fpms/includes/headlinks.php';
+		
 		?>
 
 <style>
