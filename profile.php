@@ -1,3 +1,8 @@
+<?php 
+session_start();
+
+
+?>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -285,7 +290,7 @@
 							<a class="dropdown-item" href="faq.html"
 								><i class="dw dw-help"></i> Help</a
 							>
-							<a class="dropdown-item" href="login.html"
+							<a class="dropdown-item" href="toLogout.php"
 								><i class="dw dw-logout"></i> Log Out</a
 							>
 						</div>

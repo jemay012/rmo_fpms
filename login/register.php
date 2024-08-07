@@ -32,22 +32,9 @@ input::placeholder {
 
 	</head>
 	<body class="login-page">
-		<div class="login-header box-shadow">
-			<div
-				class="container-fluid d-flex justify-content-between align-items-center"
-			>
-				<div class="brand-logo">
-					<a href="#">
-						<img src="../vendors/images/bfms-logo.svg" alt="" />
-					</a>
-				</div>
-				<div class="login-menu">
-					<ul>
-						<li><a href="index.php">Login</a></li>
-					</ul>
-				</div>
-			</div>
-		</div>
+		<?php
+			require_once "includes/include_register-header.html";
+		?>
 		<div
 			class="login-wrap d-flex align-items-center flex-wrap justify-content-center"
 		>

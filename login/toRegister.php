@@ -239,7 +239,7 @@ $stmt2->execute();
     title: "Success",
     text: "Account Created!",
     }).then(function() {
-        // go to login or blank page
+        window.location.replace("login.php");
     });
     </script>
     <?php
@@ -254,7 +254,7 @@ echo "Error: " . $e->getMessage();
     title: "Oops...",
     text: "Something went wrong",
     }).then(function() {
-      history.go(-1);
+     window.location.replace("register.php");
     });
 </script>
 <?php

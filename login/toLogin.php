@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         ?>
         <script> Swal.fire({ icon: "error", title: "Oops...", text: "Invalid Email Format",
-        }).then(function() { history.go(-1); });
+        }).then(function() { window.location.replace("login.php"); });
         </script>
         <?php
         exit;
@@ -30,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
          //   echo "Please enter an email ending with one of these domains: " . implode(', ', $allowed_domains);
          ?>
          <script> Swal.fire({ icon: "error", title: "Oops...", text: "Invalid Email Domain",
-         }).then(function() { history.go(-1); });
+         }).then(function() {  window.location.replace("login.php"); });
          </script>
          <?php
           exit;
@@ -57,16 +57,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 title: "Login Success",
                
                 }).then(function() {
-                    window.location.href="index.php";
+                    window.location.replace("../profile.php")
                 });
                 </script>
                 <?php
                 $conn =null;
                 exit();
             } else {
-              
-                echo "Email/Password is incorrect";
-                header('Location:../index.php'); 
+                ?>
+                <script> Swal.fire({ icon: "error", title: "Oops...", text: "Incorrect Email/Password",
+                }).then(function() { window.location.replace("login.php"); });
+                </script>
+                <?php
                 $conn =null;
                 exit();
             }
@@ -104,8 +106,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
 }
 else{
-    // Redirect to another page
-    header("Location: index.php");
+    // Invalid entry, not thru POST form
+    header("Location: login.php");
       exit; // Ensure that script execution stops after redirection
 }
 
