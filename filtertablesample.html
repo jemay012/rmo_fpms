@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataTable Example</title>
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css">
+  <style>
+    /* Style for search inputs */
+    .search-container {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom search inputs -->
+  <div class="search-container">
+    <label>Authors:
+      <input type="text" id="authorSearch" placeholder="Search Authors">
+    </label>
+    <label>Publication Date:
+      <input type="text" id="dateSearch" placeholder="Search Publication Date">
+    </label>
+  </div>
+
+  <table
+  class="data-table table stripe hover nowrap  "
+>
+
+  <thead>
+      <tr>
+          <th class="table-plus datatable-nosort">Title</th>
+          <th>Authors</th>
+          <th>Publication Date</th>
+          <th>Volume</th>
+          <th>Issue</th>
+          <th>Abstract</th>
+          <th>PDF Attachment</th>
+          <th>Actions</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td class="table-plus">Sample Research Title</td>
+          <td>Juan Dela Cruz, SZ Ahmad </td>
+          <td>July 1, 2024</td>
+          <td>23</td>
+          <td>6</td>
+          <td style="  white-space:nowrap;
+          overflow:hidden;
+          text-overflow:ellipsis;">Dummy text, also known as text ... </td>
+          <td><a href="#">pdf</a></td>
+          <td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
+      
+      </tr>
+      <tr>
+          <td class="table-plus">Sample Research Title</td>
+          <td>Juan Dela Cruz,  </td>
+          <td>May 1, 2024</td>
+          <td>23</td>
+          <td>6</td>
+          <td style="  white-space:nowrap;
+          overflow:hidden;
+          text-overflow:ellipsis;">Dummy text, also known as text ... </td>
+          <td><a href="#">pdf</a></td>
+          <td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
+      
+      </tr>
+      <tr>
+          <td class="table-plus">Sample Research Title</td>
+          <td>Juan Dela Cruz, FH Alhosani,</td>
+          <td>Jan 1, 2024</td>
+          <td>23</td>
+          <td>6</td>
+          <td style="  white-space:nowrap;
+          overflow:hidden;
+          text-overflow:ellipsis;">Dummy text, also known as text ... </td>
+          <td><a href="#">pdf</a></td>
+          <td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
+      
+      </tr>
+
+      
+  </tbody>
+</table>
+
+  <!-- DataTables JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+
+  
+  <script>
+    $(document).ready(function() {
+      var table = $('.data-table').DataTable({
+        "order": [[0, 'asc']], // Default sorting on the first column (Title)
+        "columnDefs": [
+          {
+            "targets": "datatable-nosort",
+            "orderable": false // Disable sorting on columns with the class "datatable-nosort"
+          }
+        ]
+      });
+
+      // Custom filtering function
+      $.fn.dataTable.ext.search.push(
+        function(settings, data, dataIndex) {
+          var authorSearch = $('#authorSearch').val().toLowerCase();
+          var dateSearch = $('#dateSearch').val().toLowerCase();
+          var author = data[1].toLowerCase(); // Column index for Authors
+          var date = data[2].toLowerCase();   // Column index for Publication Date
+
+          // Check if both filters match
+          if (
+            (authorSearch === "" || author.indexOf(authorSearch) !== -1) &&
+            (dateSearch === "" || date.indexOf(dateSearch) !== -1)
+          ) {
+            return true;
+          }
+          return false;
+        }
+      );
+
+      // Event listener for custom search inputs
+      $('#authorSearch, #dateSearch').on('keyup change', function() {
+        table.draw();
+      });
+    });
+  </script>
+</body>
+</html>

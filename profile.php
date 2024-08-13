@@ -60,41 +60,21 @@ session_start();
 		/>
 		<link rel="stylesheet" type="text/css" href="vendors/styles/style.css" />
 
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=G-GBZ3SGGX85"
-		></script>
-		<script
-			async
-			src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973766580778258"
-			crossorigin="anonymous"
-		></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
 
-			gtag("config", "G-GBZ3SGGX85");
-		</script>
-		<!-- Google Tag Manager -->
-		<script>
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != "dataLayer" ? "&l=" + l : "";
-				j.async = true;
-				j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, "script", "dataLayer", "GTM-NXZMQSS");
-		</script>
-		<!-- End Google Tag Manager -->
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="src/plugins/datatables/css/dataTables.bootstrap4.min.css"
+		/>
+		<link
+			rel="stylesheet"
+			type="text/css"														 
+			href="src/plugins/datatables/css/responsive.bootstrap4.min.css"
+		/>
+
 	</head>
 	<body>
+		
 		<div class="pre-loader">
 			<div class="pre-loader-box">
 				<div class="loader-logo">
@@ -1537,6 +1517,78 @@ role="dialog"
 						</div>
 					</div>
 				</div>
+				<div class="card-box pd-20 height-100-p mb-30">
+						<div class="row align-items-center">
+							<div class="col-md-12">
+							<div class="pd-20">
+									<h4 class="text-blue h4">My Research</h4>
+								</div>
+								<div class="pb-20">
+									<table
+										class="data-table table stripe hover nowrap  "
+									>
+								
+										<thead>
+											<tr>
+												<th class="table-plus datatable-nosort">Title</th>
+												<th>Authors</th>
+												<th>Publication Date</th>
+												<th>Volume</th>
+												<th>Issue</th>
+												<th>Abstract</th>
+												<th>PDF Attachment</th>
+												<th>Actions</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td class="table-plus">Sample Research Title</td>
+												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
+												<td>July 1, 2024</td>
+												<td>23</td>
+												<td>6</td>
+												<td style="  white-space:nowrap;
+												overflow:hidden;
+												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
+												<td><a href="#">pdf</a></td>
+												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
+											
+											</tr>
+											<tr>
+												<td class="table-plus">Sample Research Title</td>
+												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
+												<td>July 1, 2024</td>
+												<td>23</td>
+												<td>6</td>
+												<td style="  white-space:nowrap;
+												overflow:hidden;
+												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
+												<td><a href="#">pdf</a></td>
+												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
+											
+											</tr>
+											<tr>
+												<td class="table-plus">Sample Research Title</td>
+												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
+												<td>July 1, 2024</td>
+												<td>23</td>
+												<td>6</td>
+												<td style="  white-space:nowrap;
+												overflow:hidden;
+												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
+												<td><a href="#">pdf</a></td>
+												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
+											
+											</tr>
+							
+											
+										</tbody>
+									</table>
+								</div>
+							</div>
+
+						</div>
+					</div>
 				<div class="footer-wrap pd-20 mb-20 card-box">
 Faculty Profile Management System 2024
 				</div>
@@ -1550,6 +1602,22 @@ Faculty Profile Management System 2024
 		<script src="vendors/scripts/process.js"></script>
 		<script src="vendors/scripts/layout-settings.js"></script>
 		<script src="src/plugins/cropperjs/dist/cropper.js"></script>
+
+		<script src="src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+		<script src="src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+		<script src="src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+		<script src="src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+		<!-- buttons for Export datatable -->
+		<script src="src/plugins/datatables/js/dataTables.buttons.min.js"></script>
+		<script src="src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
+		<script src="src/plugins/datatables/js/buttons.print.min.js"></script>
+		<script src="src/plugins/datatables/js/buttons.html5.min.js"></script>
+		<script src="src/plugins/datatables/js/buttons.flash.min.js"></script>
+		<script src="src/plugins/datatables/js/pdfmake.min.js"></script>
+		<script src="src/plugins/datatables/js/vfs_fonts.js"></script>
+		<!-- Datatable Setting js -->
+		<script src="vendors/scripts/datatable-setting.js"></script>
+
 		<!-- bootstrap-tagsinput js -->
 		<script src="src/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js"></script>
 		<script>
