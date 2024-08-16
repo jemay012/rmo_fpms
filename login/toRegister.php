@@ -88,7 +88,7 @@ if (empty($_POST["lname"])) {
                 title: "Oops...",
                 text: "Last Name is required.",
                 }).then(function() {
-                  history.go(-1);
+                    window.location.replace("register.php");
                 });
              
         </script>
@@ -107,7 +107,7 @@ else {
                 title: "Oops...",
                 text: "Only letters are allowed in last name.",
                 }).then(function() {
-                  history.go(-1);
+                    window.location.replace("register.php");
                 });
         </script>
     <?php
@@ -155,7 +155,7 @@ else {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         ?>
         <script> Swal.fire({ icon: "error", title: "Oops...", text: "Invalid Email Format",
-        }).then(function() { history.go(-1); });
+        }).then(function() { window.location.replace("register.php"); });
         </script>
         <?php
         exit;
@@ -168,7 +168,7 @@ else {
          //   echo "Please enter an email ending with one of these domains: " . implode(', ', $allowed_domains);
          ?>
          <script> Swal.fire({ icon: "error", title: "Oops...", text: "Invalid Email Domain",
-         }).then(function() { history.go(-1); });
+         }).then(function() { window.location.replace("register.php"); });
          </script>
          <?php
           exit;
@@ -197,7 +197,7 @@ else {
         title: "Oops...",
         text: "The password is not the same, please try again",
         }).then(function() {
-          history.go(-1);
+            window.location.replace("register.php");;
         });
         </script>
         <?php
@@ -217,9 +217,17 @@ if (!$exists) {
     // no match found
     echo "no exist";
     
+  
+    function generateShortUniqueId($prefix = '') {
+        return $prefix . substr(uniqid(), -8); // Use the last 8 characters of the unique ID
+    }
+    
+    $unique_id = generateShortUniqueId('user_'); // Example output: "user_*******" 
+  
+
 $no = 'No';
 // Prepare SQL statement using a prepared statement to prevent SQL injection
-$stmt2 = $conn->prepare("INSERT INTO faculty_users (faculty_first_name,faculty_last_name, faculty_email, faculty_password, account_status, isAccount_verified) VALUES (:fname, :lname, :femail, :fpassword, :account_status, :isAccount_verified )"); //this is to insert 
+$stmt2 = $conn->prepare("INSERT INTO faculty_users (faculty_first_name,faculty_last_name, faculty_email, faculty_password, account_status, isAccount_verified, faculty_uid) VALUES (:fname, :lname, :femail, :fpassword, :account_status, :isAccount_verified, :faculty_uid)"); //this is to insert 
 //$stmt = $conn->prepare("UPDATE faculty_users SET faculty_fname = :fname WHERE id =:id"); // this is query for updating
 $stmt2->bindParam(':fname', $fname);
 $stmt2->bindParam(':lname', $lname);
@@ -227,6 +235,7 @@ $stmt2->bindParam(':femail', $email);
 $stmt2->bindParam(':fpassword', $faculty_password);
 $stmt2->bindParam(':account_status', $account_status);
 $stmt2->bindParam(':isAccount_verified', $no);
+$stmt2->bindParam(':faculty_uid', $unique_id);
 
 
 // Execute the prepared statement
@@ -269,7 +278,7 @@ else {
     title: "Oops...",
     text: "Email already exist",
     }).then(function() {
-      history.go(-1);
+        window.location.replace("register.php");
     });
 </script>
 <?php

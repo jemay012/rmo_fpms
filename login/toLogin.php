@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             
             $faculty_password = password_hash($_POST['password'], PASSWORD_DEFAULT);
             require_once '../database/connection.php';
-            $query = "SELECT faculty_password FROM faculty_users WHERE faculty_email = :email";
+            $query = "SELECT * FROM faculty_users WHERE faculty_email = :email";
             $stmt = $conn->prepare($query);
             $stmt->bindParam(':email', $email);  // Bind the sanitized email parameter
             $stmt->execute();
@@ -49,7 +49,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if ($row && password_verify($_POST['password'], $row['faculty_password'])) {
                 session_start(); 
                 $_SESSION['email'] = $email; 
-            
+                  $_SESSION['faculty_uid'] = $row['faculty_uid'];
+                  $_SESSION['name'] = $row['faculty_first_name'] .' '.$row['faculty_middle_name'].' '. $row['faculty_last_name'];
+             
                 ?>
                 <script>
                 Swal.fire({
@@ -57,19 +59,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 title: "Login Success",
                
                 }).then(function() {
-                    window.location.replace("../profile.php")
+                    window.location.replace("../profile.php");
                 });
                 </script>
                 <?php
                 $conn =null;
                 exit();
             } else {
+
+              $conn =null;
                 ?>
                 <script> Swal.fire({ icon: "error", title: "Oops...", text: "Incorrect Email/Password",
                 }).then(function() { window.location.replace("login.php"); });
                 </script>
                 <?php
-                $conn =null;
+              
                 exit();
             }
 

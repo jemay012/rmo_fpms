@@ -2,6 +2,8 @@
 
 header("Content-Security-Policy: script-src 'self'");
 
+session_start();
+
 $folderLevel ='one';
 $setDirectory='';
 if ($folderLevel === 'one'){
