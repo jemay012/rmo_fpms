@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 16, 2024 at 10:23 AM
+-- Generation Time: Aug 22, 2024 at 10:54 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -112,7 +112,78 @@ INSERT INTO `category_research_specialization` (`id`, `category`, `subcategories
 (36, 'Computer Science', 'Computer Science Applications'),
 (37, 'Computer Science', 'Hardware and Architecture'),
 (38, 'Computer Science', 'Information Systems'),
-(39, 'Computer Science', 'Signal Processing\r\n');
+(39, 'Computer Science', 'Signal Processing\r\n'),
+(40, 'Decision Sciences', 'General Decision Sciences'),
+(41, 'Decision Sciences', 'General Decision Sciences'),
+(42, 'Decision Sciences', 'Information Systems and Management'),
+(43, 'Decision Sciences', 'Operations Research'),
+(44, 'Decision Sciences', 'Statistics and Probability'),
+(45, 'Health Sciences', 'Health Informatics'),
+(46, 'Health Sciences', 'Health Policies'),
+(47, 'Health Sciences', 'Medicine'),
+(48, 'Health Sciences', 'Nursing'),
+(49, 'Health Sciences', 'Pharmacology'),
+(50, 'Health Sciences', 'Public Health'),
+(51, 'Health Sciences', 'Veterinary Sciences'),
+(52, 'Architecture, Engineering and Technology', 'Architecture'),
+(53, 'Architecture, Engineering and Technology', 'Civil and Structural Engineering'),
+(54, 'Architecture, Engineering and Technology', 'Electrical Engineering'),
+(55, 'Architecture, Engineering and Technology', 'Electronics and Communications Engineering'),
+(56, 'Architecture, Engineering and Technology', 'General Engineering'),
+(57, 'Architecture, Engineering and Technology', 'Industrial and Manufacturing Engineering'),
+(58, 'Architecture, Engineering and Technology', 'Mechanical Engineering'),
+(59, 'Architecture, Engineering and Technology', 'Industrial Technology'),
+(60, 'Energy', 'Energy Engineering'),
+(61, 'Energy', 'General Energy'),
+(62, 'Energy', 'Renewable Engineering'),
+(63, 'Environmental Science', 'Ecology'),
+(64, 'Environmental Science', 'Environmental Engineering'),
+(65, 'Environmental Science', 'General Environmental Science'),
+(66, 'Environmental Science', 'Environmental Policies and Law'),
+(67, 'Environmental Science', 'Environmental/Nature Conservation'),
+(68, 'Environmental Science', 'Pollution'),
+(69, 'Environmental Science', 'Waste Management'),
+(70, 'Mathematics', 'Applied Mathematics'),
+(71, 'Mathematics', 'Computational Mathematics'),
+(72, 'Mathematics', 'Control and Optimization'),
+(73, 'Mathematics', 'General Mathematics'),
+(74, 'Mathematics', 'Modeling and Simulation'),
+(75, 'Mathematics', 'Numerical Analysis'),
+(76, 'Mathematics', 'Statistics and Probability'),
+(77, 'Psychology', 'Applied Psychology'),
+(78, 'Psychology', 'Clinical Psychology'),
+(79, 'Psychology', 'Cognitive Psychology'),
+(80, 'Psychology', 'Developmental and Educational Psychology'),
+(81, 'Psychology', 'General Psychology'),
+(82, 'Social Sciences', 'Anthropology'),
+(83, 'Social Sciences', 'Archeology'),
+(84, 'Social Sciences', 'Communication'),
+(85, 'Social Sciences', 'Cultural Studies'),
+(86, 'Social Sciences', 'Education'),
+(87, 'Social Sciences', 'Gender Studies'),
+(88, 'Social Sciences', 'General Social Sciences'),
+(89, 'Social Sciences', 'Geography, Planning, and Development'),
+(90, 'Social Sciences', 'Law'),
+(91, 'Social Sciences', 'Library and Information Sciences'),
+(92, 'Social Sciences', 'Linguistics and Language'),
+(93, 'Social Sciences', 'Political Science'),
+(94, 'Social Sciences', 'Public Administration'),
+(95, 'Social Sciences', 'Sociology'),
+(96, 'Social Sciences', 'Transportation'),
+(97, 'Social Sciences', 'Urban Studies');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `faculty_publications_journalarticles`
+--
+
+CREATE TABLE `faculty_publications_journalarticles` (
+  `faculty_uid` varchar(55) NOT NULL,
+  `research_title` varchar(255) NOT NULL,
+  `journal_publication_title` varchar(255) NOT NULL,
+  `year_published` int(4) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -160,10 +231,17 @@ ALTER TABLE `category_research_specialization`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `faculty_publications_journalarticles`
+--
+ALTER TABLE `faculty_publications_journalarticles`
+  ADD KEY `faculty_uid_fk` (`faculty_uid`);
+
+--
 -- Indexes for table `faculty_users`
 --
 ALTER TABLE `faculty_users`
-  ADD PRIMARY KEY (`faculty_id`);
+  ADD PRIMARY KEY (`faculty_id`),
+  ADD KEY `faculty_uid` (`faculty_uid`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -179,13 +257,23 @@ ALTER TABLE `category_research_division`
 -- AUTO_INCREMENT for table `category_research_specialization`
 --
 ALTER TABLE `category_research_specialization`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=98;
 
 --
 -- AUTO_INCREMENT for table `faculty_users`
 --
 ALTER TABLE `faculty_users`
   MODIFY `faculty_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `faculty_publications_journalarticles`
+--
+ALTER TABLE `faculty_publications_journalarticles`
+  ADD CONSTRAINT `faculty_publications_journalarticles_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
