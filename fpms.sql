@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 22, 2024 at 10:54 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Aug 26, 2024 at 03:39 PM
+-- Server version: 10.4.24-MariaDB
+-- PHP Version: 7.4.24
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -31,7 +31,7 @@ CREATE TABLE `category_research_division` (
   `id` int(11) NOT NULL,
   `division` varchar(50) NOT NULL,
   `subcategories` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `category_research_division`
@@ -67,7 +67,7 @@ CREATE TABLE `category_research_specialization` (
   `id` int(50) NOT NULL,
   `category` varchar(50) NOT NULL,
   `subcategories` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `category_research_specialization`
@@ -175,6 +175,72 @@ INSERT INTO `category_research_specialization` (`id`, `category`, `subcategories
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `faculty_awardsrecognitions`
+--
+
+CREATE TABLE `faculty_awardsrecognitions` (
+  `faculty_uid` varchar(50) NOT NULL,
+  `award_title` varchar(150) NOT NULL,
+  `award_type` varchar(20) NOT NULL,
+  `organizerConferringBody` varchar(20) NOT NULL,
+  `year_received` int(4) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `faculty_creativeworks`
+--
+
+CREATE TABLE `faculty_creativeworks` (
+  `faculty_uid` varchar(50) NOT NULL,
+  `creativeWork_title` varchar(255) NOT NULL,
+  `creativeWork_type` varchar(50) NOT NULL,
+  `year_completed` int(4) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `faculty_publications_book`
+--
+
+CREATE TABLE `faculty_publications_book` (
+  `faculty_uid` varchar(50) NOT NULL,
+  `book_title` varchar(150) NOT NULL,
+  `year_published` int(4) NOT NULL,
+  `publisher_name` varchar(150) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `faculty_publications_bookchapter`
+--
+
+CREATE TABLE `faculty_publications_bookchapter` (
+  `facuilty_uid` varchar(25) NOT NULL,
+  `book_title` varchar(150) NOT NULL,
+  `publisher_name` varchar(150) NOT NULL,
+  `chapter_title` varchar(150) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `faculty_publications_intellectualproperty`
+--
+
+CREATE TABLE `faculty_publications_intellectualproperty` (
+  `faculty_uid` varchar(50) NOT NULL,
+  `research_output_title` varchar(150) NOT NULL,
+  `intellectualProperty_type` varchar(50) NOT NULL,
+  `issuance_year` int(4) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `faculty_publications_journalarticles`
 --
 
@@ -183,7 +249,22 @@ CREATE TABLE `faculty_publications_journalarticles` (
   `research_title` varchar(255) NOT NULL,
   `journal_publication_title` varchar(255) NOT NULL,
   `year_published` int(4) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `faculty_publications_researchgrants`
+--
+
+CREATE TABLE `faculty_publications_researchgrants` (
+  `faculty_uid` varchar(50) NOT NULL,
+  `partneragency_name` varchar(100) NOT NULL,
+  `research_nature of linkages` varchar(50) NOT NULL,
+  `research_scope` varchar(50) NOT NULL,
+  `research_duration_start` int(4) NOT NULL,
+  `research_duration_end` int(4) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -204,7 +285,7 @@ CREATE TABLE `faculty_users` (
   `unique_token` varchar(255) NOT NULL,
   `account_created` datetime NOT NULL DEFAULT current_timestamp(),
   `last_login` datetime NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `faculty_users`
@@ -231,9 +312,45 @@ ALTER TABLE `category_research_specialization`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `faculty_awardsrecognitions`
+--
+ALTER TABLE `faculty_awardsrecognitions`
+  ADD KEY `faculty_uid_fk` (`faculty_uid`);
+
+--
+-- Indexes for table `faculty_creativeworks`
+--
+ALTER TABLE `faculty_creativeworks`
+  ADD KEY `faculty_uid_fk` (`faculty_uid`);
+
+--
+-- Indexes for table `faculty_publications_book`
+--
+ALTER TABLE `faculty_publications_book`
+  ADD KEY `facuilty_uid_fk` (`faculty_uid`);
+
+--
+-- Indexes for table `faculty_publications_bookchapter`
+--
+ALTER TABLE `faculty_publications_bookchapter`
+  ADD KEY `facuilty_uid_fk` (`facuilty_uid`);
+
+--
+-- Indexes for table `faculty_publications_intellectualproperty`
+--
+ALTER TABLE `faculty_publications_intellectualproperty`
+  ADD KEY `faculty_uid_fk` (`faculty_uid`);
+
+--
 -- Indexes for table `faculty_publications_journalarticles`
 --
 ALTER TABLE `faculty_publications_journalarticles`
+  ADD KEY `faculty_uid_fk` (`faculty_uid`);
+
+--
+-- Indexes for table `faculty_publications_researchgrants`
+--
+ALTER TABLE `faculty_publications_researchgrants`
   ADD KEY `faculty_uid_fk` (`faculty_uid`);
 
 --
@@ -270,10 +387,40 @@ ALTER TABLE `faculty_users`
 --
 
 --
+-- Constraints for table `faculty_creativeworks`
+--
+ALTER TABLE `faculty_creativeworks`
+  ADD CONSTRAINT `faculty_creativeworks_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+
+--
+-- Constraints for table `faculty_publications_book`
+--
+ALTER TABLE `faculty_publications_book`
+  ADD CONSTRAINT `faculty_publications_book_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+
+--
+-- Constraints for table `faculty_publications_bookchapter`
+--
+ALTER TABLE `faculty_publications_bookchapter`
+  ADD CONSTRAINT `faculty_publications_bookchapter_ibfk_1` FOREIGN KEY (`facuilty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+
+--
+-- Constraints for table `faculty_publications_intellectualproperty`
+--
+ALTER TABLE `faculty_publications_intellectualproperty`
+  ADD CONSTRAINT `faculty_publications_intellectualproperty_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+
+--
 -- Constraints for table `faculty_publications_journalarticles`
 --
 ALTER TABLE `faculty_publications_journalarticles`
   ADD CONSTRAINT `faculty_publications_journalarticles_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+
+--
+-- Constraints for table `faculty_publications_researchgrants`
+--
+ALTER TABLE `faculty_publications_researchgrants`
+  ADD CONSTRAINT `faculty_publications_researchgrants_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

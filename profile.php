@@ -1,6 +1,7 @@
 <?php 
 session_start();
 
+$baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/'; 
 
 ?>
 <!DOCTYPE html>
@@ -58,8 +59,6 @@ session_start();
 			type="text/css"
 			href="src/plugins/cropperjs/dist/cropper.css"
 		/>
-		<link rel="stylesheet" type="text/css" href="vendors/styles/style.css" />
-
 
 		<link
 			rel="stylesheet"
@@ -71,6 +70,9 @@ session_start();
 			type="text/css"														 
 			href="src/plugins/datatables/css/responsive.bootstrap4.min.css"
 		/>
+		<link rel="stylesheet" type="text/css" href="vendors/styles/style.css" />
+	
+
 
 	</head>
 	<body>
@@ -270,7 +272,7 @@ session_start();
 							<a class="dropdown-item" href="faq.html"
 								><i class="dw dw-help"></i> Help</a
 							>
-							<?php $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/'; ?>
+							
 							<a class="dropdown-item" href="<?php echo htmlspecialchars($baseUrl . 'login/toLogout.php'); ?>"
 								><i class="dw dw-logout"></i> Log Out</a
 							>
@@ -477,7 +479,42 @@ session_start();
 						<li>
 							<a href="myresearch.html" class="dropdown-toggle no-arrow">
 								<span class="micon bi bi-book"></span
-								><span class="mtext">My Research</span>
+								><span class="mtext">Research Areas of Expertise</span>
+							</a>
+						</li>
+						<li>
+							<a href="myresearch.html" class="dropdown-toggle no-arrow">
+								<span class="micon bi bi-book"></span
+								><span class="mtext">Research Specialization/Subject Area</span>
+							</a>
+						</li>
+						<li class="dropdown">
+							<a href="javascript:;" class="dropdown-toggle">
+								<span class="micon bi bi-book"></span
+								><span class="mtext">My Publications</span>
+							</a>
+							<ul class="submenu">
+								<li><a href="#">Journal Articles</a></li>
+								<li><a href="#">Book Chapters</a></li>
+								<li><a href="#">Book</a></li>
+							</ul>
+						</li>
+						<li>
+							<a href="#" class="dropdown-toggle no-arrow">
+								<span class="micon bi bi-book"></span
+								><span class="mtext">Research Grants</span>
+							</a>
+						</li>
+						<li>
+							<a href="#" class="dropdown-toggle no-arrow">
+								<span class="micon bi bi-book"></span
+								><span class="mtext">Intellectual Property</span>
+							</a>
+						</li>
+						<li>
+							<a href="#" class="dropdown-toggle no-arrow">
+								<span class="micon bi bi-book"></span
+								><span class="mtext">Creative Works</span>
 							</a>
 						</li>
 
@@ -596,16 +633,37 @@ session_start();
 									<h5 class="mb-20 h5 text-black">My Information</h5>
 									<ul>
 										<li>
-											<span>Email Address:</span>
+											<span>Academic Rank:</span>
 											juandelacruz@bulsu.edu.ph
 										</li>
 										<li>
-											<span>Affiliation</span>
+											<span>College/Campus</span>
 											Professor of Physics, Princeton University
 										</li>
+										<h5 class="mb-20 h5 text-black">Academic Background</h5>
 										<li>
-											<span>Area of Interest</span>
-											General relativity, unified field theory
+											<span>Doctorate:</span>
+											Doctor of Education (Ed.D.) in Education and Language<br>
+											Bulacan State University
+										</li>
+										<li>
+											<span class="h6">Master's Degree:</span>
+											Masters of Education (Ed.D.) in Education and Language<br>
+											Bulacan State University
+										</li>
+										<li>
+											<span>Other post-graduate studies:</span>
+											<text class="text-black">Bachelor of Science (B.S.) in Biology<br>
+											Bulacan State University
+												</text><br><br>
+											<text>Molecular Genetics-Cell Concentration<br>
+											Bulacan State University
+											</text>
+										</li>
+										<li>
+											<span class="h6">Professional Certification/License:</span>
+											Certified Teacher<br>
+											Licensed Professional Engineer
 										</li>
 
 									</ul>
@@ -615,7 +673,7 @@ session_start();
 
 								     </style>
 								     
-								     <div class="input-group justify-content-end d-none">
+								     <div class="input-group justify-content-end">
 									<span class="input-group-btn">
 									  <button class="btn btn-info custom-btn" type="reset" style="line-height:0px;">
 									    <i class="bi bi-pencil-square"></i> Edit Details
@@ -809,193 +867,193 @@ session_start();
 											
 												<div class="pd-0">
 
-<!-- add task popup start -->
-<div
-class="modal fade customscroll"
-id="task-add"
-tabindex="-1"
-role="dialog"
->
-<div
-	class="modal-dialog modal-dialog-centered"
-	role="document"
->
-	<div class="modal-content">
-		<div class="modal-header">
-			<h5
-				class="modal-title"
-				id="exampleModalLongTitle"
-			>
-				Add Research/Article
-			</h5>
-			<button
-				type="button"
-				class="close"
-				data-dismiss="modal"
-				aria-label="Close"
-				data-toggle="tooltip"
-				data-placement="bottom"
-				title=""
-				data-original-title="Close Modal"
-			>
-				<span aria-hidden="true">&times;</span>
-			</button>
-		</div>
-		<div class="modal-body pd-0">
-			<div class="task-list-form">
-				<ul>
-					<li>
-						<form action="processAddResearch.php " method="post">
-							<div class="form-group row">
-								<label class="col-md-4"
-									>Title: </label
-								>
-								<div class="col-md-8">
-									<input
-										type="text"
-										class="form-control"
-									/>
-								</div>
-							</div>
-							<div class="form-group row">
-								<label class="col-md-4"
-									>Co-Authors: </label
-								>
-							
-								<div class="col-md-8">
-									<input
-									style="width:100%; font-size:0.5em"
-									type="text"
-									class="form-control date-picker"
-									data-role="tagsinput"
-									placeholder="Use comma (,) as separator if multiple authors"
-									value="Sample N. Name"
-									name="name"
-								/>
-								
-								</div>
-							</div>
-							<div class="form-group row">
-								<label class="col-md-4"
-									>Publication date: </label
-								>
-								<div class="col-md-8">
-									<input
-										type="text"
-										class="form-control date-picker"
-									/>
-								</div>
-							</div>
-							<div class="form-group row">
-								<label class="col-md-4"
-									>Volume: </label
-								>
-								<div class="col-md-8">
-									<input
-										type="text"
-										class="form-control"
-									/>
-								</div>
-							</div>
-							<div class="form-group row">
-								<label class="col-md-4"
-									>Issue: </label
-								>
-								<div class="col-md-8">
-									<input
-										type="text"
-										class="form-control"
-									/>
-								</div>
-							</div>
-							<div class="form-group row">
-								<label class="col-md-4"
-									>Abstract: </label
-								>
-								<div class="col-md-8">
-									<textarea
-										type="text"
-										class="form-control"
-									></textarea>
-								</div>
-							</div>
-							<div class="form-group row">
-								<label class="col-md-4"
-									>PDF Attachment: </label
-								>
-								<div class="col-md-8">
-									<input
-										type="file"
-										class="form-control"
-									/>
-								</div>
-							</div>
+																	<!-- add task popup start -->
+																	<div
+																	class="modal fade customscroll"
+																	id="task-add"
+																	tabindex="-1"
+																	role="dialog"
+																	>
+																	<div
+																		class="modal-dialog modal-dialog-centered"
+																		role="document"
+																	>
+																		<div class="modal-content">
+																			<div class="modal-header">
+																				<h5
+																					class="modal-title"
+																					id="exampleModalLongTitle"
+																				>
+																					Add Research/Article
+																				</h5>
+																				<button
+																					type="button"
+																					class="close"
+																					data-dismiss="modal"
+																					aria-label="Close"
+																					data-toggle="tooltip"
+																					data-placement="bottom"
+																					title=""
+																					data-original-title="Close Modal"
+																				>
+																					<span aria-hidden="true">&times;</span>
+																				</button>
+																			</div>
+																			<div class="modal-body pd-0">
+																				<div class="task-list-form">
+																					<ul>
+																						<li>
+																							<form action="processAddResearch.php " method="post">
+																								<div class="form-group row">
+																									<label class="col-md-4"
+																										>Title: </label
+																									>
+																									<div class="col-md-8">
+																										<input
+																											type="text"
+																											class="form-control"
+																										/>
+																									</div>
+																								</div>
+																								<div class="form-group row">
+																									<label class="col-md-4"
+																										>Co-Authors: </label
+																									>
+																								
+																									<div class="col-md-8">
+																										<input
+																										style="width:100%; font-size:0.5em"
+																										type="text"
+																										class="form-control date-picker"
+																										data-role="tagsinput"
+																										placeholder="Use comma (,) as separator if multiple authors"
+																										value="Sample N. Name"
+																										name="name"
+																									/>
+																									
+																									</div>
+																								</div>
+																								<div class="form-group row">
+																									<label class="col-md-4"
+																										>Publication date: </label
+																									>
+																									<div class="col-md-8">
+																										<input
+																											type="text"
+																											class="form-control date-picker"
+																										/>
+																									</div>
+																								</div>
+																								<div class="form-group row">
+																									<label class="col-md-4"
+																										>Volume: </label
+																									>
+																									<div class="col-md-8">
+																										<input
+																											type="text"
+																											class="form-control"
+																										/>
+																									</div>
+																								</div>
+																								<div class="form-group row">
+																									<label class="col-md-4"
+																										>Issue: </label
+																									>
+																									<div class="col-md-8">
+																										<input
+																											type="text"
+																											class="form-control"
+																										/>
+																									</div>
+																								</div>
+																								<div class="form-group row">
+																									<label class="col-md-4"
+																										>Abstract: </label
+																									>
+																									<div class="col-md-8">
+																										<textarea
+																											type="text"
+																											class="form-control"
+																										></textarea>
+																									</div>
+																								</div>
+																								<div class="form-group row">
+																									<label class="col-md-4"
+																										>PDF Attachment: </label
+																									>
+																									<div class="col-md-8">
+																										<input
+																											type="file"
+																											class="form-control"
+																										/>
+																									</div>
+																								</div>
 
-							<div class="form-group row d-none">
-								<label class="col-md-4"
-									>Assigned to</label
-								>
-								<div class="col-md-8">
-									<select
-										class="selectpicker form-control"
-										data-style="btn-outline-primary"
-										title="Not Chosen"
-										multiple=""
-										data-selected-text-format="count"
-										data-count-selected-text="{0} people selected"
-									>
-										<option>Ferdinand M.</option>
-										<option>Don H. Rabon</option>
-										<option>Ann P. Harris</option>
-										<option>
-											Katie D. Verdin
-										</option>
-										<option>
-											Christopher S. Fulghum
-										</option>
-										<option>
-											Matthew C. Porter
-										</option>
-									</select>
-								</div>
-							</div>
-							<div class="form-group row mb-0 d-none">
-								<label class="col-md-4"
-									>Due Date</label
-								>
-								<div class="col-md-8">
-									<input
-										type="text"
-										class="form-control date-picker"
-									/>
-								</div>
-							</div>
-							<div class="modal-footer">
-			<button
-				type="submit"
-				class="btn btn-primary"
-			>
-				Add
-			</button>
-			<button
-				type="button"
-				class="btn btn-secondary"
-				data-dismiss="modal"
-			>
-				Close
-			</button>
-		</div>
-						</form>
-					</li>
-				</ul>
-			</div>
+																								<div class="form-group row d-none">
+																									<label class="col-md-4"
+																										>Assigned to</label
+																									>
+																									<div class="col-md-8">
+																										<select
+																											class="selectpicker form-control"
+																											data-style="btn-outline-primary"
+																											title="Not Chosen"
+																											multiple=""
+																											data-selected-text-format="count"
+																											data-count-selected-text="{0} people selected"
+																										>
+																											<option>Ferdinand M.</option>
+																											<option>Don H. Rabon</option>
+																											<option>Ann P. Harris</option>
+																											<option>
+																												Katie D. Verdin
+																											</option>
+																											<option>
+																												Christopher S. Fulghum
+																											</option>
+																											<option>
+																												Matthew C. Porter
+																											</option>
+																										</select>
+																									</div>
+																								</div>
+																								<div class="form-group row mb-0 d-none">
+																									<label class="col-md-4"
+																										>Due Date</label
+																									>
+																									<div class="col-md-8">
+																										<input
+																											type="text"
+																											class="form-control date-picker"
+																										/>
+																									</div>
+																								</div>
+																								<div class="modal-footer">
+																				<button
+																					type="submit"
+																					class="btn btn-primary"
+																				>
+																					Add
+																				</button>
+																				<button
+																					type="button"
+																					class="btn btn-secondary"
+																					data-dismiss="modal"
+																				>
+																					Close
+																				</button>
+																			</div>
+																							</form>
+																						</li>
+																					</ul>
+																				</div>
 
-		</div>
+																			</div>
 
-	</div>
-</div>
-</div>
-<!-- add task popup End -->
+																		</div>
+																	</div>
+																	</div>
+																	<!-- add task popup End -->
 													<div class="profile-timeline">
 														<div class="row">
 															<div class="col-md-4 ml-auto">
@@ -1303,6 +1361,22 @@ role="dialog"
 																	/>
 																</div>
 																<div class="form-group">
+																	<label>Academic Rank</label>
+																	<input
+																		class="form-control form-control-lg"
+																		type="text"
+																		value="Professor I"
+																	/>
+																</div>
+																<div class="form-group">
+																	<label>College/Campus</label>
+																	<input
+																		class="form-control form-control-lg"
+																		type="text"
+																		value="College of Science"
+																	/>
+																</div>
+																<div class="form-group">
 																	<label>Affiliation	</label> <small>(Separate Using "," e.g. Affiliation1, Affiliation2)</small>
 																	<input
 																		class="form-control form-control-lg"
@@ -1518,77 +1592,166 @@ role="dialog"
 						</div>
 					</div>
 				</div>
+				
 				<div class="card-box pd-20 height-100-p mb-30">
-						<div class="row align-items-center">
-							<div class="col-md-12">
-							<div class="pd-20">
-									<h4 class="text-blue h4">My Research</h4>
-								</div>
-								<div class="pb-20">
-									<table
-										class="data-table table stripe hover nowrap  "
+				<div class="card-box pb-10">
+				<div class="col-md-12 col-sm-12 text-right pt-2">
+								<div class="dropdown">
+									<a
+										class="btn btn-primary dropdown-toggle"
+										href="#"
+										role="button"
+										data-toggle="dropdown"
 									>
-								
-										<thead>
-											<tr>
-												<th class="table-plus datatable-nosort">Title</th>
-												<th>Authors</th>
-												<th>Publication Date</th>
-												<th>Volume</th>
-												<th>Issue</th>
-												<th>Abstract</th>
-												<th>PDF Attachment</th>
-												<th>Actions</th>
-											</tr>
-										</thead>
-										<tbody>
-											<tr>
-												<td class="table-plus">Sample Research Title</td>
-												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
-												<td>July 1, 2024</td>
-												<td>23</td>
-												<td>6</td>
-												<td style="  white-space:nowrap;
-												overflow:hidden;
-												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
-												<td><a href="#">pdf</a></td>
-												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
-											
-											</tr>
-											<tr>
-												<td class="table-plus">Sample Research Title</td>
-												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
-												<td>July 1, 2024</td>
-												<td>23</td>
-												<td>6</td>
-												<td style="  white-space:nowrap;
-												overflow:hidden;
-												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
-												<td><a href="#">pdf</a></td>
-												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
-											
-											</tr>
-											<tr>
-												<td class="table-plus">Sample Research Title</td>
-												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
-												<td>July 1, 2024</td>
-												<td>23</td>
-												<td>6</td>
-												<td style="  white-space:nowrap;
-												overflow:hidden;
-												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
-												<td><a href="#">pdf</a></td>
-												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
-											
-											</tr>
-							
-											
-										</tbody>
-									</table>
+										Research Areas of Expertise
+									</a>
+									<div class="dropdown-menu dropdown-menu-right">
+										<a class="dropdown-item" href="#">Research Specialization/Subject Area</a>
+										<a class="dropdown-item" href="#">My Publications</a>
+										<a class="dropdown-item" href="#">Research Grants</a>
+										<a class="dropdown-item" href="#">Intellectual Property</a>
+										<a class="dropdown-item" href="#">Creative Works</a>
+									</div>
 								</div>
 							</div>
+					<div class="h5 pd-20 mb-0">Research Areas of Expertise</div>
 
-						</div>
+					<table class="	data-table table stripe hover">
+						<thead>
+							<tr>
+								<th class="table-plus">Name</th>
+								<th>Total Published Article</th>
+								<th>Education</th>
+								<th>Expertise</th>
+								<th>Account Created</th>
+								<th>Verified(?)</th>
+								<th class="datatable-nosort">Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+						<tr>
+								<td class="table-plus">
+									<div class="name-avatar d-flex align-items-center">
+										<div class="avatar mr-2 flex-shrink-0">
+											<img
+												src="vendors/images/photo1.jpg"
+												class="border-radius-100 shadow"
+												width="40"
+												height="40"
+												alt=""
+											/>
+										</div>
+										<div class="txt">
+											<div class="weight-600">Jennifer O. Oster</div>
+										</div>
+									</div>
+								</td>
+								<td>23</td>
+								<td>Professional Degree</td>
+								<td>PHP, Python</td>
+								<td>19 Oct 2020</td>
+								<td>
+									<span
+										class="badge badge-pill"
+										data-bgcolor="#e7ebf5"
+										data-color="#265ed7"
+										>Account Verified</span
+									>
+								</td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<td class="table-plus">
+									<div class="name-avatar d-flex align-items-center">
+										<div class="avatar mr-2 flex-shrink-0">
+											<img
+												src="vendors/images/photo1.jpg"
+												class="border-radius-100 shadow"
+												width="40"
+												height="40"
+												alt=""
+											/>
+										</div>
+										<div class="txt">
+											<div class="weight-600">Jennifer O. Oster</div>
+										</div>
+									</div>
+								</td>
+								<td>23</td>
+								<td>Professional Degree</td>
+								<td>PHP, Python</td>
+								<td>19 Oct 2020</td>
+								<td>
+									<span
+										class="badge badge-pill"
+										data-bgcolor="#e7ebf5"
+										data-color="#265ed7"
+										>Account Verified</span
+									>
+								</td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<td class="table-plus">
+									<div class="name-avatar d-flex align-items-center">
+										<div class="avatar mr-2 flex-shrink-0">
+											<img
+												src="vendors/images/photo1.jpg"
+												class="border-radius-100 shadow"
+												width="40"
+												height="40"
+												alt=""
+											/>
+										</div>
+										<div class="txt">
+											<div class="weight-600">Jennifer O. Oster</div>
+										</div>
+									</div>
+								</td>
+								<td>23</td>
+								<td>Professional Degree</td>
+								<td>PHP, Python</td>
+								<td>19 Oct 2020</td>
+								<td>
+									<span
+										class="badge badge-pill"
+										data-bgcolor="#e7ebf5"
+										data-color="#265ed7"
+										>Account Verified</span
+									>
+								</td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
 					</div>
 				<div class="footer-wrap pd-20 mb-20 card-box">
 Faculty Profile Management System 2024
@@ -1618,6 +1781,8 @@ Faculty Profile Management System 2024
 		<script src="src/plugins/datatables/js/vfs_fonts.js"></script>
 		<!-- Datatable Setting js -->
 		<script src="vendors/scripts/datatable-setting.js"></script>
+		
+		
 
 		<!-- bootstrap-tagsinput js -->
 		<script src="src/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js"></script>
