@@ -1,13 +1,13 @@
 $('document').ready(function(){
 	$('.data-table').DataTable({
-		scrollCollapse: true,
+		scrollCollapse: false,
 		autoWidth: false,
 		responsive: true,
 		columnDefs: [{
-			targets: "datatable-nosort",
-			orderable: false,
+		  targets: 1, // Apply to the first column
+			width:"100px"
 		}],
-		"lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+		"lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "Awlwl"]],   //mostly
 		"language": {
 			"info": "_START_-_END_ of _TOTAL_ entries",
 			searchPlaceholder: "Search",
@@ -26,7 +26,7 @@ $('document').ready(function(){
 			targets: "datatable-nosort",
 			orderable: false,
 		}],
-		"lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+		"lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "Alwl"]],
 		"language": {
 			"info": "_START_-_END_ of _TOTAL_ entries",
 			searchPlaceholder: "Search",
@@ -60,7 +60,7 @@ $('document').ready(function(){
 		'scrollCollapse': true,
 		'autoWidth': false,
 		'responsive': true,
-		"lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+		"lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "Awll"]],
 		"language": {
 			"info": "_START_-_END_ of _TOTAL_ entries",
 			searchPlaceholder: "Search",

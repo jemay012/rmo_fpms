@@ -286,7 +286,7 @@ $('document').ready(function(){
 			targets: "datatable-nosort",
 			orderable: false,
 		}],
-		"lengthMenu": [[5, 25, 50, -1], [5, 25, 50, "All"]],
+		"lengthMenu": [[5, 25, 50, -1], [5, 25, 50, "all"]],
 		"language": {
 			"info": "_START_-_END_ of _TOTAL_ entries",
 			searchPlaceholder: "Search",

@@ -1,0 +1,17 @@
+									<style>/* Ensure the table and its container have proper styling 
+									table.dataTable {
+									width: 100% !important; /* Make sure the table takes full width */
+									table-layout: auto;     /* Allow the table to adjust its layout automatically 
+									}
+
+									.dataTables_wrapper {
+									overflow-x: auto; /* Add horizontal scrolling if the table overflows 
+									}
+
+									.dataTables_scroll {
+									overflow: hidden;  Prevent extra scroll bars within the DataTables container 
+									}*/
+								</style>
+
+
+this is for table to avoid collapsing
