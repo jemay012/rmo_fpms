@@ -508,9 +508,20 @@
 					</div>
 							<!-- Export Datatable start -->
 							<div class="card-box mb-30">
-								<div class="pd-20">
+								<div class="row">
+								<div class="pd-20 col-6">
 									<h4 class="text-blue h4">Faculty List</h4>
 								</div>
+								<div class="pd-20 col-6 d-flex justify-content-end">
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+        Open Form
+    </button>
+</div>
+
+								</div>
+	
+					
 
 
 								<div class="pb-20">
@@ -698,6 +709,8 @@
 											
 										</tbody>
 									</table>
+
+
 								</div>
 							</div>
 							<!-- Export Datatable End -->
@@ -709,6 +722,96 @@
 Faculty Profile Management System 2024
 				</div>
 			</div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Modal Form</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form>
+                    <div class="modal-body">
+                        <!-- Text Input -->
+                        <div class="form-group">
+                            <label for="textInput">Text Input</label>
+                            <input type="text" class="form-control" id="textInput" placeholder="Enter text">
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="form-group">
+                            <label for="passwordInput">Password Input</label>
+                            <input type="password" class="form-control" id="passwordInput" placeholder="Password">
+                        </div>
+
+                        <!-- Email Input -->
+                        <div class="form-group">
+                            <label for="emailInput">Email Input</label>
+                            <input type="email" class="form-control" id="emailInput" placeholder="Enter email">
+                        </div>
+
+                        <!-- Select Input -->
+                        <div class="form-group">
+                            <label for="selectInput">Select Input</label>
+                            <select class="form-control" id="selectInput">
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="option1">Option 1</option>
+                                <option value="option2">Option 2</option>
+                                <option value="option3">Option 3</option>
+                            </select>
+                        </div>
+
+                        <!-- Checkbox Input -->
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="checkboxInput">
+                            <label class="form-check-label" for="checkboxInput">
+                                Checkbox Option
+                            </label>
+                        </div>
+
+                        <!-- Radio Buttons -->
+                        <div class="form-group">
+                            <label>Radio Buttons</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="radioOptions" id="radio1" value="option1">
+                                <label class="form-check-label" for="radio1">
+                                    Radio Option 1
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="radioOptions" id="radio2" value="option2">
+                                <label class="form-check-label" for="radio2">
+                                    Radio Option 2
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Date Input -->
+                        <div class="form-group">
+                            <label for="dateInput">Date Input</label>
+                            <input type="date" class="form-control" id="dateInput">
+                        </div>
+
+                        <!-- File Input -->
+                        <div class="form-group">
+                            <label for="fileInput">File Input</label>
+                            <input type="file" class="form-control-file" id="fileInput">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
 		</div>
 
 

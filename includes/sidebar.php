@@ -1,9 +1,9 @@
 <div class="left-side-bar">
 			<div class="brand-logo">
 				<a href="index.html">
-					<img src="vendors/images/bfms-logo.svg" alt="" class="dark-logo" />
+					<img src="/rmo_fpms/vendors/images/bfms-logo.svg" alt="" class="dark-logo" />
 					<img
-						src="vendors/images/bfms-logo-white.svg"
+						src="/rmo_fpms/vendors/images/bfms-logo-white.svg"
 						alt=""
 						class="light-logo"
 					/>

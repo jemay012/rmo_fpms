@@ -7,7 +7,7 @@ $('document').ready(function(){
 		  targets: 1, // Apply to the first column
 			width:"100px"
 		}],
-		"lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "Awlwl"]],   //mostly
+		"lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "Show All"]],   //mostly
 		"language": {
 			"info": "_START_-_END_ of _TOTAL_ entries",
 			searchPlaceholder: "Search",
