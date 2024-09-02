@@ -556,9 +556,9 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 											Bulacan State University
 										</li>
 										<li>
-											<span class="h6">Master's Degree:</span>
-											Masters of Education (Ed.D.) in Education and Language<br>
-											Bulacan State University
+											<span>Master's Degree:</span>
+											<span style="font-weight:500; font-size:14px;">Masters of Education (Ed.D.) in Education and Language</span>
+											<span style="font-weight:500; font-size:12px;">Bulacan State University</span>
 										</li>
 										<li>
 											<span>Other post-graduate studies:</span>
@@ -573,6 +573,10 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 											<span class="h6">Professional Certification/License:</span>
 											Certified Teacher<br>
 											Licensed Professional Engineer
+										</li>
+										<li>
+											<span class="h6">Expertise:</span>
+												<a href="#"><?php echo "Add Expertise" ?> </a>
 										</li>
 
 									</ul>
