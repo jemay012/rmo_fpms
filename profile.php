@@ -71,7 +71,22 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 			href="src/plugins/datatables/css/responsive.bootstrap4.min.css"
 		/>
 		<link rel="stylesheet" type="text/css" href="vendors/styles/style.css" />
-	
+	    <script>
+      function loadContent() {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', 'loadContent.php?edit=true', true);
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === 4 && xhr.status === 200) {
+            document.getElementById('content').innerHTML = xhr.responseText;
+          }
+        };
+        xhr.send();
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('editButton').addEventListener('click', loadContent);
+      });
+    </script>
 
 
 	</head>
@@ -582,14 +597,12 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 									</ul>
 									
 								</div>
-								<style>
 
-								     </style>
 								     
-								     <div class="input-group justify-content-end d-none">
+								     <div class="input-group justify-content-end">
 									<span class="input-group-btn">
-									  <button class="btn btn-info custom-btn" type="reset" style="line-height:0px;">
-									    <i class="bi bi-pencil-square"></i> Edit Details
+									  <button id="editButton" class="btn btn-info custom-btn"  style="line-height:0px;">
+									    <i class="bi bi-pencil-square" ></i> Edit Details
 									  </button>
 									</span>
 								     </div>
