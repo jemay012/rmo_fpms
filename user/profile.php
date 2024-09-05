@@ -1,6 +1,14 @@
 <?php 
 session_start();
-
+ $faculty_uid = $_SESSION['faculty_uid'];
+if (isset($_GET['edit']) && $_GET['edit'] === "true") {
+    // Do something when edit is exactly "true"
+    echo "Edit is true";
+	$edit = 1;
+} else {
+    // Do nothing
+    $edit = 0;
+}
 $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/'; 
 
 ?>
@@ -15,19 +23,19 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 		<link
 			rel="apple-touch-icon"
 			sizes="180x180"
-			href="vendors/images/apple-touch-icon.png"
+			href="/rmo_fpms/vendors/images/apple-touch-icon.png"
 		/>
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="32x32"
-			href="vendors/images/favicon-32x32.png"
+			href="/rmo_fpms/vendors/images/favicon-32x32.png"
 		/>
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="16x16"
-			href="vendors/images/favicon-16x16.png"
+			href="/rmo_fpms/vendors/images/favicon-16x16.png"
 		/>
 
 		<!-- Mobile Specific Metas -->
@@ -42,51 +50,35 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 			rel="stylesheet"
 		/>
 		<!-- CSS -->
-		<link rel="stylesheet" type="text/css" href="vendors/styles/core.css" />
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/core.css" />
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="vendors/styles/icon-font.min.css"
+			href="/rmo_fpms/vendors/styles/icon-font.min.css"
 		/>
 				<!-- bootstrap-tagsinput css -->
 				<link
 				rel="stylesheet"
 				type="text/css"
-				href="src/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css"
+				href="/rmo_fpms/src/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css"
 			/>
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="src/plugins/cropperjs/dist/cropper.css"
+			href="/rmo_fpms/src/plugins/cropperjs/dist/cropper.css"
 		/>
 
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="src/plugins/datatables/css/dataTables.bootstrap4.min.css"
+			href="/rmo_fpms/src/plugins/datatables/css/dataTables.bootstrap4.min.css"
 		/>
 		<link
 			rel="stylesheet"
 			type="text/css"														 
-			href="src/plugins/datatables/css/responsive.bootstrap4.min.css"
+			href="/rmo_fpms/src/plugins/datatables/css/responsive.bootstrap4.min.css"
 		/>
-		<link rel="stylesheet" type="text/css" href="vendors/styles/style.css" />
-	    <script>
-      function loadContent() {
-        var xhr = new XMLHttpRequest();
-        xhr.open('GET', 'loadContent.php?edit=true', true);
-        xhr.onreadystatechange = function () {
-          if (xhr.readyState === 4 && xhr.status === 200) {
-            document.getElementById('content').innerHTML = xhr.responseText;
-          }
-        };
-        xhr.send();
-      }
-
-      document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('editButton').addEventListener('click', loadContent);
-      });
-    </script>
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/style.css" />
 
 
 	</head>
@@ -95,7 +87,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 		<div class="pre-loader">
 			<div class="pre-loader-box">
 				<div class="loader-logo">
-					<img src="vendors/images/bfms-logo.svg" alt="" />
+					<img src="/rmo_fpms/vendors/images/bfms-logo.svg" alt="" />
 				</div>
 				<div class="loader-progress" id="progress_div">
 					<div class="bar" id="bar1"></div>
@@ -199,7 +191,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 								<ul>
 									<li>
 										<a href="#">
-											<img src="vendors/images/img.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/img.jpg" alt="" />
 											<h3>John Doe</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -209,7 +201,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 									</li>
 									<li>
 										<a href="#">
-											<img src="vendors/images/photo1.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/photo1.jpg" alt="" />
 											<h3>Lea R. Frith</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -219,7 +211,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 									</li>
 									<li>
 										<a href="#">
-											<img src="vendors/images/photo2.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/photo2.jpg" alt="" />
 											<h3>Erik L. Richards</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -229,7 +221,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 									</li>
 									<li>
 										<a href="#">
-											<img src="vendors/images/photo3.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/photo3.jpg" alt="" />
 											<h3>John Doe</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -239,7 +231,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 									</li>
 									<li>
 										<a href="#">
-											<img src="vendors/images/photo4.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/photo4.jpg" alt="" />
 											<h3>Renee I. Hansen</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -249,7 +241,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 									</li>
 									<li>
 										<a href="#">
-											<img src="vendors/images/img.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/img.jpg" alt="" />
 											<h3>Vicki M. Coleman</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -271,7 +263,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 							data-toggle="dropdown"
 						>
 							<span class="user-icon">
-								<img src="vendors/images/photo1.jpg" alt="" />
+								<img src="/rmo_fpms/vendors/images/photo1.jpg" alt="" />
 							</span>
 							<span class="user-name">Juan Dela Cruz</span>
 						</a>
@@ -476,15 +468,16 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 		<div class="main-container">
 			<div class="pd-ltr-20 xs-pd-20-10">
 				<div class="min-height-200px">
-					<div class="card-box pd-20 height-100-p mb-30">
+					<div class="card-box pd-20  mb-30">
 						<div class="row align-items-center">
 							<div class="col-md-4">
-								<img src="vendors/images/banner-img.png" alt="" />
+								<img src="/rmo_fpms/vendors/images/banner-img.png" alt="" />
 							</div>
 							<div class="col-md-8">
+
 								<h4 class="font-20 weight-500 mb-10 ">
 									Welcome!
-									<div class="weight-600 font-30 text-blue"><?php echo $_SESSION['name'] ?></div>
+									<div class="weight-600 font-30 text-blue"><?php echo $_SESSION['name'] . $faculty_uid ?></div>
 								</h4>
 								<p class="font-18 max-width-600">
 									Dummy text, also known as filler text, is a sequence of Latin words that are used as a placeholder in graphic and typographic design. It is often used to demonstrate the look and feel of a design, such as a website, brochure, or book, without having to worry about the actual content.
@@ -504,7 +497,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										><i class="fa fa-pencil"></i
 									></a>
 									<img
-										src="vendors/images/photo1.jpg"
+										src="/rmo_fpms/vendors/images/photo1.jpg"
 										alt=""
 										class="avatar-photo"
 									/>
@@ -525,7 +518,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 													<div class="img-container">
 														<img
 															id="image"
-															src="vendors/images/photo2.jpg"
+															src="/rmo_fpms/vendors/images/photo2.jpg"
 															alt="Picture"
 														/>
 													</div>
@@ -552,7 +545,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 								<p class="text-center text-muted font-14">
 									Lorem ipsum dolor sit amet
 								</p>
-								<div class="profile-info">	
+								<div class="profile-info" id="profile-info">	
 
 									<h5 class="mb-20 h5 text-black">My Information</h5>
 									<ul>
@@ -591,7 +584,51 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										</li>
 										<li>
 											<span class="h6">Expertise:</span>
-												<a href="#"><?php echo "Add Expertise" ?> </a>
+
+<?php 
+require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+try {
+    // Create a PDO instance (connect to the database)
+    // Prepare a SQL query to fetch rows based on logged-in faculty_uid
+    $stmt = $conn->prepare("SELECT division, sub_category FROM faculty_research_division WHERE faculty_uid = :faculty_uid");
+    // Bind the logged-in faculty UID to the SQL query
+    $stmt->bindParam(':faculty_uid', $faculty_uid);
+    // Execute the query
+    $stmt->execute();
+    // Fetch all the results as an associative array
+    $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // Check if any results were returned
+    if ($results) {
+
+        // Loop through and display each row in the table
+        foreach ($results as $row) {
+			echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['sub_category']) . "</div>";
+        }
+    } else {
+        // No results found for the current faculty_uid
+        echo "No records found for faculty_uid: " . htmlspecialchars($faculty_uid);
+    }
+} catch (PDOException $e) {
+    // Display error message if something goes wrong
+    echo "Error: " . $e->getMessage();
+}
+
+// Close the database connection
+$pdo = null;
+?>
+
+
+
+
+											
+											<?php 
+											if ($edit === 1){
+												echo '<a href="#" data-toggle="modal" data-target="#exampleModal">'. "Add Expertise".' </a>';
+											}
+
+											?>
+												
 										</li>
 
 									</ul>
@@ -601,9 +638,24 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 								     
 								     <div class="input-group justify-content-end">
 									<span class="input-group-btn">
-									  <button id="editButton" class="btn btn-info custom-btn"  style="line-height:0px;">
-									    <i class="bi bi-pencil-square" ></i> Edit Details
-									  </button>
+										<?php if($edit===0){
+											echo '
+																					<a href="?edit=true#profile-info" class="btn btn-info custom-btn" style="line-height:0px;" id="editButton">
+										<i class="bi bi-pencil-square"></i> Edit Details
+										</a>
+											';
+										}
+										else if($edit===1){
+											echo '
+											<a href="profile.php#profile-info" class="btn btn-primary custom-btn" style="line-height:0px;" id="editButton">
+											<i class="bi bi-pencil-square"></i> Done
+											</a>
+											';
+										}
+										?>
+
+
+
 									</span>
 								     </div>
 								<div class="profile-social d-none" >
@@ -1519,7 +1571,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 					</div>
 				</div>
 				
-				<div class="card-box pd-20 height-100-p mb-30">
+				<div class="card-box pd-20 mb-30">
 				<div class="card-box pb-10">
 				<div class="col-md-12 col-sm-12 text-right pt-2">
 								<div class="dropdown">
@@ -1560,7 +1612,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 									<div class="name-avatar d-flex align-items-center">
 										<div class="avatar mr-2 flex-shrink-0">
 											<img
-												src="vendors/images/photo1.jpg"
+												src="/rmo_fpms/vendors/images/photo1.jpg"
 												class="border-radius-100 shadow"
 												width="40"
 												height="40"
@@ -1600,7 +1652,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 									<div class="name-avatar d-flex align-items-center">
 										<div class="avatar mr-2 flex-shrink-0">
 											<img
-												src="vendors/images/photo1.jpg"
+												src="/rmo_fpms/vendors/images/photo1.jpg"
 												class="border-radius-100 shadow"
 												width="40"
 												height="40"
@@ -1640,7 +1692,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 									<div class="name-avatar d-flex align-items-center">
 										<div class="avatar mr-2 flex-shrink-0">
 											<img
-												src="vendors/images/photo1.jpg"
+												src="/rmo_fpms/vendors/images/photo1.jpg"
 												class="border-radius-100 shadow"
 												width="40"
 												height="40"
@@ -1686,32 +1738,241 @@ Faculty Profile Management System 2024
 		</div>
 
 
-		<!-- js -->
-		<script src="vendors/scripts/core.js"></script>
-		<script src="vendors/scripts/script.min.js"></script>
-		<script src="vendors/scripts/process.js"></script>
-		<script src="vendors/scripts/layout-settings.js"></script>
-		<script src="src/plugins/cropperjs/dist/cropper.js"></script>
+		<style>
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .division-label {
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .subcategory {
+            margin-left: 20px;
+        }
+    </style>
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content p-4">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">BulSU Research Division
+</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
 
-		<script src="src/plugins/datatables/js/jquery.dataTables.min.js"></script>
-		<script src="src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
-		<script src="src/plugins/datatables/js/dataTables.responsive.min.js"></script>
-		<script src="src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+                <form action="submit_form.php" method="post">
+            <!-- Division I -->
+            <div class="form-group">
+                <label class="division-label">Division I: Culture, Heritage, Architecture, Arts, Design, and Tourism</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Culture" id="culture">
+                    <label class="form-check-label" for="culture">
+                        Culture
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Heritage" id="heritage">
+                    <label class="form-check-label" for="heritage">
+                        Heritage
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Architecture" id="architecture">
+                    <label class="form-check-label" for="architecture">
+                        Architecture
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Arts" id="arts">
+                    <label class="form-check-label" for="arts">
+                        Arts
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Design" id="design">
+                    <label class="form-check-label" for="design">
+                        Design
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Tourism" id="tourism">
+                    <label class="form-check-label" for="tourism">
+                        Tourism
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division II -->
+            <div class="form-group">
+                <label class="division-label">Division II: Pure and Applied Science, Environment and Agriculture</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Pure Science" id="pure-science">
+                    <label class="form-check-label" for="pure-science">
+                        Pure Science
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Applied Science" id="applied-science">
+                    <label class="form-check-label" for="applied-science">
+                        Applied Science
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Environment" id="environment">
+                    <label class="form-check-label" for="environment">
+                        Environment
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Agriculture" id="agriculture">
+                    <label class="form-check-label" for="agriculture">
+                        Agriculture
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division III -->
+            <div class="form-group">
+                <label class="division-label">Division III: Education, Language, Social Science, and Humanities</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Education" id="education">
+                    <label class="form-check-label" for="education">
+                        Education
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Language" id="language">
+                    <label class="form-check-label" for="language">
+                        Language
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Social Science" id="social-science">
+                    <label class="form-check-label" for="social-science">
+                        Social Science
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Humanities" id="humanities">
+                    <label class="form-check-label" for="humanities">
+                        Humanities
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division IV -->
+            <div class="form-group">
+                <label class="division-label">Division IV: Health Science and Wellness</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Health Science" id="health-science">
+                    <label class="form-check-label" for="health-science">
+                        Health Science
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Wellness" id="wellness">
+                    <label class="form-check-label" for="wellness">
+                        Wellness
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division V -->
+            <div class="form-group">
+                <label class="division-label">Division V: Business and Public Governance</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Business" id="business">
+                    <label class="form-check-label" for="business">
+                        Business
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Public Governance" id="public-governance">
+                    <label class="form-check-label" for="public-governance">
+                        Public Governance
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division VI -->
+            <div class="form-group">
+                <label class="division-label">Division VI: Artificial Intelligence, Digital Technology, and Innovation</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Artificial Intelligence" id="ai">
+                    <label class="form-check-label" for="ai">
+                        Artificial Intelligence
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Digital Technology" id="digital-technology">
+                    <label class="form-check-label" for="digital-technology">
+                        Digital Technology
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Innovation" id="innovation">
+                    <label class="form-check-label" for="innovation">
+                        Innovation
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division VII -->
+            <div class="form-group">
+                <label class="division-label">Division VII: Engineering and Industrial Technology</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Engineering" id="engineering">
+                    <label class="form-check-label" for="engineering">
+                        Engineering
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Industrial Technology" id="industrial-technology">
+                    <label class="form-check-label" for="industrial-technology">
+                        Industrial Technology
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update</button>
+        </form>
+            </div>
+        </div>
+    </div>
+<!-- end modal -->
+
+
+		<!-- js -->
+		<script src="/rmo_fpms/vendors/scripts/core.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/script.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/process.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/layout-settings.js"></script>
+		<script src="/rmo_fpms/src/plugins/cropperjs/dist/cropper.js"></script>
+
+		<script src="/rmo_fpms/src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
 		<!-- buttons for Export datatable -->
-		<script src="src/plugins/datatables/js/dataTables.buttons.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.print.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.html5.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.flash.min.js"></script>
-		<script src="src/plugins/datatables/js/pdfmake.min.js"></script>
-		<script src="src/plugins/datatables/js/vfs_fonts.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.buttons.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.print.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.html5.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.flash.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/pdfmake.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/vfs_fonts.js"></script>
 		<!-- Datatable Setting js -->
-		<script src="vendors/scripts/datatable-setting.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/datatable-setting.js"></script>
 		
 		
 
 		<!-- bootstrap-tagsinput js -->
-		<script src="src/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js"></script>
+		<script src="/rmo_fpms/src/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js"></script>
 		<script>
 			window.addEventListener("DOMContentLoaded", function () {
 				var image = document.getElementById("image");
