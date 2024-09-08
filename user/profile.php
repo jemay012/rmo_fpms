@@ -486,9 +486,9 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 						</div>
 					</div>
 					<div class="row">
-						<div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 mb-30">
+						<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-30">
 							<div class="pd-20 card-box height-100-p">
-								<div class="profile-photo">
+								<div class="profile-photo d-none">
 									<a
 										href="modal"
 										data-toggle="modal"
@@ -541,14 +541,39 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										</div>
 									</div>
 								</div>
-								<h5 class="text-center h5 mb-0">Juan Dela Cruz</h5>
-								<p class="text-center text-muted font-14">
-									Lorem ipsum dolor sit amet
-								</p>
+								<h5 class="text-center h5 mb-0">My Information</h5>
+							
 								<div class="profile-info" id="profile-info">	
-
-									<h5 class="mb-20 h5 text-black">My Information</h5>
+									<div class="row">
+									<div class="col-12 d-flex justify-content-end">
+										<span class="input-group-btn">
+										<?php if($edit===0){
+											echo '
+											<a href="?edit=true#profile-info" class="btn btn-info custom-btn" style="line-height:0px;" id="editButton">
+										<i class="bi bi-pencil-square"></i> Edit Details
+										</a>
+											';
+										}
+										else if($edit===1){
+											echo '
+											<a href="profile.php#profile-info" class="btn btn-primary custom-btn" style="line-height:0px;" id="editButton">
+											<i class="bi bi-pencil-square"></i> Done
+											</a>
+											';
+										}
+										?>
+									</span>
+										</div>
+										<div class="col-12 d-none">
+											<h5 class="mb-20 h5 text-black">My Information</h5> 
+										</div>
+										
+									</div>
+									<div class="row">
+										
+									<div class="col-lg-6 col-sm-12">
 									<ul>
+								
 										<li>
 											<span>Academic Rank:</span>
 											juandelacruz@bulsu.edu.ph
@@ -568,6 +593,10 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 											<span style="font-weight:500; font-size:14px;">Masters of Education (Ed.D.) in Education and Language</span>
 											<span style="font-weight:500; font-size:12px;">Bulacan State University</span>
 										</li>
+										</ul>
+										</div>
+										<div class="col-lg-6 col-sm-12" >
+										<ul>
 										<li>
 											<span>Other post-graduate studies:</span>
 											<text class="text-black">Bachelor of Science (B.S.) in Biology<br>
@@ -585,38 +614,38 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										<li>
 											<span class="h6">Expertise:</span>
 
-<?php 
-require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
-try {
-    // Create a PDO instance (connect to the database)
-    // Prepare a SQL query to fetch rows based on logged-in faculty_uid
-    $stmt = $conn->prepare("SELECT division, sub_category FROM faculty_research_division WHERE faculty_uid = :faculty_uid");
-    // Bind the logged-in faculty UID to the SQL query
-    $stmt->bindParam(':faculty_uid', $faculty_uid);
-    // Execute the query
-    $stmt->execute();
-    // Fetch all the results as an associative array
-    $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+													<?php 
+													require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+													try {
+														// Create a PDO instance (connect to the database)
+														// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+														$stmt = $conn->prepare("SELECT division, sub_category FROM faculty_research_division WHERE faculty_uid = :faculty_uid");
+														// Bind the logged-in faculty UID to the SQL query
+														$stmt->bindParam(':faculty_uid', $faculty_uid);
+														// Execute the query
+														$stmt->execute();
+														// Fetch all the results as an associative array
+														$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    // Check if any results were returned
-    if ($results) {
+														// Check if any results were returned
+														if ($results) {
 
-        // Loop through and display each row in the table
-        foreach ($results as $row) {
-			echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['sub_category']) . "</div>";
-        }
-    } else {
-        // No results found for the current faculty_uid
-        echo "No records found for faculty_uid: " . htmlspecialchars($faculty_uid);
-    }
-} catch (PDOException $e) {
-    // Display error message if something goes wrong
-    echo "Error: " . $e->getMessage();
-}
+															// Loop through and display each row in the table
+															foreach ($results as $row) {
+																echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['sub_category']) . "</div>";
+															}
+														} else {
+															// No results found for the current faculty_uid
+															echo "No records found for faculty_uid: " . htmlspecialchars($faculty_uid);
+														}
+													} catch (PDOException $e) {
+														// Display error message if something goes wrong
+														echo "Error: " . $e->getMessage();
+													}
 
-// Close the database connection
-$pdo = null;
-?>
+													// Close the database connection
+													$pdo = null;
+													?>
 
 
 
@@ -630,33 +659,15 @@ $pdo = null;
 											?>
 												
 										</li>
+										</div>
+										
 
 									</ul>
-									
+									</div>
 								</div>
 
 								     
 								     <div class="input-group justify-content-end">
-									<span class="input-group-btn">
-										<?php if($edit===0){
-											echo '
-																					<a href="?edit=true#profile-info" class="btn btn-info custom-btn" style="line-height:0px;" id="editButton">
-										<i class="bi bi-pencil-square"></i> Edit Details
-										</a>
-											';
-										}
-										else if($edit===1){
-											echo '
-											<a href="profile.php#profile-info" class="btn btn-primary custom-btn" style="line-height:0px;" id="editButton">
-											<i class="bi bi-pencil-square"></i> Done
-											</a>
-											';
-										}
-										?>
-
-
-
-									</span>
 								     </div>
 								<div class="profile-social d-none" >
 									<h5 class="mb-20 h5 text-blue">Social Links</h5>
@@ -802,7 +813,7 @@ $pdo = null;
 								</div>
 							</div>
 						</div>
-						<div class="col-xl-8 col-lg-8 col-md-8 col-sm-12 mb-30">
+						<div class="col-xl-8 col-lg-8 col-md-8 col-sm-12 mb-30 d-none">
 							<div class="card-box height-100-p overflow-hidden">
 								<div class="profile-tab height-100-p">
 									<div class="tab height-100-p">

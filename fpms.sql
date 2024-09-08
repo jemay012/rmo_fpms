@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 26, 2024 at 03:39 PM
+-- Generation Time: Sep 08, 2024 at 10:35 AM
 -- Server version: 10.4.24-MariaDB
 -- PHP Version: 7.4.24
 
@@ -269,6 +269,30 @@ CREATE TABLE `faculty_publications_researchgrants` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `faculty_research_division`
+--
+
+CREATE TABLE `faculty_research_division` (
+  `faculty_uid` varchar(50) NOT NULL,
+  `division` varchar(50) NOT NULL,
+  `sub_category` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `faculty_research_division`
+--
+
+INSERT INTO `faculty_research_division` (`faculty_uid`, `division`, `sub_category`) VALUES
+('user_6e5d2232', 'Division I', 'Heritage'),
+('user_6e5d2232', 'Division III', 'Education'),
+('user_b862efdf', 'Division I', 'Culture'),
+('user_b862efdf', 'Division IV', 'Health Science'),
+('user_d2731dca', 'Division I', 'Architecture'),
+('user_d2731dca', 'Division II', 'Applied Science');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `faculty_users`
 --
 
@@ -293,7 +317,9 @@ CREATE TABLE `faculty_users` (
 
 INSERT INTO `faculty_users` (`faculty_id`, `faculty_uid`, `faculty_first_name`, `faculty_middle_name`, `faculty_last_name`, `faculty_email`, `faculty_password`, `account_status`, `isAccount_verified`, `unique_token`, `account_created`, `last_login`) VALUES
 (1, 'user_2bb61ccf', 'Qwe', '', 'Qwe', 'test@gmail.com', '$2y$10$3qRpqHkNse8bP1f7XqW3sOdB3En2EMoYoVYsXD5mtMaRMTN2Yfdqu', 'Active', 'No', '', '2024-08-07 09:31:18', '0000-00-00 00:00:00'),
-(2, 'user_6e5d2232', 'Jeremy', '', 'Dela Cruz', 'jemay01272dc@gmail.com', '$2y$10$0tGNYVKOkbZC2TIlECynF.8uEKElthLZPDvp4YXPb6aDQmx89OpKm', 'Active', 'No', '', '2024-08-16 11:26:29', '0000-00-00 00:00:00');
+(2, 'user_6e5d2232', 'Jeremy', '', 'Dela Cruz', 'jemay01272dc@gmail.com', '$2y$10$0tGNYVKOkbZC2TIlECynF.8uEKElthLZPDvp4YXPb6aDQmx89OpKm', 'Active', 'No', '', '2024-08-16 11:26:29', '0000-00-00 00:00:00'),
+(3, 'user_b862efdf', 'User', '', 'Pass', 'jemay0127232dc@gmail.com', '$2y$10$b/K9BGpNzQGSdZdHlqc0ZuApLaeHzVr75O3PUs7McmhNvnJIMZtqi', 'Active', 'No', '', '2024-09-01 12:20:22', '0000-00-00 00:00:00'),
+(4, 'user_d2731dca', 'Dev', '', 'Test', 'mro@bulsu.edu.ph', '$2y$10$75ElkYWiZxR1v.JrIXHOVepjrzQNayPWsiwLLNjiqOfNDt2Z6kHgO', 'Active', 'No', '', '2024-09-05 18:51:19', '0000-00-00 00:00:00');
 
 --
 -- Indexes for dumped tables
@@ -354,6 +380,12 @@ ALTER TABLE `faculty_publications_researchgrants`
   ADD KEY `faculty_uid_fk` (`faculty_uid`);
 
 --
+-- Indexes for table `faculty_research_division`
+--
+ALTER TABLE `faculty_research_division`
+  ADD KEY `facuilty_uid_fk` (`faculty_uid`);
+
+--
 -- Indexes for table `faculty_users`
 --
 ALTER TABLE `faculty_users`
@@ -380,7 +412,7 @@ ALTER TABLE `category_research_specialization`
 -- AUTO_INCREMENT for table `faculty_users`
 --
 ALTER TABLE `faculty_users`
-  MODIFY `faculty_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `faculty_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Constraints for dumped tables
@@ -421,6 +453,12 @@ ALTER TABLE `faculty_publications_journalarticles`
 --
 ALTER TABLE `faculty_publications_researchgrants`
   ADD CONSTRAINT `faculty_publications_researchgrants_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+
+--
+-- Constraints for table `faculty_research_division`
+--
+ALTER TABLE `faculty_research_division`
+  ADD CONSTRAINT `faculty_research_division_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
