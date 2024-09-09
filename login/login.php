@@ -86,7 +86,7 @@ if ($folderLevel === 'one'){
 									</div>
 									<div class="col-6">
 										<div class="forgot-password">
-											<a href="forgot-password.html">Forgot Password</a>
+											<a href="forgot-password.php">Forgot Password</a>
 										</div>
 									</div>
 								</div>

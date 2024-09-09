@@ -541,7 +541,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										</div>
 									</div>
 								</div>
-								<h5 class="text-center h5 mb-0">My Information</h5>
+								<h5 class="text-center h5 mb-0">Personal Information</h5>
 							
 								<div class="profile-info" id="profile-info">	
 									<div class="row">
@@ -636,7 +636,12 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 															}
 														} else {
 															// No results found for the current faculty_uid
-															echo "No records found for faculty_uid: " . htmlspecialchars($faculty_uid);
+															if ($edit === 1){
+															}
+															else{
+																echo "----------";
+															}
+																
 														}
 													} catch (PDOException $e) {
 														// Display error message if something goes wrong
