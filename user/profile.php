@@ -10,7 +10,7 @@ if (isset($_GET['edit']) && $_GET['edit'] === "true") {
     $edit = 0;
 }
 $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/'; 
-
+require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 ?>
 <!DOCTYPE html>
 <html>
@@ -576,20 +576,63 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 								
 										<li>
 											<span>Academic Rank:</span>
-											juandelacruz@bulsu.edu.ph
+											<?php 
+													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+													try {
+														// Create a PDO instance (connect to the database)
+														// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+														$stmt = $conn->prepare("SELECT faculty_academic_rank FROM faculty_users WHERE faculty_uid = :faculty_uid");
+														// Bind the logged-in faculty UID to the SQL query
+														$stmt->bindParam(':faculty_uid', $faculty_uid);
+														// Execute the query
+														$stmt->execute();
+														// Fetch all the results as an associative array
+														$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+														// Check if any results were returned
+														if ($results) {
+
+															// Loop through and display each row in the table
+															foreach ($results as $row) {
+																echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['faculty_academic_rank']) . "</div>";
+															}
+														} else {
+															// No results found for the current faculty_uid
+															if ($edit === 1){
+															}
+															else{
+																echo "----------";
+															}
+																
+														}
+													} catch (PDOException $e) {
+														// Display error message if something goes wrong
+														echo "Error: " . $e->getMessage();
+													}
+													?>
+											<?php if ($edit === 1){
+												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit Academic Rank".' </a>';
+																		} 
+											?>
 										</li>
 										<li>
 											<span>College/Campus</span>
-											Professor of Physics, Princeton University
+											<?php if ($edit === 1){
+												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit College/Campus".' </a>';
+																		} ?>
 										</li>
 										<h5 class="mb-20 h5 text-black">Academic Background</h5>
 										<li>
-											<span>Doctorate:</span>
-											Doctor of Education (Ed.D.) in Education and Language<br>
-											Bulacan State University
+											<span>Doctorate Degree:</span>
+											<?php if ($edit === 1){
+												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit Doctorate".' </a>';
+																		} ?>
 										</li>
 										<li>
 											<span>Master's Degree:</span>
+											<?php if ($edit === 1){
+												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit Master's Degree".' </a>';
+																		} ?>
 											<span style="font-weight:500; font-size:14px;">Masters of Education (Ed.D.) in Education and Language</span>
 											<span style="font-weight:500; font-size:12px;">Bulacan State University</span>
 										</li>
@@ -615,7 +658,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 											<span class="h6">Expertise:</span>
 
 													<?php 
-													require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
 														// Create a PDO instance (connect to the database)
 														// Prepare a SQL query to fetch rows based on logged-in faculty_uid
@@ -1817,6 +1860,8 @@ Faculty Profile Management System 2024
     </style>
     <!-- Modal -->
     <?php require 'modal/Expertise.php'; ?>
+
+	<?php require 'modal/academicRank.php'; ?>
 <!-- end modal -->
 
 

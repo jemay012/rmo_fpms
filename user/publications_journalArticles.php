@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<!-- Basic Page Info -->
+		<meta charset="utf-8" />
+		<title>FPMS</title>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<!-- Site favicon -->
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="/rmo_fpms/vendors/images/apple-touch-icon.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="/rmo_fpms/vendors/images/favicon-32x32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="/rmo_fpms/vendors/images/favicon-16x16.png"
+		/>
+
+		<!-- Mobile Specific Metas -->
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, maximum-scale=1"
+		/>
+
+		<!-- Google Font -->
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<!-- CSS -->
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/core.css" />
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="/rmo_fpms/vendors/styles/icon-font.min.css"
+		/>
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="/rmo_fpms/src/plugins/datatables/css/dataTables.bootstrap4.min.css"
+		/>
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="/rmo_fpms/src/plugins/datatables/css/responsive.bootstrap4.min.css"
+		/>
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/style.css" />
+
+		<!-- Global site tag (gtag.js) - Google Analytics -->
+		<script
+			async
+			src="https://www.googletagmanager.com/gtag/js?id=G-GBZ3SGGX85"
+		></script>
+		<script
+			async
+			src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973766580778258"
+			crossorigin="anonymous"
+		></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag("js", new Date());
+
+			gtag("config", "G-GBZ3SGGX85");
+		</script>
+		<!-- Google Tag Manager -->
+		<script>
+			(function (w, d, s, l, i) {
+				w[l] = w[l] || [];
+				w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+				var f = d.getElementsByTagName(s)[0],
+					j = d.createElement(s),
+					dl = l != "dataLayer" ? "&l=" + l : "";
+				j.async = true;
+				j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+				f.parentNode.insertBefore(j, f);
+			})(window, document, "script", "dataLayer", "GTM-NXZMQSS");
+		</script>
+		<!-- End Google Tag Manager -->
+	</head>
+	<body>
+		<div class="pre-loader">
+			<div class="pre-loader-box">
+				<div class="loader-logo">
+					<img src="/rmo_fpms/vendors/images/bfms-logo.svg" alt="" />
+				</div>
+				<div class="loader-progress" id="progress_div">
+					<div class="bar" id="bar1"></div>
+				</div>
+				<div class="percent" id="percent1">0%</div>
+				<div class="loading-text">Loading...</div>
+			</div>
+		</div>
+
+		<div class="header">
+			<div class="header-left">
+				<div class="menu-icon bi bi-list"></div>
+				<div
+					class="search-toggle-icon bi bi-search"
+					data-toggle="header_search"
+				></div>
+				<div class="header-search">
+					<form>
+						<div class="form-group mb-0">
+							<i class="dw dw-search2 search-icon"></i>
+							<input
+								type="text"
+								class="form-control search-input"
+								placeholder="Search Here"
+							/>
+							<div class="dropdown">
+								<a
+									class="dropdown-toggle no-arrow"
+									href="#"
+									role="button"
+									data-toggle="dropdown"
+								>
+									<i class="ion-arrow-down-c"></i>
+								</a>
+								<div class="dropdown-menu dropdown-menu-right">
+									<div class="form-group row">
+										<label class="col-sm-12 col-md-2 col-form-label"
+											>From</label
+										>
+										<div class="col-sm-12 col-md-10">
+											<input
+												class="form-control form-control-sm form-control-line"
+												type="text"
+											/>
+										</div>
+									</div>
+									<div class="form-group row">
+										<label class="col-sm-12 col-md-2 col-form-label">To</label>
+										<div class="col-sm-12 col-md-10">
+											<input
+												class="form-control form-control-sm form-control-line"
+												type="text"
+											/>
+										</div>
+									</div>
+									<div class="form-group row">
+										<label class="col-sm-12 col-md-2 col-form-label"
+											>Subject</label
+										>
+										<div class="col-sm-12 col-md-10">
+											<input
+												class="form-control form-control-sm form-control-line"
+												type="text"
+											/>
+										</div>
+									</div>
+									<div class="text-right">
+										<button class="btn btn-primary">Search</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+			<div class="header-right">
+				<div class="dashboard-setting user-notification d-none">
+					<div class="dropdown">
+						<a
+							class="dropdown-toggle no-arrow"
+							href="javascript:;"
+							data-toggle="right-sidebar"
+						>
+							<i class="dw dw-settings2"></i>
+						</a>
+					</div>
+				</div>
+				<div class="user-notification d-none">
+					<div class="dropdown">
+						<a
+							class="dropdown-toggle no-arrow"
+							href="#"
+							role="button"
+							data-toggle="dropdown"
+						>
+							<i class="icon-copy dw dw-notification"></i>
+							<span class="badge notification-active"></span>
+						</a>
+						<div class="dropdown-menu dropdown-menu-right">
+							<div class="notification-list mx-h-350 customscroll">
+								<ul>
+									<li>
+										<a href="#">
+											<img src="/rmo_fpms/vendors/images/img.jpg" alt="" />
+											<h3>John Doe</h3>
+											<p>
+												Lorem ipsum dolor sit amet, consectetur adipisicing
+												elit, sed...
+											</p>
+										</a>
+									</li>
+									<li>
+										<a href="#">
+											<img src="/rmo_fpms/vendors/images/photo1.jpg" alt="" />
+											<h3>Lea R. Frith</h3>
+											<p>
+												Lorem ipsum dolor sit amet, consectetur adipisicing
+												elit, sed...
+											</p>
+										</a>
+									</li>
+									<li>
+										<a href="#">
+											<img src="/rmo_fpms/vendors/images/photo2.jpg" alt="" />
+											<h3>Erik L. Richards</h3>
+											<p>
+												Lorem ipsum dolor sit amet, consectetur adipisicing
+												elit, sed...
+											</p>
+										</a>
+									</li>
+									<li>
+										<a href="#">
+											<img src="/rmo_fpms/vendors/images/photo3.jpg" alt="" />
+											<h3>John Doe</h3>
+											<p>
+												Lorem ipsum dolor sit amet, consectetur adipisicing
+												elit, sed...
+											</p>
+										</a>
+									</li>
+									<li>
+										<a href="#">
+											<img src="/rmo_fpms/vendors/images/photo4.jpg" alt="" />
+											<h3>Renee I. Hansen</h3>
+											<p>
+												Lorem ipsum dolor sit amet, consectetur adipisicing
+												elit, sed...
+											</p>
+										</a>
+									</li>
+									<li>
+										<a href="#">
+											<img src="/rmo_fpms/vendors/images/img.jpg" alt="" />
+											<h3>Vicki M. Coleman</h3>
+											<p>
+												Lorem ipsum dolor sit amet, consectetur adipisicing
+												elit, sed...
+											</p>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="user-info-dropdown">
+					<div class="dropdown">
+						<a
+							class="dropdown-toggle"
+							href="#"
+							role="button"
+							data-toggle="dropdown"
+						>
+							<span class="user-icon">
+								<img src="/rmo_fpms/vendors/images/photo1.jpg" alt="" />
+							</span>
+							<span class="user-name">Adminstrator</span>
+						</a>
+						<div
+							class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list"
+						>
+							<a class="dropdown-item" href="profile.html"
+								><i class="dw dw-user1"></i> Profile</a
+							>
+							<a class="dropdown-item" href="profile.html"
+								><i class="dw dw-settings2"></i> Setting</a
+							>
+							<a class="dropdown-item" href="faq.html"
+								><i class="dw dw-help"></i> Help</a
+							>
+							<a class="dropdown-item" href="login.html"
+								><i class="dw dw-logout"></i> Log Out</a
+							>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+
+		<div class="right-sidebar">
+			<div class="sidebar-title">
+				<h3 class="weight-600 font-16 text-blue">
+					Layout Settings
+					<span class="btn-block font-weight-400 font-12"
+						>User Interface Settings</span
+					>
+				</h3>
+				<div class="close-sidebar" data-toggle="right-sidebar-close">
+					<i class="icon-copy ion-close-round"></i>
+				</div>
+			</div>
+			<div class="right-sidebar-body customscroll">
+				<div class="right-sidebar-body-content">
+					<h4 class="weight-600 font-18 pb-10">Header Background</h4>
+					<div class="sidebar-btn-group pb-30 mb-10">
+						<a
+							href="javascript:void(0);"
+							class="btn btn-outline-primary header-white active"
+							>White</a
+						>
+						<a
+							href="javascript:void(0);"
+							class="btn btn-outline-primary header-dark"
+							>Dark</a
+						>
+					</div>
+
+					<h4 class="weight-600 font-18 pb-10">Sidebar Background</h4>
+					<div class="sidebar-btn-group pb-30 mb-10">
+						<a
+							href="javascript:void(0);"
+							class="btn btn-outline-primary sidebar-light"
+							>White</a
+						>
+						<a
+							href="javascript:void(0);"
+							class="btn btn-outline-primary sidebar-dark active"
+							>Dark</a
+						>
+					</div>
+
+					<h4 class="weight-600 font-18 pb-10">Menu Dropdown Icon</h4>
+					<div class="sidebar-radio-group pb-10 mb-10">
+						<div class="custom-control custom-radio custom-control-inline">
+							<input
+								type="radio"
+								id="sidebaricon-1"
+								name="menu-dropdown-icon"
+								class="custom-control-input"
+								value="icon-style-1"
+								checked=""
+							/>
+							<label class="custom-control-label" for="sidebaricon-1"
+								><i class="fa fa-angle-down"></i
+							></label>
+						</div>
+						<div class="custom-control custom-radio custom-control-inline">
+							<input
+								type="radio"
+								id="sidebaricon-2"
+								name="menu-dropdown-icon"
+								class="custom-control-input"
+								value="icon-style-2"
+							/>
+							<label class="custom-control-label" for="sidebaricon-2"
+								><i class="ion-plus-round"></i
+							></label>
+						</div>
+						<div class="custom-control custom-radio custom-control-inline">
+							<input
+								type="radio"
+								id="sidebaricon-3"
+								name="menu-dropdown-icon"
+								class="custom-control-input"
+								value="icon-style-3"
+							/>
+							<label class="custom-control-label" for="sidebaricon-3"
+								><i class="fa fa-angle-double-right"></i
+							></label>
+						</div>
+					</div>
+
+					<h4 class="weight-600 font-18 pb-10">Menu List Icon</h4>
+					<div class="sidebar-radio-group pb-30 mb-10">
+						<div class="custom-control custom-radio custom-control-inline">
+							<input
+								type="radio"
+								id="sidebariconlist-1"
+								name="menu-list-icon"
+								class="custom-control-input"
+								value="icon-list-style-1"
+								checked=""
+							/>
+							<label class="custom-control-label" for="sidebariconlist-1"
+								><i class="ion-minus-round"></i
+							></label>
+						</div>
+						<div class="custom-control custom-radio custom-control-inline">
+							<input
+								type="radio"
+								id="sidebariconlist-2"
+								name="menu-list-icon"
+								class="custom-control-input"
+								value="icon-list-style-2"
+							/>
+							<label class="custom-control-label" for="sidebariconlist-2"
+								><i class="fa fa-circle-o" aria-hidden="true"></i
+							></label>
+						</div>
+						<div class="custom-control custom-radio custom-control-inline">
+							<input
+								type="radio"
+								id="sidebariconlist-3"
+								name="menu-list-icon"
+								class="custom-control-input"
+								value="icon-list-style-3"
+							/>
+							<label class="custom-control-label" for="sidebariconlist-3"
+								><i class="dw dw-check"></i
+							></label>
+						</div>
+						<div class="custom-control custom-radio custom-control-inline">
+							<input
+								type="radio"
+								id="sidebariconlist-4"
+								name="menu-list-icon"
+								class="custom-control-input"
+								value="icon-list-style-4"
+								checked=""
+							/>
+							<label class="custom-control-label" for="sidebariconlist-4"
+								><i class="icon-copy dw dw-next-2"></i
+							></label>
+						</div>
+						<div class="custom-control custom-radio custom-control-inline">
+							<input
+								type="radio"
+								id="sidebariconlist-5"
+								name="menu-list-icon"
+								class="custom-control-input"
+								value="icon-list-style-5"
+							/>
+							<label class="custom-control-label" for="sidebariconlist-5"
+								><i class="dw dw-fast-forward-1"></i
+							></label>
+						</div>
+						<div class="custom-control custom-radio custom-control-inline">
+							<input
+								type="radio"
+								id="sidebariconlist-6"
+								name="menu-list-icon"
+								class="custom-control-input"
+								value="icon-list-style-6"
+							/>
+							<label class="custom-control-label" for="sidebariconlist-6"
+								><i class="dw dw-next"></i
+							></label>
+						</div>
+					</div>
+
+					<div class="reset-options pt-30 text-center">
+						<button class="btn btn-danger" id="reset-settings">
+							Reset Settings
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<?php require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/includes/sidebar_u.php"; ?>
+		<div class="mobile-menu-overlay"></div>
+
+		<div class="main-container">
+			<div class="pd-ltr-20 xs-pd-20-10">
+				<div class="min-height-200px">
+					<div class="page-header d-none">
+						<div class="row">
+							<div class="col-md-6 col-sm-12">
+								<div class="title">
+									<h4>DataTable</h4>
+								</div>
+								<nav aria-label="breadcrumb" role="navigation">
+									<ol class="breadcrumb">
+										<li class="breadcrumb-item">
+											<a href="profile.html">Home</a>
+										</li>
+										<li class="breadcrumb-item active" aria-current="page">
+											DataTable
+										</li>
+									</ol>
+								</nav>
+							</div>
+							<div class="col-md-6 col-sm-12 text-right">
+								<div class="dropdown">
+									<a
+										class="btn btn-primary dropdown-toggle"
+										href="#"
+										role="button"
+										data-toggle="dropdown"
+									>
+										January 2018
+									</a>
+									<div class="dropdown-menu dropdown-menu-right">
+										<a class="dropdown-item" href="#">Export List</a>
+										<a class="dropdown-item" href="#">Policies</a>
+										<a class="dropdown-item" href="#">View Assets</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+							<!--  Datatable start -->
+							<div class="card-box mb-30 p-3">
+								<div class="row">
+									<div class="pd-20 col-6">
+										<h4 class="text-black h4">My Publications <small>(Journal Article last 5 years)</small></h4>
+										
+									</div>
+									<div class="pd-20 col-6 d-flex justify-content-end">
+										<!-- Button trigger modal -->
+										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+										Add Journal Article
+										</button>
+									</div>
+								</div>
+	
+					
+
+
+								<div class="pb-20">
+									<table
+										class="data-table table stripe hover nowrap  "
+									>
+								
+										<thead>
+											<tr>
+												<th class="table-plus datatable-nosort">Name</th>
+												<th>Total Published Article</th>
+												<th>Education</th>
+												<th>Expertise</th>
+												<th>Account Created</th>
+												<th>Verified</th>
+												<th>Actions</th>
+												
+											</tr>
+										</thead>
+										<tbody>
+										<tr>
+								<td class="table-plus">
+									<div class="name-avatar d-flex align-items-center">
+										<div class="avatar mr-2 flex-shrink-0">
+											<img
+												src="/rmo_fpms/vendors/images/photo1.jpg"
+												class="border-radius-100 shadow"
+												width="40"
+												height="40"
+												alt=""
+											/>
+										</div>
+										<div class="txt">
+											<div class="weight-600">Juan Dela Cruz</div>
+										</div>
+									</div>
+								</td>
+								<td>8</td>
+								<td>Professional Degree</td>
+								<td>PHP, Python</td>
+								<td>22 Oct 2020</td>
+								<td>
+									<span
+										class="badge badge-pill"
+										data-bgcolor="#e7ebf5"
+										data-color="#265ed7"
+										>Account Verified</span
+									>
+								</td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
+							</tr>
+
+							<tr>
+								<td class="table-plus">
+									<div class="name-avatar d-flex align-items-center">
+										<div class="avatar mr-2 flex-shrink-0">
+											<img
+												src="/rmo_fpms/vendors/images/photo1.jpg"
+												class="border-radius-100 shadow"
+												width="40"
+												height="40"
+												alt=""
+											/>
+										</div>
+										<div class="txt">
+											<div class="weight-600">Johnny Bravo</div>
+										</div>
+									</div>
+								</td>
+								<td>7</td>
+								<td>Professional Degree</td>
+								<td>C++, Python</td>
+								<td>11 Oct 2020</td>
+								<td>
+									<span
+										class="badge badge-pill"
+										data-bgcolor="#e7ebf5"
+										data-color="#265ed7"
+										>Account Verified</span
+									>
+								</td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
+							</tr>
+
+							<tr>
+								<td class="table-plus">
+									<div class="name-avatar d-flex align-items-center">
+										<div class="avatar mr-2 flex-shrink-0">
+											<img
+												src="/rmo_fpms/vendors/images/photo1.jpg"
+												class="border-radius-100 shadow"
+												width="40"
+												height="40"
+												alt=""
+											/>
+										</div>
+										<div class="txt">
+											<div class="weight-600">Alfred Eugene</div>
+										</div>
+									</div>
+								</td>
+								<td>9</td>
+								<td>Professional Degree</td>
+								<td>Python, Literature</td>
+								<td>9 Oct 2020</td>
+								<td>
+									<span
+										class="badge badge-pill"
+										data-bgcolor="#e7ebf5"
+										data-color="#265ed7"
+										>Account Verified</span
+									>
+								</td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
+							</tr>
+							
+							<tr>
+								<td class="table-plus">
+									<div class="name-avatar d-flex align-items-center">
+										<div class="avatar mr-2 flex-shrink-0">
+											<img
+												src="/rmo_fpms/vendors/images/photo1.jpg"
+												class="border-radius-100 shadow"
+												width="40"
+												height="40"
+												alt=""
+											/>
+										</div>
+										<div class="txt">
+											<div class="weight-600">Siegfed Uno</div>
+										</div>
+									</div>
+								</td>
+								<td>2</td>
+								<td>Professional Degree</td>
+								<td>Python, Literature, C++</td>
+								<td>9 Oct 2020</td>
+								<td>
+									<span
+										class="badge badge-pill"
+										data-bgcolor="#e7ebf5"
+										data-color="#265ed7"
+										>Account Verified</span
+									>
+								</td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
+							</tr>
+											
+											
+										</tbody>
+									</table>
+
+
+								</div>
+							</div>
+							<!-- Export Datatable End -->
+			
+			
+			
+				</div>
+				<div class="footer-wrap pd-20 mb-20 card-box">
+Faculty Profile Management System 2024
+				</div>
+			</div>
+			<style>
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .division-label {
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .subcategory {
+            margin-left: 20px;
+        }
+    </style>
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content p-4">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">BulSU Research Division
+</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <form action="submit_form.php" method="post">
+            <!-- Division I -->
+            <div class="form-group">
+                <label class="division-label">Division I: Culture, Heritage, Architecture, Arts, Design, and Tourism</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Culture" id="culture">
+                    <label class="form-check-label" for="culture">
+                        Culture
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Heritage" id="heritage">
+                    <label class="form-check-label" for="heritage">
+                        Heritage
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Architecture" id="architecture">
+                    <label class="form-check-label" for="architecture">
+                        Architecture
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Arts" id="arts">
+                    <label class="form-check-label" for="arts">
+                        Arts
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Design" id="design">
+                    <label class="form-check-label" for="design">
+                        Design
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Tourism" id="tourism">
+                    <label class="form-check-label" for="tourism">
+                        Tourism
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division II -->
+            <div class="form-group">
+                <label class="division-label">Division II: Pure and Applied Science, Environment and Agriculture</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Pure Science" id="pure-science">
+                    <label class="form-check-label" for="pure-science">
+                        Pure Science
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Applied Science" id="applied-science">
+                    <label class="form-check-label" for="applied-science">
+                        Applied Science
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Environment" id="environment">
+                    <label class="form-check-label" for="environment">
+                        Environment
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Agriculture" id="agriculture">
+                    <label class="form-check-label" for="agriculture">
+                        Agriculture
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division III -->
+            <div class="form-group">
+                <label class="division-label">Division III: Education, Language, Social Science, and Humanities</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Education" id="education">
+                    <label class="form-check-label" for="education">
+                        Education
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Language" id="language">
+                    <label class="form-check-label" for="language">
+                        Language
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Social Science" id="social-science">
+                    <label class="form-check-label" for="social-science">
+                        Social Science
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Humanities" id="humanities">
+                    <label class="form-check-label" for="humanities">
+                        Humanities
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division IV -->
+            <div class="form-group">
+                <label class="division-label">Division IV: Health Science and Wellness</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Health Science" id="health-science">
+                    <label class="form-check-label" for="health-science">
+                        Health Science
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Wellness" id="wellness">
+                    <label class="form-check-label" for="wellness">
+                        Wellness
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division V -->
+            <div class="form-group">
+                <label class="division-label">Division V: Business and Public Governance</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Business" id="business">
+                    <label class="form-check-label" for="business">
+                        Business
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Public Governance" id="public-governance">
+                    <label class="form-check-label" for="public-governance">
+                        Public Governance
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division VI -->
+            <div class="form-group">
+                <label class="division-label">Division VI: Artificial Intelligence, Digital Technology, and Innovation</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Artificial Intelligence" id="ai">
+                    <label class="form-check-label" for="ai">
+                        Artificial Intelligence
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Digital Technology" id="digital-technology">
+                    <label class="form-check-label" for="digital-technology">
+                        Digital Technology
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Innovation" id="innovation">
+                    <label class="form-check-label" for="innovation">
+                        Innovation
+                    </label>
+                </div>
+            </div>
+
+            <!-- Division VII -->
+            <div class="form-group">
+                <label class="division-label">Division VII: Engineering and Industrial Technology</label>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Engineering" id="engineering">
+                    <label class="form-check-label" for="engineering">
+                        Engineering
+                    </label>
+                </div>
+                <div class="form-check subcategory">
+                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Industrial Technology" id="industrial-technology">
+                    <label class="form-check-label" for="industrial-technology">
+                        Industrial Technology
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update</button>
+        </form>
+            </div>
+        </div>
+    </div>
+<!-- end modal -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+		</div>
+
+
+		<!-- js -->
+		<script src="/rmo_fpms/vendors/scripts/core.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/script.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/process.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/layout-settings.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+		<!-- buttons for Export datatable -->
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.buttons.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.print.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.html5.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.flash.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/pdfmake.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/vfs_fonts.js"></script>
+		<!-- Datatable Setting js -->
+		<script src="/rmo_fpms/vendors/scripts/datatable-setting.js"></script>
+		<!-- Google Tag Manager (noscript) -->
+		<noscript
+			><iframe
+				src="https://www.googletagmanager.com/ns.html?id=GTM-NXZMQSS"
+				height="0"
+				width="0"
+				style="display: none; visibility: hidden"
+			></iframe
+		></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+	</body>
+</html>
