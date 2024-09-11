@@ -16,13 +16,13 @@
 				<div class="sidebar-menu">
 					<ul id="accordion-menu">
 						<li>
-							<a href="profile.html" class="dropdown-toggle no-arrow">
+							<a href="profile.php" class="dropdown-toggle no-arrow">
 								<span class="micon bi bi-house"></span
 								><span class="mtext">Home</span>
 							</a>
 						</li>
 						<li>
-							<a href="myresearch.html" class="dropdown-toggle no-arrow">
+							<a href="research_expertise.php" class="dropdown-toggle no-arrow">
 								<span class="micon bi bi-book"></span
 								><span class="mtext">Research Areas of Expertise</span>
 							</a>

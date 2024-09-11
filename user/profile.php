@@ -647,14 +647,60 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 														// Display error message if something goes wrong
 														echo "Error: " . $e->getMessage();
 													}
+													try {// Fetch divisions and subcategories from the database
+														$query = $conn->query("SELECT division, subcategories FROM category_research_division ORDER BY division, subcategories");
+														$results = $query->fetchAll(PDO::FETCH_ASSOC);
+														
+														// Initialize the array to hold divisions and their subcategories
+														$divisions = [];
+														
+														// Populate the array with data from the database
+														foreach ($results as $row) {
+															$division = $row['division'];
+															$subcategory = $row['subcategories'];
+														
+															// If the division key doesn't exist, create it
+															if (!isset($divisions[$division])) {
+																$divisions[$division] = [];
+															}
+														
+															// Add the subcategory to the division
+															$divisions[$division][] = $subcategory;
+														}
+														
+														// Get faculty UID (for demonstration, hardcoded here; you may want to get this from session or input)
+														$faculty_uid = $_SESSION['faculty_uid']; // Replace with actual UID retrieval
+														
+														// Retrieve existing selections from the database
+														$existing_subcategories = [];
+														$sql = "SELECT division, sub_category FROM faculty_research_division WHERE faculty_uid = :faculty_uid";
+														$stmt = $conn->prepare($sql);
+														$stmt->bindValue(':faculty_uid', $faculty_uid, PDO::PARAM_STR);
+														$stmt->execute();
+														$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+														
+														foreach ($results as $row) {
+															$division = $row['division'];
+															$subcategory = $row['sub_category'];
+															if (!isset($existing_subcategories[$division])) {
+																$existing_subcategories[$division] = [];
+															}
+															$existing_subcategories[$division][] = $subcategory;
+														}
+														
+														// Close the connection
+														$conn = null;
+
+																
+														
+													} catch (PDOException $e) {
+														// Display error message if something goes wrong
+														echo "Error: " . $e->getMessage();
+													}
 
 													// Close the database connection
-													$pdo = null;
+													$conn = null;
 													?>
-
-
-
-
 											
 											<?php 
 											if ($edit === 1){
@@ -1770,196 +1816,7 @@ Faculty Profile Management System 2024
         }
     </style>
     <!-- Modal -->
-    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content p-4">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">BulSU Research Division
-</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-
-                <form action="submit_form.php" method="post">
-            <!-- Division I -->
-            <div class="form-group">
-                <label class="division-label">Division I: Culture, Heritage, Architecture, Arts, Design, and Tourism</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Culture" id="culture">
-                    <label class="form-check-label" for="culture">
-                        Culture
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Heritage" id="heritage">
-                    <label class="form-check-label" for="heritage">
-                        Heritage
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Architecture" id="architecture">
-                    <label class="form-check-label" for="architecture">
-                        Architecture
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Arts" id="arts">
-                    <label class="form-check-label" for="arts">
-                        Arts
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Design" id="design">
-                    <label class="form-check-label" for="design">
-                        Design
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Tourism" id="tourism">
-                    <label class="form-check-label" for="tourism">
-                        Tourism
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division II -->
-            <div class="form-group">
-                <label class="division-label">Division II: Pure and Applied Science, Environment and Agriculture</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Pure Science" id="pure-science">
-                    <label class="form-check-label" for="pure-science">
-                        Pure Science
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Applied Science" id="applied-science">
-                    <label class="form-check-label" for="applied-science">
-                        Applied Science
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Environment" id="environment">
-                    <label class="form-check-label" for="environment">
-                        Environment
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Agriculture" id="agriculture">
-                    <label class="form-check-label" for="agriculture">
-                        Agriculture
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division III -->
-            <div class="form-group">
-                <label class="division-label">Division III: Education, Language, Social Science, and Humanities</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Education" id="education">
-                    <label class="form-check-label" for="education">
-                        Education
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Language" id="language">
-                    <label class="form-check-label" for="language">
-                        Language
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Social Science" id="social-science">
-                    <label class="form-check-label" for="social-science">
-                        Social Science
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Humanities" id="humanities">
-                    <label class="form-check-label" for="humanities">
-                        Humanities
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division IV -->
-            <div class="form-group">
-                <label class="division-label">Division IV: Health Science and Wellness</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Health Science" id="health-science">
-                    <label class="form-check-label" for="health-science">
-                        Health Science
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Wellness" id="wellness">
-                    <label class="form-check-label" for="wellness">
-                        Wellness
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division V -->
-            <div class="form-group">
-                <label class="division-label">Division V: Business and Public Governance</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Business" id="business">
-                    <label class="form-check-label" for="business">
-                        Business
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Public Governance" id="public-governance">
-                    <label class="form-check-label" for="public-governance">
-                        Public Governance
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division VI -->
-            <div class="form-group">
-                <label class="division-label">Division VI: Artificial Intelligence, Digital Technology, and Innovation</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Artificial Intelligence" id="ai">
-                    <label class="form-check-label" for="ai">
-                        Artificial Intelligence
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Digital Technology" id="digital-technology">
-                    <label class="form-check-label" for="digital-technology">
-                        Digital Technology
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Innovation" id="innovation">
-                    <label class="form-check-label" for="innovation">
-                        Innovation
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division VII -->
-            <div class="form-group">
-                <label class="division-label">Division VII: Engineering and Industrial Technology</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Engineering" id="engineering">
-                    <label class="form-check-label" for="engineering">
-                        Engineering
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Industrial Technology" id="industrial-technology">
-                    <label class="form-check-label" for="industrial-technology">
-                        Industrial Technology
-                    </label>
-                </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Update</button>
-        </form>
-            </div>
-        </div>
-    </div>
+    <?php require 'modal/Expertise.php'; ?>
 <!-- end modal -->
 
 

@@ -37,8 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
         }
 
-        // Get faculty UID (for demonstration, hardcoded here; you may want to get this from session or input)
-        $faculty_uid =  $_SESSION['faculty_uid']; // Change this to get the actual faculty UID
+       
+        $faculty_uid =  $_SESSION['faculty_uid']; // foreign key
 
         // Prepare the SQL insert statement
         $sql = "INSERT INTO faculty_research_division (faculty_uid, division, sub_category) VALUES (:faculty_uid, :division, :subcategory)";
@@ -53,9 +53,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $stmt->execute();
             }
         }
+        
     }
-    // Close the connection (optional for PDO, as it will be closed automatically at the end of the script)
+    $redirectUrl = isset($_POST['redirect']) ? $_POST['redirect'] : '/profile.php';
+header("Location: $redirectUrl");
 $conn = null;
+exit;
+
 }
 else{
     exit;

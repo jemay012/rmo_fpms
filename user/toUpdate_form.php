@@ -5,15 +5,26 @@ session_start();
 require $_SERVER["DOCUMENT_ROOT"].'/RMO_FPMS/database/connection.php';
 
 // Define the divisions and their subcategories
-$divisions = [
-    "Division I" => ["Culture", "Heritage", "Architecture", "Arts", "Design", "Tourism"],
-    "Division II" => ["Pure Science", "Applied Science", "Environment", "Agriculture"],
-    "Division III" => ["Education", "Language", "Social Science", "Humanities"],
-    "Division IV" => ["Health Science", "Wellness"],
-    "Division V" => ["Business", "Public Governance"],
-    "Division VI" => ["Artificial Intelligence", "Digital Technology", "Innovation"],
-    "Division VII" => ["Engineering", "Industrial Technology"],
-];
+// Fetch divisions and subcategories from the database
+$query = $conn->query("SELECT division, subcategories FROM category_research_division ORDER BY division, subcategories");
+$results = $query->fetchAll(PDO::FETCH_ASSOC);
+
+// Initialize the array to hold divisions and their subcategories
+$divisions = [];
+
+// Populate the array with data from the database
+foreach ($results as $row) {
+    $division = $row['division'];
+    $subcategory = $row['subcategories'];
+
+    // If the division key doesn't exist, create it
+    if (!isset($divisions[$division])) {
+        $divisions[$division] = [];
+    }
+
+    // Add the subcategory to the division
+    $divisions[$division][] = $subcategory;
+}
 
 // Get faculty UID (for demonstration, hardcoded here; you may want to get this from session or input)
 $faculty_uid = $_SESSION['faculty_uid']; // Replace with actual UID retrieval
@@ -49,6 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 $conn = null;
 
 // Redirect or display a success message
-header("Location: update.php"); // Redirect to avoid form resubmission
+$redirectUrl = isset($_POST['redirect']) ? $_POST['redirect'] : '/profile.php';
+header("Location: $redirectUrl");
 exit();
 ?>
