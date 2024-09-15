@@ -17,60 +17,60 @@
 					<ul id="accordion-menu">
 						<li>
 							<a href="profile.php" class="dropdown-toggle no-arrow">
-								<span class="micon bi bi-house"></span
-								><span class="mtext">Home</span>
-							</a>
-						</li>
-						<li>
-							<a href="research_expertise.php" class="dropdown-toggle no-arrow">
-								<span class="micon bi bi-book"></span
-								><span class="mtext">Research Areas of Expertise</span>
-							</a>
-						</li>
-						<li>
-							<a href="myresearch.html" class="dropdown-toggle no-arrow">
-								<span class="micon bi bi-book"></span
-								><span class="mtext">Research Specialization/Subject Area</span>
+							<span class="micon bi bi-house"></span>
+							<span class="mtext">Home</span>
 							</a>
 						</li>
 						<li class="dropdown">
 							<a href="javascript:;" class="dropdown-toggle">
-								<span class="micon bi bi-book"></span
-								><span class="mtext">My Publications</span>
+							<span class="micon bi bi-journal"></span>
+							<span class="mtext">My Publications</span>
 							</a>
 							<ul class="submenu">
-								<li><a href="#">Journal Articles</a></li>
-								<li><a href="#">Book Chapters</a></li>
-								<li><a href="#">Book</a></li>
+							<li><a href="publications_journalArticles.php">Journal Articles</a></li>
+							<li><a href="publications_bookchapters.php">Book Chapters</a></li>
+							<li><a href="publications_books.php">Book</a></li>
 							</ul>
 						</li>
 						<li>
-							<a href="#" class="dropdown-toggle no-arrow">
-								<span class="micon bi bi-book"></span
-								><span class="mtext">Research Grants</span>
+							<a href="research_grants.php" class="dropdown-toggle no-arrow">
+							<span class="micon bi bi-folder2-open"></span>
+							<span class="mtext">Research Grants</span>
 							</a>
 						</li>
 						<li>
-							<a href="#" class="dropdown-toggle no-arrow">
-								<span class="micon bi bi-book"></span
-								><span class="mtext">Intellectual Property</span>
+							<a href="intellectual_property.php" class="dropdown-toggle no-arrow">
+							<span class="micon bi bi-lightbulb"></span>
+							<span class="mtext">Intellectual Property</span>
 							</a>
 						</li>
 						<li>
-							<a href="#" class="dropdown-toggle no-arrow">
-								<span class="micon bi bi-book"></span
-								><span class="mtext">Creative Works</span>
+							<a href="creative_works.php" class="dropdown-toggle no-arrow">
+							<span class="micon bi bi-palette"></span>
+							<span class="mtext">Creative Works</span>
+							</a>
+						</li>
+						<li>
+							<a href="professional_activities.php" class="dropdown-toggle no-arrow">
+							<span class="micon bi bi-briefcase"></span>
+							<span class="mtext">Professional Activities</span>
+							</a>
+						</li>
+						<li>
+							<a href="awards_recognition.php" class="dropdown-toggle no-arrow">
+							<span class="micon bi bi-award"></span>
+							<span class="mtext">Awards & Recognitions</span>
 							</a>
 						</li>
 
 						<li class="dropdown d-none">
 							<a href="javascript:;" class="dropdown-toggle">
-								<span class="micon bi bi-book"></span
-								><span class="mtext">My Research</span>
+							<span class="micon bi bi-graph-up"></span>
+							<span class="mtext">My Research</span>
 							</a>
-							<ul class="submenu">
-								<li><a href="basic-table.html">Basic Tables</a></li>
-								<li><a href="datatable.html">DataTables</a></li>
+						<ul class="submenu">
+							<li><a href="basic-table.html">Basic Tables</a></li>
+							<li><a href="datatable.html">DataTables</a></li>
 							</ul>
 						</li>
 
@@ -82,13 +82,11 @@
 						</li>
 						<li>
 							<a href="chat.html" class="dropdown-toggle no-arrow">
-								<span class="micon bi bi-chat-right-dots"></span
-								><span class="mtext">Contact Us</span>
+							<span class="micon bi bi-chat-right-dots"></span>
+							<span class="mtext">Contact Us</span>
 							</a>
 						</li>
-
-
-					</ul>
+					</ul>	
 				</div>
 			</div>
 		</div>

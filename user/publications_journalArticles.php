@@ -54,39 +54,8 @@
 		/>
 		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/style.css" />
 
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=G-GBZ3SGGX85"
-		></script>
-		<script
-			async
-			src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973766580778258"
-			crossorigin="anonymous"
-		></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
+		
 
-			gtag("config", "G-GBZ3SGGX85");
-		</script>
-		<!-- Google Tag Manager -->
-		<script>
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != "dataLayer" ? "&l=" + l : "";
-				j.async = true;
-				j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, "script", "dataLayer", "GTM-NXZMQSS");
-		</script>
-		<!-- End Google Tag Manager -->
 	</head>
 	<body>
 		<div class="pre-loader">
@@ -508,9 +477,10 @@
 					</div>
 							<!--  Datatable start -->
 							<div class="card-box mb-30 p-3">
+								
 								<div class="row">
 									<div class="pd-20 col-6">
-										<h4 class="text-black h4">My Publications <small>(Journal Article last 5 years)</small></h4>
+										<h4 class="text-black h4">Journal Article <small>(last 5 years)</small></h4>
 										
 									</div>
 									<div class="pd-20 col-6 d-flex justify-content-end">
@@ -521,56 +491,25 @@
 									</div>
 								</div>
 	
-					
+
 
 
 								<div class="pb-20">
-									<table
-										class="data-table table stripe hover nowrap  "
-									>
+									<table class="data-table table stripe hover nowrap  " id="reportgrid">
 								
 										<thead>
 											<tr>
-												<th class="table-plus datatable-nosort">Name</th>
-												<th>Total Published Article</th>
-												<th>Education</th>
-												<th>Expertise</th>
-												<th>Account Created</th>
-												<th>Verified</th>
-												<th>Actions</th>
-												
+												<th class="table-plus">Title of Research</th>
+												<th>Title of Journal Publication</th>
+												<th>Year Published</th>
+												<th class="no-sort">Action</th>		
 											</tr>
 										</thead>
 										<tbody>
 										<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="/rmo_fpms/vendors/images/photo1.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Juan Dela Cruz</div>
-										</div>
-									</div>
-								</td>
-								<td>8</td>
-								<td>Professional Degree</td>
-								<td>PHP, Python</td>
-								<td>22 Oct 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
+								<td>Title of Research 1</td>
+								<td>Journal Title 1</td>
+								<td>2024</td>
 								<td>
 									<div class="table-actions">
 										<a href="#" data-color="#265ed7"
@@ -581,130 +520,26 @@
 										></a>
 									</div>
 								</td>
+		
+							</tr>
+							<tr>
+								<td>Title of Research 2</td>
+								<td>Journal Title 2</td>
+								<td>2024</td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
+		
 							</tr>
 
-							<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="/rmo_fpms/vendors/images/photo1.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Johnny Bravo</div>
-										</div>
-									</div>
-								</td>
-								<td>7</td>
-								<td>Professional Degree</td>
-								<td>C++, Python</td>
-								<td>11 Oct 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
-
-							<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="/rmo_fpms/vendors/images/photo1.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Alfred Eugene</div>
-										</div>
-									</div>
-								</td>
-								<td>9</td>
-								<td>Professional Degree</td>
-								<td>Python, Literature</td>
-								<td>9 Oct 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
 							
-							<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="/rmo_fpms/vendors/images/photo1.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Siegfed Uno</div>
-										</div>
-									</div>
-								</td>
-								<td>2</td>
-								<td>Professional Degree</td>
-								<td>Python, Literature, C++</td>
-								<td>9 Oct 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
 											
 											
 										</tbody>
@@ -737,197 +572,47 @@ Faculty Profile Management System 2024
             margin-left: 20px;
         }
     </style>
-    <!-- Modal -->
-    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content p-4">
-                <div class="modal-header">
+
+
+
+
+	
+	<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+	<div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">BulSU Research Division
 </h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-
-                <form action="submit_form.php" method="post">
-            <!-- Division I -->
-            <div class="form-group">
-                <label class="division-label">Division I: Culture, Heritage, Architecture, Arts, Design, and Tourism</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Culture" id="culture">
-                    <label class="form-check-label" for="culture">
-                        Culture
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Heritage" id="heritage">
-                    <label class="form-check-label" for="heritage">
-                        Heritage
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Architecture" id="architecture">
-                    <label class="form-check-label" for="architecture">
-                        Architecture
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Arts" id="arts">
-                    <label class="form-check-label" for="arts">
-                        Arts
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Design" id="design">
-                    <label class="form-check-label" for="design">
-                        Design
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Tourism" id="tourism">
-                    <label class="form-check-label" for="tourism">
-                        Tourism
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division II -->
-            <div class="form-group">
-                <label class="division-label">Division II: Pure and Applied Science, Environment and Agriculture</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Pure Science" id="pure-science">
-                    <label class="form-check-label" for="pure-science">
-                        Pure Science
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Applied Science" id="applied-science">
-                    <label class="form-check-label" for="applied-science">
-                        Applied Science
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Environment" id="environment">
-                    <label class="form-check-label" for="environment">
-                        Environment
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Agriculture" id="agriculture">
-                    <label class="form-check-label" for="agriculture">
-                        Agriculture
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division III -->
-            <div class="form-group">
-                <label class="division-label">Division III: Education, Language, Social Science, and Humanities</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Education" id="education">
-                    <label class="form-check-label" for="education">
-                        Education
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Language" id="language">
-                    <label class="form-check-label" for="language">
-                        Language
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Social Science" id="social-science">
-                    <label class="form-check-label" for="social-science">
-                        Social Science
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Humanities" id="humanities">
-                    <label class="form-check-label" for="humanities">
-                        Humanities
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division IV -->
-            <div class="form-group">
-                <label class="division-label">Division IV: Health Science and Wellness</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Health Science" id="health-science">
-                    <label class="form-check-label" for="health-science">
-                        Health Science
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Wellness" id="wellness">
-                    <label class="form-check-label" for="wellness">
-                        Wellness
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division V -->
-            <div class="form-group">
-                <label class="division-label">Division V: Business and Public Governance</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Business" id="business">
-                    <label class="form-check-label" for="business">
-                        Business
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Public Governance" id="public-governance">
-                    <label class="form-check-label" for="public-governance">
-                        Public Governance
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division VI -->
-            <div class="form-group">
-                <label class="division-label">Division VI: Artificial Intelligence, Digital Technology, and Innovation</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Artificial Intelligence" id="ai">
-                    <label class="form-check-label" for="ai">
-                        Artificial Intelligence
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Digital Technology" id="digital-technology">
-                    <label class="form-check-label" for="digital-technology">
-                        Digital Technology
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Innovation" id="innovation">
-                    <label class="form-check-label" for="innovation">
-                        Innovation
-                    </label>
-                </div>
-            </div>
-
-            <!-- Division VII -->
-            <div class="form-group">
-                <label class="division-label">Division VII: Engineering and Industrial Technology</label>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Engineering" id="engineering">
-                    <label class="form-check-label" for="engineering">
-                        Engineering
-                    </label>
-                </div>
-                <div class="form-check subcategory">
-                    <input class="form-check-input" type="checkbox" name="subcategories[]" value="Industrial Technology" id="industrial-technology">
-                    <label class="form-check-label" for="industrial-technology">
-                        Industrial Technology
-                    </label>
-                </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Update</button>
+      <div class="modal-body">
+        <!-- Form starts here -->
+        <form id="researchForm" action="submit_url_here" method="POST">
+          <div class="mb-3">
+            <label for="titleOfResearch" class="form-label">Title of Research</label>
+            <input type="text" class="form-control" id="titleOfResearch" name="titleOfResearch" placeholder="Enter title of research" required>
+          </div>
+          <div class="mb-3">
+            <label for="titleOfJournal" class="form-label">Title of Journal Publication</label>
+            <input type="text" class="form-control" id="titleOfJournal" name="titleOfJournal" placeholder="Enter journal title" required>
+          </div>
+          <div class="mb-3">
+            <label for="yearPublished" class="form-label">Year Published</label>
+            <input type="number" class="form-control" id="yearPublished" name="yearPublished" placeholder="Enter year published" required>
+          </div>
         </form>
-            </div>
-        </div>
+        <!-- Form ends here -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary" form="researchForm">Submit</button>
+      </div>
     </div>
+  </div>
+</div>
 <!-- end modal -->
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 

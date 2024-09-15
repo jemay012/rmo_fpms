@@ -9,7 +9,7 @@
 		<link
 			rel="apple-touch-icon"
 			sizes="180x180"
-			href="rmo_fpms/vendors/images/apple-touch-icon.png"
+			href="/rmo_fpms/vendors/images/apple-touch-icon.png"
 		/>
 		<link
 			rel="icon"

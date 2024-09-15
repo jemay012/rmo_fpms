@@ -509,16 +509,15 @@
 							<!-- Export Datatable start -->
 							<div class="card-box mb-30">
 								<div class="row">
-								<div class="pd-20 col-6">
-									<h4 class="text-blue h4">Faculty List</h4>
-								</div>
-								<div class="pd-20 col-6 d-flex justify-content-end">
-    <!-- Button trigger modal -->
-    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-        Open Form
-    </button>
-</div>
-
+									<div class="pd-20 col-6">
+										<h4 class="text-blue h4">Faculty List</h4>
+									</div>
+									<div class="pd-20 col-6 d-flex justify-content-end">
+										<!-- Button trigger modal -->
+										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+										Open Form
+										</button>
+									</div>
 								</div>
 	
 					
@@ -526,7 +525,7 @@
 
 								<div class="pb-20">
 									<table
-										class="data-table table stripe hover nowrap  "
+										class="data-table table stripe hover   "
 									>
 								
 										<thead>

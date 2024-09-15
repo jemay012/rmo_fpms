@@ -571,11 +571,11 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 									</div>
 									<div class="row">
 										
-									<div class="col-lg-6 col-sm-12">
+									<div class="col-lg-4 col-sm-12">
 									<ul>
 								
 										<li>
-											<span>Academic Rank:</span>
+											<span style="color:#1b00ff">Academic Rank:</span>
 											<?php 
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
@@ -616,32 +616,32 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 											?>
 										</li>
 										<li>
-											<span>College/Campus</span>
+										<span style="color:#1b00ff">College/Campus</span>
 											<?php if ($edit === 1){
 												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit College/Campus".' </a>';
 																		} ?>
 										</li>
 										<h5 class="mb-20 h5 text-black">Academic Background</h5>
 										<li>
-											<span>Doctorate Degree:</span>
+										<span style="color:#1b00ff">Doctorate Degree:</span>
 											<?php if ($edit === 1){
 												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit Doctorate".' </a>';
 																		} ?>
 										</li>
 										<li>
-											<span>Master's Degree:</span>
+										<span style="color:#1b00ff">Master's Degree:</span>
 											<?php if ($edit === 1){
 												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit Master's Degree".' </a>';
 																		} ?>
 											<span style="font-weight:500; font-size:14px;">Masters of Education (Ed.D.) in Education and Language</span>
 											<span style="font-weight:500; font-size:12px;">Bulacan State University</span>
 										</li>
-										</ul>
+									</ul>
 										</div>
-										<div class="col-lg-6 col-sm-12" >
-										<ul>
+										<div class="col-lg-4 col-sm-12" >
+									<ul>
 										<li>
-											<span>Other post-graduate studies:</span>
+										<span style="color:#1b00ff">Other post-graduate studies:</span>
 											<text class="text-black">Bachelor of Science (B.S.) in Biology<br>
 											Bulacan State University
 												</text><br><br>
@@ -650,12 +650,18 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 											</text>
 										</li>
 										<li>
-											<span class="h6">Professional Certification/License:</span>
+										<span style="color:#1b00ff">Professional Certification/License:</span>
 											Certified Teacher<br>
 											Licensed Professional Engineer
 										</li>
-										<li>
-											<span class="h6">Expertise:</span>
+										
+										</ul>
+										</div>
+
+										<div class="col-lg-4 col-sm-12" >
+									<ul>
+									<li>
+									<span style="color:#1b00ff">Expertise:</span>
 
 													<?php 
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
@@ -753,10 +759,20 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 											?>
 												
 										</li>
+										<li>
+										<span style="color:#1b00ff">Research Specialization/Subject Area:</span>
+											<div style='margin-bottom: 5px;'>Archeology</div>
+											<div style='margin-bottom: 5px;'>History</div>
+											<div style='margin-bottom: 5px;'>Language and Linguistics
+											</div>
+
+
+										</li>
+										</ul>
 										</div>
 										
 
-									</ul>
+								
 									</div>
 								</div>
 
