@@ -1,6 +1,6 @@
 <div class="left-side-bar">
 			<div class="brand-logo">
-				<a href="index.html">
+				<a href="index.php">
 					<img src="/rmo_fpms/vendors/images/bfms-logo.svg" alt="" class="dark-logo" />
 					<img
 						src="/rmo_fpms/vendors/images/bfms-logo-white.svg"
@@ -27,8 +27,11 @@
 								><span class="mtext">Tables</span>
 							</a>
 							<ul class="submenu">
-								<li><a href="#">List of Faculty</a></li>
+								<li><a href="adm_table_faculty.php">List of Faculty</a></li>
 								<li><a href="adm_table_research.php">List of Research</a></li>
+								<li><a href="adm_table_research.php">List of Publications</a></li>
+								<li><a href="adm_table_research.php">List of Intellectual Properties</a></li>
+								<li><a href="adm_table_research.php">List of Creative Works</a></li>
 							</ul>
 						</li>
 						<li class="dropdown">

@@ -507,207 +507,193 @@
 						</div>
 					</div>
 							<!-- Export Datatable start -->
-							<div class="card-box mb-30">
+							<div class="card-box mb-30 p-3">
 								<div class="row">
-									<div class="pd-20 col-6">
-										<h4 class="text-blue h4">Faculty List</h4>
+								<div class="col-md-12 col-sm-12 text-right pt-1 pr-4">
+								<div class="dropdown">
+									<a
+										class="btn btn-primary dropdown-toggle"
+										href="#"
+										role="button"
+										data-toggle="dropdown"
+									>
+										Information
+									</a>
+									<div class="dropdown-menu dropdown-menu-right">
+										<a class="dropdown-item" href="?c=p">Personal Information</a>
+										<a class="dropdown-item" href="?c=a">Academic Background</a>
+										<a class="dropdown-item" href="?c=e">Expertise and Specialization</a>
 									</div>
-									<div class="pd-20 col-6 d-flex justify-content-end">
-										<!-- Button trigger modal -->
+								</div>
+							</div>
+					<div class="h5 pd-20 mb-0 text-blue">List of Faculty</div>
+					
+									
+
+								<!--	<div class="pd-20 col-6 d-flex justify-content-end">
+									
 										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
 										Open Form
 										</button>
-									</div>
+									</div> -->
 								</div>
 	
 					
 
 
 								<div class="pb-20">
-									<table
-										class="data-table table stripe hover   "
-									>
+									<?php 
+										if (!isset($_GET['c']) || $_GET['c']==='p'){
+											echo '
+												<table class="data-table table stripe hover ">
 								
-										<thead>
-											<tr>
-												<th class="table-plus datatable-nosort">Name</th>
-												<th>Total Published Article</th>
-												<th>Education</th>
-												<th>Expertise</th>
-												<th>Account Created</th>
-												<th>Verified</th>
-												<th>Actions</th>
-												
-											</tr>
-										</thead>
-										<tbody>
-										<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="vendors/images/photo1.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Juan Dela Cruz</div>
-										</div>
-									</div>
-								</td>
-								<td>8</td>
-								<td>Professional Degree</td>
-								<td>PHP, Python</td>
-								<td>22 Oct 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
+								<thead>
+									<tr>
+										<th class="table-plus datatable-nosort">Faculty name</th>
+										<th>Academic Rank</th>
+										<th>College/Campus</th>
+										<th>Email</th>
+										<th>Account Created</th>
 
-							<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="vendors/images/photo1.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Johnny Bravo</div>
-										</div>
-									</div>
-								</td>
-								<td>7</td>
-								<td>Professional Degree</td>
-								<td>C++, Python</td>
-								<td>11 Oct 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
+										<th>Actions</th>
+										
+									</tr>
+								</thead>
+								<tbody>
+								<tr>
+						<td>Jeremy C. Dela Cruz</td>
+						<td>Associate Professor</td>
+						<td>College of Information & Communication Technology</td>
+						<td>jemay01272dc@gmail.com</td>
+						<td>
+							01-07-2024
+						</td>
+						<td>
+							<div class="table-actions">
+								<a href="#" data-color="#265ed7"
+									><i class="icon-copy dw dw-edit2"></i
+								></a>
+								<a href="#" data-color="#e95959"
+									><i class="icon-copy dw dw-delete-3"></i
+								></a>
+							</div>
+						</td>
+					</tr>
 
-							<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="vendors/images/photo1.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Alfred Eugene</div>
-										</div>
-									</div>
-								</td>
-								<td>9</td>
-								<td>Professional Degree</td>
-								<td>Python, Literature</td>
-								<td>9 Oct 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
+					
+								</tbody>
+							</table>
+											
+											';
+										}
+								else if($_GET['c']==='a'){
+									echo '
+																<table class="data-table table stripe hover ">
+								
+								<thead>
+									<tr>
+										<th class="table-plus datatable-nosort">Faculty name</th>
+										<th>College/Campus</th>
+										<th>Doctorate Degree</th>
+										<th>Master\'s Degree</th>
+										<th>Other post-graduate studies</th>
+
+										<th>Actions</th>
+										
+									</tr>
+								</thead>
+								<tbody>
+								<tr>
+						<td>Dela Cruz, Jeremy C.</td>
+						<td> 
+							<ul class="custom-list">
+								<li>Bachelor of Science in Information Technology
+									<ul>
+										<li style="list-style: inside;">Bulacan State University</li>
+									</ul>
+								</li>
+							</ul>
+						</td>
+						<td>
+
+						<ul class="custom-list">
+								<li>Doctor of Architecture
+									<ul>
+										<li style="list-style: inside;">University of the Philippines</li>
+									</ul>
+								</li>
+							</ul>
+						</td>
+						<td>
 							
-							<tr>
-								<td class="table-plus">
-									<div class="name-avatar d-flex align-items-center">
-										<div class="avatar mr-2 flex-shrink-0">
-											<img
-												src="vendors/images/photo1.jpg"
-												class="border-radius-100 shadow"
-												width="40"
-												height="40"
-												alt=""
-											/>
-										</div>
-										<div class="txt">
-											<div class="weight-600">Siegfed Uno</div>
-										</div>
-									</div>
-								</td>
-								<td>2</td>
-								<td>Professional Degree</td>
-								<td>Python, Literature, C++</td>
-								<td>9 Oct 2020</td>
-								<td>
-									<span
-										class="badge badge-pill"
-										data-bgcolor="#e7ebf5"
-										data-color="#265ed7"
-										>Account Verified</span
-									>
-								</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>
-											
-											
-										</tbody>
-									</table>
+						<ul class="custom-list">
+								<li>Master of Architecture
+									<ul>
+										<li style="list-style: inside;">University of Manitoba</li>
+									</ul>
+								</li>
+							</ul>
+						</td>
+						<td>
+						<ul class="custom-list">
+						<li>Doctor of Philosophy
+									<ul>
+										<li style="list-style: inside;">University of the Philippines</li>
+									</ul>
+								</li>
+								<hr>
+								<li>Doctor of Engineering
+									<ul>
+										<li style="list-style: inside;">University of the Philippines</li>
+									</ul>
+								</li>
+							</ul>
+
+						</td>
+						<td>
+							<div class="table-actions">
+								<a href="#" data-color="#265ed7"
+									><i class="icon-copy dw dw-edit2"></i
+								></a>
+								<a href="#" data-color="#e95959"
+									><i class="icon-copy dw dw-delete-3"></i
+								></a>
+							</div>
+						</td>
+					</tr>
+
+					
+								</tbody>
+							</table>
+									';
+								}
+								else if($_GET['c']==='e'){
+									echo 'display expertise';
+								}
+									
+									?>			
+										<style>
+										.custom-list li {
+										font-size: 0.9rem;
+										}
+
+										.custom-list li ul li {
+										font-size: 0.85rem;
+										}
+
+										/* Responsive adjustments */
+										@media (max-width: 768px) {
+										.custom-list li {
+										font-size: 0.85rem;
+										}
+
+										.custom-list li ul li {
+										font-size: 0.75rem;
+										}
+										}
+										</style>
+
+
 
 
 								</div>
