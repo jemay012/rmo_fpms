@@ -522,11 +522,22 @@
 									<div class="dropdown-menu dropdown-menu-right">
 										<a class="dropdown-item" href="?c=p">Personal Information</a>
 										<a class="dropdown-item" href="?c=a">Academic Background</a>
-										<a class="dropdown-item" href="?c=e">Expertise and Specialization</a>
+										<a class="dropdown-item" href="?c=e"> Areas of Expertise</a>
+										<a class="dropdown-item" href="?c=s">Research Specialization/Subject Area</a>
 									</div>
 								</div>
 							</div>
-					<div class="h5 pd-20 mb-0 text-blue">List of Faculty</div>
+					<div class="h5 pd-20 mb-0 text-blue">List of Faculty <?php if (!isset($_GET['c']) || $_GET['c']==='p'){
+											echo '
+											<small>(Personal Information)</small>
+											'; }
+											else if($_GET['c']==='a'){
+												echo '<small>(Academic Background)</small>';
+											}
+											else if($_GET['c']==='e'){
+												echo '<small>(Expertise and Specialization)</small>';
+											}
+											?></div>
 					
 									
 
@@ -671,7 +682,46 @@
 									echo 'display expertise';
 								}
 									
-									?>			
+									?>	
+
+<table class="data-table table stripe hover ">
+								
+								<thead>
+									<tr>
+										<th class="table-plus datatable-nosort">Faculty name</th>
+										<th>Division</th>
+										<th>Expertise</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+								<tr>
+						<td>Dela Cruz, Jeremy C.</td>
+						<td> 
+
+						Division
+
+						</td>
+						<td> 
+
+Division
+
+</td>
+						<td>
+							<div class="table-actions">
+								<a href="#" data-color="#265ed7"
+									><i class="icon-copy dw dw-edit2"></i
+								></a>
+								<a href="#" data-color="#e95959"
+									><i class="icon-copy dw dw-delete-3"></i
+								></a>
+							</div>
+						</td>
+					</tr>
+
+					
+								</tbody>
+							</table>
 										<style>
 										.custom-list li {
 										font-size: 0.9rem;
