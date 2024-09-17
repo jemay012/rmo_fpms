@@ -509,7 +509,23 @@
 							<!-- Export Datatable start -->
 							<div class="card-box mb-30 p-3">
 								<div class="row">
-								<div class="col-md-12 col-sm-12 text-right pt-1 pr-4">
+								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Faculty <?php if (!isset($_GET['c']) || $_GET['c']==='p'){
+											echo '
+											<small>(Personal Information)</small>
+											'; }
+											else if($_GET['c']==='a'){
+												echo '<small>(Academic Background)</small>';
+											}
+											else if($_GET['c']==='e'){
+												echo '<small>(Areas of Expertise)</small>';
+											}
+											else if($_GET['c']==='s'){
+												echo '<small>(Research Specialization/Subject Area)</small>';
+											}
+											?>
+											
+										</div>
+								<div class="text-right col-lg-6 col-md-6 col-sm-12 pb-2 ">
 								<div class="dropdown">
 									<a
 										class="btn btn-primary dropdown-toggle"
@@ -527,17 +543,7 @@
 									</div>
 								</div>
 							</div>
-					<div class="h5 pd-20 mb-0 text-blue">List of Faculty <?php if (!isset($_GET['c']) || $_GET['c']==='p'){
-											echo '
-											<small>(Personal Information)</small>
-											'; }
-											else if($_GET['c']==='a'){
-												echo '<small>(Academic Background)</small>';
-											}
-											else if($_GET['c']==='e'){
-												echo '<small>(Expertise and Specialization)</small>';
-											}
-											?></div>
+
 					
 									
 
@@ -549,8 +555,7 @@
 									</div> -->
 								</div>
 	
-					
-
+		
 
 								<div class="pb-20">
 									<?php 
@@ -599,7 +604,7 @@
 										}
 								else if($_GET['c']==='a'){
 									echo '
-																<table class="data-table table stripe hover ">
+								<table class="data-table table stripe hover wrap ">
 								
 								<thead>
 									<tr>
@@ -679,17 +684,12 @@
 									';
 								}
 								else if($_GET['c']==='e'){
-									echo 'display expertise';
-								}
-									
-									?>	
-
-<table class="data-table table stripe hover ">
+									echo '<table class="data-table table stripe hover ">
 								
 								<thead>
 									<tr>
 										<th class="table-plus datatable-nosort">Faculty name</th>
-										<th>Division</th>
+										
 										<th>Expertise</th>
 										<th>Actions</th>
 									</tr>
@@ -699,14 +699,10 @@
 						<td>Dela Cruz, Jeremy C.</td>
 						<td> 
 
-						Division
+						Expertise 1
+						Expertise 2
 
 						</td>
-						<td> 
-
-Division
-
-</td>
 						<td>
 							<div class="table-actions">
 								<a href="#" data-color="#265ed7"
@@ -721,7 +717,48 @@ Division
 
 					
 								</tbody>
-							</table>
+							</table>';
+								}
+								else if($_GET['c']==='s'){
+									echo '<table class="data-table table stripe hover ">
+								
+								<thead>
+									<tr>
+										<th class="table-plus datatable-nosort">Faculty name</th>
+										
+										<th>Expertise</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+								<tr>
+						<td>Dela Cruz, Jeremy C.</td>
+						<td> 
+
+						Expertise 1
+						Expertise 2
+
+						</td>
+						<td>
+							<div class="table-actions">
+								<a href="#" data-color="#265ed7"
+									><i class="icon-copy dw dw-edit2"></i
+								></a>
+								<a href="#" data-color="#e95959"
+									><i class="icon-copy dw dw-delete-3"></i
+								></a>
+							</div>
+						</td>
+					</tr>
+
+					
+								</tbody>
+							</table>';
+								}
+									
+									?>	
+
+										
 										<style>
 										.custom-list li {
 										font-size: 0.9rem;

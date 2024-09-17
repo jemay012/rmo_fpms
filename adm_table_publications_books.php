@@ -507,72 +507,92 @@
 						</div>
 					</div>
 							<!-- Export Datatable start -->
-							<div class="card-box mb-30">
-								<div class="pd-20">
-									<h4 class="text-blue h4">Research List</h4>
-								</div>
-								<div class="pb-20">
-									<table
-										class="data-table table stripe hover nowrap  "
+							<div class="card-box mb-30 p-3">
+								<div class="row">
+								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Journal Articles 
+											
+										</div>
+								<div class="text-right col-lg-6 col-md-6 col-sm-12 pb-2 ">
+								<div class="dropdown">
+									<a
+										class="btn btn-primary dropdown-toggle"
+										href="#"
+										role="button"
+										data-toggle="dropdown"
 									>
-								
-										<thead>
-											<tr>
-												<th class="table-plus datatable-nosort">Title</th>
-												<th>Authors</th>
-												<th>Publication Date</th>
-												<th>Volume</th>
-												<th>Issue</th>
-												<th>Abstract</th>
-												<th>PDF Attachment</th>
-												<th>Actions</th>
-											</tr>
-										</thead>
-										<tbody>
-											<tr>
-												<td class="table-plus">Sample Research Title</td>
-												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
-												<td>July 1, 2024</td>
-												<td>23</td>
-												<td>6</td>
-												<td style="  white-space:nowrap;
-												overflow:hidden;
-												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
-												<td><a href="#">pdf</a></td>
-												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
-											
-											</tr>
-											<tr>
-												<td class="table-plus">Sample Research Title</td>
-												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
-												<td>July 1, 2024</td>
-												<td>23</td>
-												<td>6</td>
-												<td style="  white-space:nowrap;
-												overflow:hidden;
-												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
-												<td><a href="#">pdf</a></td>
-												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
-											
-											</tr>
-											<tr>
-												<td class="table-plus">Sample Research Title</td>
-												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
-												<td>July 1, 2024</td>
-												<td>23</td>
-												<td>6</td>
-												<td style="  white-space:nowrap;
-												overflow:hidden;
-												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
-												<td><a href="#">pdf</a></td>
-												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
-											
-											</tr>
-							
-											
-										</tbody>
-									</table>
+										Information
+									</a>
+									<div class="dropdown-menu dropdown-menu-right">
+										<a class="dropdown-item" href="?c=p">Personal Information</a>
+										<a class="dropdown-item" href="?c=a">Academic Background</a>
+										<a class="dropdown-item" href="?c=e"> Areas of Expertise</a>
+										<a class="dropdown-item" href="?c=s">Research Specialization/Subject Area</a>
+									</div>
 								</div>
+							</div>
+
+					
+									
+
+								<!--	<div class="pd-20 col-6 d-flex justify-content-end">
+									
+										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+										Open Form
+										</button>
+									</div> -->
+								</div>
+	
+								<table class="data-table table stripe hover nowrap  " id="reportgrid">
+								
+								<thead>
+									<tr>
+										<th class="table-plus">Title of Research</th>
+										<th>Title of Journal Publication</th>
+										<th>Year Published</th>
+										<th class="no-sort">Action</th>		
+									</tr>
+								</thead>
+								<tbody>
+								<tr>
+						<td>Title of Research 1</td>
+						<td>Journal Title 1</td>
+						<td>2024</td>
+						<td>
+							<div class="table-actions">
+								<a href="#" data-color="#265ed7"
+									><i class="icon-copy dw dw-edit2"></i
+								></a>
+								<a href="#" data-color="#e95959"
+									><i class="icon-copy dw dw-delete-3"></i
+								></a>
+							</div>
+						</td>
+
+					</tr>
+					<tr>
+						<td>Title of Research 2</td>
+						<td>Journal Title 2</td>
+						<td>2024</td>
+						<td>
+							<div class="table-actions">
+								<a href="#" data-color="#265ed7"
+									><i class="icon-copy dw dw-edit2"></i
+								></a>
+								<a href="#" data-color="#e95959"
+									><i class="icon-copy dw dw-delete-3"></i
+								></a>
+							</div>
+						</td>
+
+					</tr>
+
+					
+									
+									
+								</tbody>
+							</table>
+
+			
 							</div>
 							<!-- Export Datatable End -->
 			
@@ -583,6 +603,96 @@
 Faculty Profile Management System 2024
 				</div>
 			</div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Modal Form</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form>
+                    <div class="modal-body">
+                        <!-- Text Input -->
+                        <div class="form-group">
+                            <label for="textInput">Text Input</label>
+                            <input type="text" class="form-control" id="textInput" placeholder="Enter text">
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="form-group">
+                            <label for="passwordInput">Password Input</label>
+                            <input type="password" class="form-control" id="passwordInput" placeholder="Password">
+                        </div>
+
+                        <!-- Email Input -->
+                        <div class="form-group">
+                            <label for="emailInput">Email Input</label>
+                            <input type="email" class="form-control" id="emailInput" placeholder="Enter email">
+                        </div>
+
+                        <!-- Select Input -->
+                        <div class="form-group">
+                            <label for="selectInput">Select Input</label>
+                            <select class="form-control" id="selectInput">
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="option1">Option 1</option>
+                                <option value="option2">Option 2</option>
+                                <option value="option3">Option 3</option>
+                            </select>
+                        </div>
+
+                        <!-- Checkbox Input -->
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="checkboxInput">
+                            <label class="form-check-label" for="checkboxInput">
+                                Checkbox Option
+                            </label>
+                        </div>
+
+                        <!-- Radio Buttons -->
+                        <div class="form-group">
+                            <label>Radio Buttons</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="radioOptions" id="radio1" value="option1">
+                                <label class="form-check-label" for="radio1">
+                                    Radio Option 1
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="radioOptions" id="radio2" value="option2">
+                                <label class="form-check-label" for="radio2">
+                                    Radio Option 2
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Date Input -->
+                        <div class="form-group">
+                            <label for="dateInput">Date Input</label>
+                            <input type="date" class="form-control" id="dateInput">
+                        </div>
+
+                        <!-- File Input -->
+                        <div class="form-group">
+                            <label for="fileInput">File Input</label>
+                            <input type="file" class="form-control-file" id="fileInput">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
 		</div>
 
 

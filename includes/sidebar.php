@@ -28,8 +28,9 @@
 							</a>
 							<ul class="submenu">
 								<li><a href="adm_table_faculty.php">List of Faculty</a></li>
-								<li><a href="adm_table_research.php">List of Research</a></li>
-								<li><a href="adm_table_research.php">List of Publications</a></li>
+								<li><a href="adm_table_publications_journalArticles.php">Journal Articles</a></li>
+								<li><a href="adm_table_publications_books.php">Books</a></li>
+								<li><a href="adm_table_publications_bookchapters.php">Book Chapters</a></li>
 								<li><a href="adm_table_research.php">List of Intellectual Properties</a></li>
 								<li><a href="adm_table_research.php">List of Creative Works</a></li>
 							</ul>

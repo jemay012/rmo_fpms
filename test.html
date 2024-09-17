@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataTable with 20 Columns and Proper Filtering</title>
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+
+    <!-- jQuery and DataTables JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    
+    <style>
+        /* Optional: Style to control table overflow */
+        .dataTables_wrapper {
+            margin: 20px 0;
+        }
+
+        /* Set a fixed width to make the table scrollable */
+        table {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>DataTable with 20 Columns and Filtering</h1>
+    
+    <!-- Table with 20 Columns -->
+    <table id="myTable" class="display nowrap" style="width:100%">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>City</th>
+                <th>Country</th>
+                <th>Company</th>
+                <th>Department</th>
+                <th>Position</th>
+                <th>Date of Birth</th>
+                <th>Hire Date</th>
+                <th>Salary</th>
+                <th>Status</th>
+                <th>Experience</th>
+                <th>Gender</th>
+                <th>Age</th>
+                <th>Education</th>
+                <th>Performance Score</th>
+                <th>Bonus</th>
+                <th>Project</th>
+            </tr>
+            <!-- Add a second row for column-specific filtering inputs -->
+            <tr>
+                <th><input type="text" placeholder="Search ID"></th>
+                <th><input type="text" placeholder="Search Name"></th>
+                <th><input type="text" placeholder="Search Email"></th>
+                <th><input type="text" placeholder="Search Phone"></th>
+                <th><input type="text" placeholder="Search City"></th>
+                <th><input type="text" placeholder="Search Country"></th>
+                <th><input type="text" placeholder="Search Company"></th>
+                <th><input type="text" placeholder="Search Department"></th>
+                <th><input type="text" placeholder="Search Position"></th>
+                <th><input type="text" placeholder="Search Date of Birth"></th>
+                <th><input type="text" placeholder="Search Hire Date"></th>
+                <th><input type="text" placeholder="Search Salary"></th>
+                <th><input type="text" placeholder="Search Status"></th>
+                <th><input type="text" placeholder="Search Experience"></th>
+                <th><input type="text" placeholder="Search Gender"></th>
+                <th><input type="text" placeholder="Search Age"></th>
+                <th><input type="text" placeholder="Search Education"></th>
+                <th><input type="text" placeholder="Search Performance"></th>
+                <th><input type="text" placeholder="Search Bonus"></th>
+                <th><input type="text" placeholder="Search Project"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Sample Data Rows -->
+            <tr>
+                <td>1</td>
+                <td>John Doe</td>
+                <td>johndoe@email.com</td>
+                <td>+
+                    123456789</td>
+                    <td>New York</td>
+                    <td>USA</td>
+                    <td>TechCorp</td>
+                    <td>Engineering</td>
+                    <td>Software Engineer</td>
+                    <td>1985-05-10</td>
+                    <td>2010-08-15</td>
+                    <td>$100,000</td>
+                    <td>Active</td>
+                    <td>10 years</td>
+                    <td>Male</td>
+                    <td>38</td>
+                    <td>Bachelor's</td>
+                    <td>Excellent</td>
+                    <td>$10,000</td>
+                    <td>Project A</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Jane Smith</td>
+                    <td>janesmith@email.com</td>
+                    <td>+987654321</td>
+                    <td>London</td>
+                    <td>UK</td>
+                    <td>FinServ</td>
+                    <td>Finance</td>
+                    <td>Accountant</td>
+                    <td>1990-11-22</td>
+                    <td>2015-06-01</td>
+                    <td>$80,000</td>
+                    <td>Active</td>
+                    <td>8 years</td>
+                    <td>Female</td>
+                    <td>34</td>
+                    <td>Master's</td>
+                    <td>Good</td>
+                    <td>$5,000</td>
+                    <td>Project B</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Emily Brown</td>
+                    <td>emilybrown@email.com</td>
+                    <td>+111222333</td>
+                    <td>Sydney</td>
+                    <td>Australia</td>
+                    <td>HealthPlus</td>
+                    <td>Healthcare</td>
+                    <td>Nurse</td>
+                    <td>1988-03-14</td>
+                    <td>2012-09-30</td>
+                    <td>$70,000</td>
+                    <td>Inactive</td>
+                    <td>12 years</td>
+                    <td>Female</td>
+                    <td>36</td>
+                    <td>Diploma</td>
+                    <td>Very Good</td>
+                    <td>$3,000</td>
+                    <td>Project C</td>
+                </tr>
+                <!-- Add more sample data rows as necessary -->
+            </tbody>
+        </table>
+    
+        <!-- Initialize DataTable with proper filtering for each column -->
+        <script>
+            $(document).ready(function() {
+                // DataTable initialization
+                var table = $('#myTable').DataTable({
+                    "scrollX": true // Enables horizontal scrolling for wide tables
+                });
+                
+                // Apply column-specific search functionality
+                $('#myTable thead input').on('keyup change', function () {
+                    var colIdx = $(this).parent().index();
+                    table
+                        .column(colIdx)
+                        .search(this.value)
+                        .draw();
+                });
+            });
+        </script>
+    
+    </body>
+    </html>
+    
