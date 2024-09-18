@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="257" height="55" viewBox="0 0 257 55">
   <defs>
+  
     <style>
+    
       .cls-1 {
         font-size: 17px;
         fill: #1c1c1c;
-        font-family: Poppins;
+        font-family: 'Poppins', sans-serif;
         font-weight: 700;
       }
     </style>
