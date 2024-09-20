@@ -31,8 +31,8 @@
 								<li><a href="adm_table_publications_journalArticles.php">Journal Articles</a></li>
 								<li><a href="adm_table_publications_books.php">Books</a></li>
 								<li><a href="adm_table_publications_bookchapters.php">Book Chapters</a></li>
-								<li><a href="adm_table_research.php">List of Intellectual Properties</a></li>
-								<li><a href="adm_table_research.php">List of Creative Works</a></li>
+								<li><a href="adm_table_intellectualProperty.php">List of Intellectual Properties</a></li>
+								<li><a href="adm_table_creativeWorks.php">List of Creative Works</a></li>
 							</ul>
 						</li>
 						<li class="dropdown">
