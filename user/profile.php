@@ -80,6 +80,9 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 		/>
 		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/style.css" />
 
+		<!-- Bootstrap JS (include this if not already present in your project) -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"></script> <!--modal -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.min.js"></script>
 
 	</head>
 	<body>
@@ -575,7 +578,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 									<ul>
 								
 										<li>
-											<span style="color:#1b00ff">Academic Rank:</span>
+											<span >Academic Rank:</span>
 											<?php 
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
@@ -616,20 +619,20 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 											?>
 										</li>
 										<li>
-										<span style="color:#1b00ff">College/Campus</span>
+										<span >College/Campus</span>
 											<?php if ($edit === 1){
 												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit College/Campus".' </a>';
 																		} ?>
 										</li>
 										<h5 class="mb-20 h5 text-black">Academic Background</h5>
 										<li>
-										<span style="color:#1b00ff">Doctorate Degree:</span>
+										<span >Doctorate Degree:</span>
 											<?php if ($edit === 1){
 												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit Doctorate".' </a>';
 																		} ?>
 										</li>
 										<li>
-										<span style="color:#1b00ff">Master's Degree:</span>
+										<span >Master's Degree:</span>
 											<?php if ($edit === 1){
 												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit Master's Degree".' </a>';
 																		} ?>
@@ -641,7 +644,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 										<div class="col-lg-4 col-sm-12" >
 									<ul>
 										<li>
-										<span style="color:#1b00ff">Other post-graduate studies:</span>
+										<span >Other post-graduate studies:</span>
 											<text class="text-black">Bachelor of Science (B.S.) in Biology<br>
 											Bulacan State University
 												</text><br><br>
@@ -650,7 +653,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 											</text>
 										</li>
 										<li>
-										<span style="color:#1b00ff">Professional Certification/License:</span>
+										<span >Professional Certification/License:</span>
 											Certified Teacher<br>
 											Licensed Professional Engineer
 										</li>
@@ -661,7 +664,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 										<div class="col-lg-4 col-sm-12" >
 									<ul>
 									<li>
-									<span style="color:#1b00ff">Expertise:</span>
+									<span >Expertise:</span>
 
 													<?php 
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
@@ -760,7 +763,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 												
 										</li>
 										<li>
-										<span style="color:#1b00ff">Research Specialization/Subject Area:</span>
+										<span >Research Specialization/Subject Area:</span>
 											<div style='margin-bottom: 5px;'>Archeology</div>
 											<div style='margin-bottom: 5px;'>History</div>
 											<div style='margin-bottom: 5px;'>Language and Linguistics
@@ -1851,6 +1854,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 						</tbody>
 					</table>
 				</div>
+				<?php require 'modal/otherPostGrad.php'; ?>
 					</div>
 				<div class="footer-wrap pd-20 mb-20 card-box">
 Faculty Profile Management System 2024
@@ -1878,6 +1882,8 @@ Faculty Profile Management System 2024
     <?php require 'modal/Expertise.php'; ?>
 
 	<?php require 'modal/academicRank.php'; ?>
+
+
 <!-- end modal -->
 
 
