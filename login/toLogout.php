@@ -4,8 +4,6 @@
 session_start();
 session_destroy();
 
-
-echo htmlspecialchars($_SERVER['DOCUMENT_ROOT'] . 'F/login/toLogout.php');
 ?>
 
 <script>

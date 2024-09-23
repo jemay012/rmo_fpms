@@ -2,9 +2,9 @@
 require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $course_title = filter_input(INPUT_POST, 'course_title', FILTER_SANITIZE_STRING);
-    $university_name = filter_input(INPUT_POST, 'university_name', FILTER_SANITIZE_STRING);
-$faculty_uid = 'user_6e5d2232';
+    $course_title = htmlspecialchars(filter_input(INPUT_POST, 'course_title', FILTER_DEFAULT), ENT_QUOTES, 'UTF-8');
+    $university_name = htmlspecialchars(filter_input(INPUT_POST, 'university_name', FILTER_DEFAULT), ENT_QUOTES, 'UTF-8');
+    $faculty_uid = 'user_6e5d2232';
 
 
 

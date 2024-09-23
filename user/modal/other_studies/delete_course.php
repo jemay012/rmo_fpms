@@ -1,8 +1,8 @@
 <?php
 require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 
-echo $id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_STRING);
-echo $osid = filter_input(INPUT_GET, 'osid', FILTER_VALIDATE_INT);
+$id = htmlspecialchars(filter_input(INPUT_GET, 'id', FILTER_DEFAULT), ENT_QUOTES, 'UTF-8');
+$osid = filter_input(INPUT_GET, 'osid', FILTER_VALIDATE_INT);
 
 $sql = "DELETE FROM faculty_academicBackground_otherStudies WHERE faculty_uid = :id AND other_studies_id = :osid";
 $stmt = $conn->prepare($sql);
