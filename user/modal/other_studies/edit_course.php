@@ -4,7 +4,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 $id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_STRING);
 $osid = filter_input(INPUT_GET, 'osid', FILTER_VALIDATE_INT);
 
-$sql = "SELECT * FROM faculty_academic_background WHERE faculty_uid = :id AND other_studies_id = :osid";
+$sql = "SELECT * FROM faculty_academicBackground_otherStudies WHERE faculty_uid = :id AND other_studies_id = :osid";
 $stmt = $conn->prepare($sql);
 $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 $stmt->bindParam(':osid', $osid, PDO::PARAM_INT);

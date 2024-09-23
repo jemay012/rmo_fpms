@@ -645,12 +645,54 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 									<ul>
 										<li>
 										<span >Other post-graduate studies:</span>
-											<text class="text-black">Bachelor of Science (B.S.) in Biology<br>
-											Bulacan State University
-												</text><br><br>
-											<text>Molecular Genetics-Cell Concentration<br>
-											Bulacan State University
-											</text>
+
+										<?php 
+												$faculty_uid = 'user_6e5d2232';
+													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+													try {
+														// Create a PDO instance (connect to the database)
+														// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+														$stmt = $conn->prepare("SELECT * FROM faculty_academicbackground_otherstudies WHERE faculty_uid = :faculty_uid");
+														// Bind the logged-in faculty UID to the SQL query
+														$stmt->bindParam(':faculty_uid', $faculty_uid);
+														// Execute the query
+														$stmt->execute();
+														// Fetch all the results as an associative array
+														$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+														// Check if any results were returned
+														if ($results) {
+
+															// Loop through and display each row in the table
+															foreach ($results as $row) {
+
+																echo '
+																<span style="font-weight:500; font-size:14px;">' . htmlspecialchars($row["title_of_degree_course"]) . '</span>
+																<span style="font-weight:500; font-size:12px;">' . htmlspecialchars($row["university_name"]) . '</span>
+															';
+															}
+														} else {
+															// No results found for the current faculty_uid
+															if ($edit === 1){
+															}
+															else{
+																echo "----------";
+															}
+																
+														}
+													} catch (PDOException $e) {
+														// Display error message if something goes wrong
+														echo "Error: " . $e->getMessage();
+													}
+													
+										
+													?>
+
+										<?php 
+											if ($edit === 1) {
+											echo '<a href="#" onclick="window.open(\'test3.php\', \'PopupWindow\', \'width=400,height=300,scrollbars=yes,resizable=yes\'); return false;">Add/Edit Post-Graduate Studies</a>';
+											}
+											?>
 										</li>
 										<li>
 										<span >Professional Certification/License:</span>
@@ -1957,3 +1999,7 @@ Faculty Profile Management System 2024
 		<!-- End Google Tag Manager (noscript) -->
 	</body>
 </html>
+
+<?php
+$conn = null;
+?>

@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $university_name = filter_input(INPUT_POST, 'university_name', FILTER_SANITIZE_STRING);
 
     // Prepare SQL statement with placeholders
-    $sql = "UPDATE faculty_academic_background SET title_of_degree_course = :title_of_degree_course, university_name = :university_name WHERE faculty_uid = :faculty_id AND other_studies_id = :osid";
+    $sql = "UPDATE faculty_academicBackground_otherStudies SET title_of_degree_course = :title_of_degree_course, university_name = :university_name WHERE faculty_uid = :faculty_id AND other_studies_id = :osid";
     $stmt = $conn->prepare($sql);
 
     // Bind parameters to prevent SQL injection

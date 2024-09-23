@@ -59,7 +59,7 @@
       
       // PHP to fetch data from the database
       require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php"; // Your database connection
-      $sql = "SELECT * FROM faculty_academic_background";
+      $sql = "SELECT * FROM faculty_academicBackground_otherStudies";
       $stmt = $conn->prepare($sql); // Prepare the SQL statement
       $stmt->execute(); // Execute the statement
       
@@ -86,7 +86,9 @@
       ?>
     </tbody>
   </table>
-
+  <div style="background-color: #f9f9f9; border: 1px solid #ccc; padding: 5px; font-size: 12px; margin-top: 5px; display: inline-block;">
+    Note: Close this window and refresh the page to take effect.
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>

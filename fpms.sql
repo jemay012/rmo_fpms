@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Sep 11, 2024 at 10:52 AM
+-- Generation Time: Sep 23, 2024 at 12:24 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -175,6 +175,27 @@ INSERT INTO `category_research_specialization` (`id`, `category`, `subcategories
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `faculty_academicbackground_otherstudies`
+--
+
+CREATE TABLE `faculty_academicbackground_otherstudies` (
+  `other_studies_id` int(255) NOT NULL,
+  `faculty_uid` varchar(50) NOT NULL,
+  `title_of_degree_course` varchar(50) NOT NULL,
+  `university_name` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `faculty_academicbackground_otherstudies`
+--
+
+INSERT INTO `faculty_academicbackground_otherstudies` (`other_studies_id`, `faculty_uid`, `title_of_degree_course`, `university_name`) VALUES
+(3, 'user_6e5d2232', '     This is a small note! ', 'test2'),
+(4, 'user_6e5d2232', 'Masters of Education (Ed.D.) in Education and Lang', 'Bulacan State University');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `faculty_awardsrecognitions`
 --
 
@@ -324,7 +345,8 @@ INSERT INTO `faculty_users` (`faculty_id`, `faculty_uid`, `faculty_first_name`, 
 (2, 'user_6e5d2232', 'Jeremy', '', 'Dela Cruz', '', '', 'jemay01272dc@gmail.com', '$2y$10$0tGNYVKOkbZC2TIlECynF.8uEKElthLZPDvp4YXPb6aDQmx89OpKm', 'Active', 'No', '', '2024-08-16 11:26:29', '0000-00-00 00:00:00'),
 (3, 'user_b862efdf', 'User', '', 'Pass', '', '', 'jemay0127232dc@gmail.com', '$2y$10$b/K9BGpNzQGSdZdHlqc0ZuApLaeHzVr75O3PUs7McmhNvnJIMZtqi', 'Active', 'No', '', '2024-09-01 12:20:22', '0000-00-00 00:00:00'),
 (4, 'user_d2731dca', 'Dev', '', 'Test', '', '', 'mro@bulsu.edu.ph', '$2y$10$75ElkYWiZxR1v.JrIXHOVepjrzQNayPWsiwLLNjiqOfNDt2Z6kHgO', 'Active', 'No', '', '2024-09-05 18:51:19', '0000-00-00 00:00:00'),
-(5, 'user_5667121b', 'Devtwo', '', 'Two Dev', '', '', 'dev@gmail.com', '$2y$10$yMqAE7EBvZ7zNYwjg6pYkuuvS23t2XlZvvkhSABBihHLzPz3/wGPO', 'Active', 'No', '', '2024-09-09 14:27:50', '0000-00-00 00:00:00');
+(5, 'user_5667121b', 'Devtwo', '', 'Two Dev', '', '', 'dev@gmail.com', '$2y$10$yMqAE7EBvZ7zNYwjg6pYkuuvS23t2XlZvvkhSABBihHLzPz3/wGPO', 'Active', 'No', '', '2024-09-09 14:27:50', '0000-00-00 00:00:00'),
+(6, 'user_5e3275bb', 'Jeremy', '', 'Dc', '', '', 'jemay@gmail.com', '$2y$10$EHbSo4vdbJ7aBj0/ng.pu.hBkcG8A7pUKnw9mPSE61IHSZd0BUDh.', 'Active', 'No', '', '2024-09-13 16:20:51', '0000-00-00 00:00:00');
 
 --
 -- Indexes for dumped tables
@@ -341,6 +363,13 @@ ALTER TABLE `category_research_division`
 --
 ALTER TABLE `category_research_specialization`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `faculty_academicbackground_otherstudies`
+--
+ALTER TABLE `faculty_academicbackground_otherstudies`
+  ADD PRIMARY KEY (`other_studies_id`),
+  ADD KEY `faculty_fkid` (`faculty_uid`);
 
 --
 -- Indexes for table `faculty_awardsrecognitions`
@@ -414,10 +443,16 @@ ALTER TABLE `category_research_specialization`
   MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=98;
 
 --
+-- AUTO_INCREMENT for table `faculty_academicbackground_otherstudies`
+--
+ALTER TABLE `faculty_academicbackground_otherstudies`
+  MODIFY `other_studies_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
 -- AUTO_INCREMENT for table `faculty_users`
 --
 ALTER TABLE `faculty_users`
-  MODIFY `faculty_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `faculty_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Constraints for dumped tables
