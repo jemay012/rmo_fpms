@@ -11,11 +11,11 @@
 <div class="container mt-5">
   <!-- Button to trigger modal for adding a new course -->
   <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#courseModal">
-    Add New Course
+    Add post-graduate studies
   </button>
 
   <!-- Modal for Adding New Course -->
-  <div class="modal fade" id="courseModal" tabindex="-1" aria-labelledby="courseModalLabel" aria-hidden="true">
+  <div class="modal fade" id="courseModal" tabindex="1" aria-labelledby="courseModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header">
@@ -44,7 +44,7 @@
   </div>
 
   <!-- Table to display data from the database -->
-  <h6 class="mt-4">Existing Courses and Universities</h6>
+  <h6 class="mt-4">Other post-graduate studies</h6>
   <table class="table table-bordered">
     <thead>
       <tr>

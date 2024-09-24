@@ -13,21 +13,21 @@
          
 				<form action="toUpdate_form.php" method="post">
 				<input type="hidden" name="redirect" value="<?php echo htmlspecialchars($_SERVER['REQUEST_URI']); ?>">
-        <?php foreach ($divisions as $division => $subcategories): ?>
+        <?php foreach ($divisions2 as $division2 => $subcategories2): ?>
             <div class="form-group">
-                <label class="division-label"><?= $division ?></label>
-                <?php foreach ($subcategories as $subcategory): ?>
+                <label class="division-label"><?= $division2 ?></label>
+                <?php foreach ($subcategories2 as $subcategory2): ?>
                     <div class="form-check subcategory">
-                        <input class="form-check-input" type="checkbox" name="subcategories[]" value="<?= htmlspecialchars($subcategory) ?>" id="<?= htmlspecialchars($subcategory) ?>"
+                        <input class="form-check-input" type="checkbox" name="subcategories[]" value="<?= htmlspecialchars($subcategory2) ?>" id="<?= htmlspecialchars($subcategory2) ?>"
                             <?php
                             // Check if this subcategory is already selected
-                            if (isset($existing_subcategories[$division]) && in_array($subcategory, $existing_subcategories[$division])) {
+                            if (isset($existing_subcategories2[$division2]) && in_array($subcategory2, $existing_subcategories2[$division2])) {
                                 echo 'checked';
                             }
                             ?>
                         >
-                        <label class="form-check-label" for="<?= htmlspecialchars($subcategory) ?>">
-                            <?= htmlspecialchars($subcategory) ?>
+                        <label class="form-check-label" for="<?= htmlspecialchars($subcategory2) ?>">
+                            <?= htmlspecialchars($subcategory2) ?>
                         </label>
                     </div>
                 <?php endforeach; ?>

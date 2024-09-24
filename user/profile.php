@@ -1,6 +1,9 @@
 <?php 
 session_start();
- $faculty_uid = $_SESSION['faculty_uid'];
+$faculty_uid = $_SESSION['faculty_uid'];
+
+
+ 
 if (isset($_GET['edit']) && $_GET['edit'] === "true") {
     // Do something when edit is exactly "true"
     echo "Edit is true";
@@ -647,7 +650,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 										<span >Other post-graduate studies:</span>
 
 										<?php 
-												$faculty_uid = 'user_6e5d2232';
+												$faculty_uid = $_SESSION['faculty_uid'];
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
 														// Create a PDO instance (connect to the database)
@@ -669,6 +672,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 																echo '
 																<span style="font-weight:500; font-size:14px;">' . htmlspecialchars($row["title_of_degree_course"]) . '</span>
 																<span style="font-weight:500; font-size:12px;">' . htmlspecialchars($row["university_name"]) . '</span>
+																  <hr style="width: 50%; ">
 															';
 															}
 														} else {
@@ -688,11 +692,27 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 										
 													?>
 
-										<?php 
+											<?php 
 											if ($edit === 1) {
-											echo '<a href="#" onclick="window.open(\'test3.php\', \'PopupWindow\', \'width=400,height=300,scrollbars=yes,resizable=yes\'); return false;">Add/Edit Post-Graduate Studies</a>';
+												echo '<a href="#" onclick="openCenteredPopup(\'test3.php\', \'PopupWindow\', 1000, 500); return false;">Add/Edit Post-Graduate Studies</a>';
 											}
 											?>
+
+											<script>
+													function openCenteredPopup(url, title, width, height) {
+														const left = (screen.width / 2) - (width / 2);
+														const top = (screen.height / 2) - (height / 2);
+														const popup = window.open(url, title, `width=${width},height=${height},top=${top},left=${left},scrollbars=yes,resizable=yes`);
+														
+														// Refresh the parent window when the popup is closed
+														const refreshParent = setInterval(function() {
+															if (popup.closed) {
+																clearInterval(refreshParent);
+																window.location.reload(); // Refresh the parent window
+															}
+														}, 500);
+													}
+											</script>
 										</li>
 										<li>
 										<span >Professional Certification/License:</span>
@@ -746,11 +766,110 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 														$results = $query->fetchAll(PDO::FETCH_ASSOC);
 														
 														// Initialize the array to hold divisions and their subcategories
+														$divisions2 = [];
+														
+														// Populate the array with data from the database
+														foreach ($results as $row) {
+															$division2 = $row['division'];
+															$subcategory2 = $row['subcategories'];
+														
+															// If the division key doesn't exist, create it
+															if (!isset($divisions2[$division2])) {
+																$divisions2[$division2] = [];
+															}
+														
+															// Add the subcategory to the division
+															$divisions2[$division2][] = $subcategory2;
+														}
+														
+														// Get faculty UID (for demonstration, hardcoded here; you may want to get this from session or input)
+														$faculty_uid = $_SESSION['faculty_uid']; // Replace with actual UID retrieval
+														
+														// Retrieve existing selections from the database
+														$existing_subcategories2 = [];
+														$sql = "SELECT division, sub_category FROM faculty_research_division WHERE faculty_uid = :faculty_uid";
+														$stmt = $conn->prepare($sql);
+														$stmt->bindValue(':faculty_uid', $faculty_uid, PDO::PARAM_STR);
+														$stmt->execute();
+														$results2 = $stmt->fetchAll(PDO::FETCH_ASSOC);
+														
+														foreach ($results2 as $row) {
+															$division2 = $row['division'];
+															$subcategory2 = $row['sub_category'];
+															if (!isset($existing_subcategories2[$division2])) {
+																$existing_subcategories2[$division2] = [];
+															}
+															$existing_subcategories2[$division2][] = $subcategory2;
+														}
+														
+														// Close the connection
+														//$conn = null;
+
+																
+														
+													} catch (PDOException $e) {
+														// Display error message if something goes wrong
+														echo "Error: " . $e->getMessage();
+													}
+
+													// Close the database connection
+													//$conn = null;
+													?>
+											
+											<?php 
+											if ($edit === 1){
+												echo '<a href="#" data-toggle="modal" data-target="#exampleModal">'. "Add Expertise".' </a>';
+											}
+
+											?>
+												
+										</li>
+										<li>
+										<span >Research Specialization/Subject Area:</span>
+				
+											<?php 
+													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+													try {
+														// Create a PDO instance (connect to the database)
+														// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+														$stmt = $conn->prepare("SELECT division, sub_category FROM faculty_research_specialization WHERE faculty_uid = :faculty_uid");
+														// Bind the logged-in faculty UID to the SQL query
+														$stmt->bindParam(':faculty_uid', $faculty_uid);
+														// Execute the query
+														$stmt->execute();
+														// Fetch all the results as an associative array
+														$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+														// Check if any results were returned
+														if ($results) {
+
+															// Loop through and display each row in the table
+															foreach ($results as $row) {
+																echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['sub_category']) . "</div>";
+															}
+														} else {
+															// No results found for the current faculty_uid
+															if ($edit === 1){
+															}
+															else{
+																echo "----------";
+															}
+																
+														}
+													} catch (PDOException $e) {
+														// Display error message if something goes wrong
+														echo "Error: " . $e->getMessage();
+													}
+													try {// Fetch divisions and subcategories from the database
+														$query = $conn->query("SELECT category, subcategories FROM category_research_specialization ORDER BY category, subcategories");
+														$results = $query->fetchAll(PDO::FETCH_ASSOC);
+														
+														// Initialize the array to hold divisions and their subcategories
 														$divisions = [];
 														
 														// Populate the array with data from the database
 														foreach ($results as $row) {
-															$division = $row['division'];
+															$division = $row['category'];
 															$subcategory = $row['subcategories'];
 														
 															// If the division key doesn't exist, create it
@@ -767,7 +886,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 														
 														// Retrieve existing selections from the database
 														$existing_subcategories = [];
-														$sql = "SELECT division, sub_category FROM faculty_research_division WHERE faculty_uid = :faculty_uid";
+														$sql = "SELECT division, sub_category FROM faculty_research_specialization WHERE faculty_uid = :faculty_uid";
 														$stmt = $conn->prepare($sql);
 														$stmt->bindValue(':faculty_uid', $faculty_uid, PDO::PARAM_STR);
 														$stmt->execute();
@@ -783,7 +902,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 														}
 														
 														// Close the connection
-														$conn = null;
+														//$conn = null;
 
 																
 														
@@ -791,27 +910,14 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 														// Display error message if something goes wrong
 														echo "Error: " . $e->getMessage();
 													}
-
-													// Close the database connection
-													$conn = null;
 													?>
-											
+
 											<?php 
 											if ($edit === 1){
-												echo '<a href="#" data-toggle="modal" data-target="#exampleModal">'. "Add Expertise".' </a>';
+												echo '<a href="#" data-toggle="modal" data-target="#exampleModal2">'. "Add Specialization".' </a>';
 											}
 
 											?>
-												
-										</li>
-										<li>
-										<span >Research Specialization/Subject Area:</span>
-											<div style='margin-bottom: 5px;'>Archeology</div>
-											<div style='margin-bottom: 5px;'>History</div>
-											<div style='margin-bottom: 5px;'>Language and Linguistics
-											</div>
-
-
 										</li>
 										</ul>
 										</div>
@@ -1896,7 +2002,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 						</tbody>
 					</table>
 				</div>
-				<?php require 'modal/otherPostGrad.php'; ?>
+			
 					</div>
 				<div class="footer-wrap pd-20 mb-20 card-box">
 Faculty Profile Management System 2024
@@ -1922,6 +2028,8 @@ Faculty Profile Management System 2024
     </style>
     <!-- Modal -->
     <?php require 'modal/Expertise.php'; ?>
+
+	<?php require 'modal/specialization.php'; ?>
 
 	<?php require 'modal/academicRank.php'; ?>
 
