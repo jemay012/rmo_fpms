@@ -12,7 +12,7 @@ $stmt->bindParam(':id', $id, PDO::PARAM_STR);
 $stmt->bindParam(':osid', $osid, PDO::PARAM_INT);
 
 if ($stmt->execute()) {
-    header("Location: ../../test3.php"); // Redirect after deletion
+    header("Location: ../../postGraduate_studies.php"); // Redirect after deletion
 } else {
     echo "Error deleting record.";
 }

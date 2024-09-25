@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Execute the query
     if ($stmt->execute()) {
-        header("Location: ../../test3.php"); // Redirect back to main page
+        header("Location: ../../postGraduate_studies.php"); // Redirect back to main page
     } else {
         echo "Error updating record.";
     }

@@ -1,10 +1,12 @@
 <?php
+session_start();
+
 require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $course_title = htmlspecialchars(filter_input(INPUT_POST, 'course_title', FILTER_DEFAULT), ENT_QUOTES, 'UTF-8');
     $university_name = htmlspecialchars(filter_input(INPUT_POST, 'university_name', FILTER_DEFAULT), ENT_QUOTES, 'UTF-8');
-    $faculty_uid = 'user_6e5d2232';
+    $faculty_uid = $_SESSION['faculty_uid'];
 
 
 
@@ -20,7 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Execute the statement
     if ($stmt->execute()) {
-        header("Location: ../../test3.php"); // Redirect to the main page after successful insertion
+        header("Location: ../../postGraduate_studies.php"); // Redirect to the main page after successful insertion
     } else {
         echo "Error: " . $sql;
     }

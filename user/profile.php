@@ -622,9 +622,83 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 											?>
 										</li>
 										<li>
-										<span >College/Campus</span>
+										<span >College</span>
+										<?php 
+													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+													try {
+														// Create a PDO instance (connect to the database)
+														// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+														$stmt = $conn->prepare("SELECT faculty_college FROM faculty_users WHERE faculty_uid = :faculty_uid");
+														// Bind the logged-in faculty UID to the SQL query
+														$stmt->bindParam(':faculty_uid', $faculty_uid);
+														// Execute the query
+														$stmt->execute();
+														// Fetch all the results as an associative array
+														$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+														// Check if any results were returned
+														if ($results) {
+
+															// Loop through and display each row in the table
+															foreach ($results as $row) {
+																echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['faculty_college']) . "</div>";
+															}
+														} else {
+															// No results found for the current faculty_uid
+															if ($edit === 1){
+															}
+															else{
+																echo "----------";
+															}
+																
+														}
+													} catch (PDOException $e) {
+														// Display error message if something goes wrong
+														echo "Error: " . $e->getMessage();
+													}
+													?>
+
 											<?php if ($edit === 1){
-												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit College/Campus".' </a>';
+												echo '<a href="#" data-toggle="modal" data-target="#collegeModal">'. "Edit College".' </a>';
+																		} ?>
+										</li>
+										<li>
+										<span >Campus</span>
+										<?php 
+													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+													try {
+														// Create a PDO instance (connect to the database)
+														// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+														$stmt = $conn->prepare("SELECT faculty_campus FROM faculty_users WHERE faculty_uid = :faculty_uid");
+														// Bind the logged-in faculty UID to the SQL query
+														$stmt->bindParam(':faculty_uid', $faculty_uid);
+														// Execute the query
+														$stmt->execute();
+														// Fetch all the results as an associative array
+														$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+														// Check if any results were returned
+														if ($results) {
+															// Loop through and display each row in the table
+															foreach ($results as $row) {
+																echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['faculty_campus']) . "</div>";
+															}
+														} else {
+															// No results found for the current faculty_uid
+															if ($edit === 1){
+															}
+															else{
+																echo "----------";
+															}
+																
+														}
+													} catch (PDOException $e) {
+														// Display error message if something goes wrong
+														echo "Error: " . $e->getMessage();
+													}
+													?>
+											<?php if ($edit === 1){
+												echo '<a href="#" data-toggle="modal" data-target="#campusModal">'. "Edit Campus".' </a>';
 																		} ?>
 										</li>
 										<h5 class="mb-20 h5 text-black">Academic Background</h5>
@@ -694,7 +768,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 
 											<?php 
 											if ($edit === 1) {
-												echo '<a href="#" onclick="openCenteredPopup(\'test3.php\', \'PopupWindow\', 1000, 500); return false;">Add/Edit Post-Graduate Studies</a>';
+												echo '<a href="#" onclick="openCenteredPopup(\'postGraduate_studies.php\', \'PopupWindow\', 1000, 500); return false;">Add/Edit Post-Graduate Studies</a>';
 											}
 											?>
 
@@ -789,7 +863,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 														$existing_subcategories2 = [];
 														$sql = "SELECT division, sub_category FROM faculty_research_division WHERE faculty_uid = :faculty_uid";
 														$stmt = $conn->prepare($sql);
-														$stmt->bindValue(':faculty_uid', $faculty_uid, PDO::PARAM_STR);
+														$stmt->bindParam(':faculty_uid', $faculty_uid, PDO::PARAM_STR);
 														$stmt->execute();
 														$results2 = $stmt->fetchAll(PDO::FETCH_ASSOC);
 														
@@ -881,7 +955,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 															$divisions[$division][] = $subcategory;
 														}
 														
-														// Get faculty UID (for demonstration, hardcoded here; you may want to get this from session or input)
+													
 														$faculty_uid = $_SESSION['faculty_uid']; // Replace with actual UID retrieval
 														
 														// Retrieve existing selections from the database
@@ -2032,6 +2106,10 @@ Faculty Profile Management System 2024
 	<?php require 'modal/specialization.php'; ?>
 
 	<?php require 'modal/academicRank.php'; ?>
+	
+	<?php require 'modal/campus.php'; ?>
+
+	<?php require 'modal/college.php'; ?>
 
 
 <!-- end modal -->
@@ -2095,16 +2173,7 @@ Faculty Profile Management System 2024
 					});
 			});
 		</script>
-		<!-- Google Tag Manager (noscript) -->
-		<noscript
-			><iframe
-				src="https://www.googletagmanager.com/ns.html?id=GTM-NXZMQSS"
-				height="0"
-				width="0"
-				style="display: none; visibility: hidden"
-			></iframe
-		></noscript>
-		<!-- End Google Tag Manager (noscript) -->
+
 	</body>
 </html>
 

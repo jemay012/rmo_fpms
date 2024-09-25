@@ -49,7 +49,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if ($row && password_verify($_POST['password'], $row['faculty_password'])) {
                 session_start(); 
                 $_SESSION['email'] = $email; 
-                  $_SESSION['faculty_uid'] = $row['faculty_uid'];
+                $_SESSION['faculty_academic_rank'] = $row['faculty_academic_rank'];
+                $_SESSION['faculty_uid'] = $row['faculty_uid'];
+                $_SESSION['faculty_college'] = $row['faculty_college'];
+                $_SESSION['faculty_campus'] = $row['faculty_campus'];
                   $_SESSION['name'] = $row['faculty_first_name'] .' '.$row['faculty_middle_name'].' '. $row['faculty_last_name'];
              
                 ?>
