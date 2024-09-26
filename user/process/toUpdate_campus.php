@@ -25,7 +25,7 @@ $campus = isset($_POST['editCampus']) ? filter_var(trim($_POST['editCampus']), F
             // Execute the statement
             if ($stmt->execute()) {
                 // Redirect or show a success message
-                header("Location: ../profile.php?edit=true#profile-info"); // Redirect to a success page
+                header("Location: ../index.php?edit=true#profile-info"); // Redirect to a success page
                 $_SESSION['faculty_campus'] = $campus;
                 exit;
             } else {

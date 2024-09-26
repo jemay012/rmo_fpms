@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-	<head>
+<head>
 		<!-- Basic Page Info -->
 		<meta charset="utf-8" />
 		<title>FPMS</title>
@@ -9,19 +9,19 @@
 		<link
 			rel="apple-touch-icon"
 			sizes="180x180"
-			href="vendors/images/apple-touch-icon.png"
+			href="/rmo_fpms/vendors/images/apple-touch-icon.png"
 		/>
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="32x32"
-			href="vendors/images/favicon-32x32.png"
+			href="/rmo_fpms/vendors/images/favicon-32x32.png"
 		/>
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="16x16"
-			href="vendors/images/favicon-16x16.png"
+			href="/rmo_fpms/vendors/images/favicon-16x16.png"
 		/>
 
 		<!-- Mobile Specific Metas -->
@@ -36,57 +36,23 @@
 			rel="stylesheet"
 		/>
 		<!-- CSS -->
-		<link rel="stylesheet" type="text/css" href="vendors/styles/core.css" />
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/core.css" />
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="vendors/styles/icon-font.min.css"
+			href="/rmo_fpms/vendors/styles/icon-font.min.css"
 		/>
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="src/plugins/datatables/css/dataTables.bootstrap4.min.css"
+			href="/rmo_fpms/src/plugins/datatables/css/dataTables.bootstrap4.min.css"
 		/>
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="src/plugins/datatables/css/responsive.bootstrap4.min.css"
+			href="/rmo_fpms/src/plugins/datatables/css/responsive.bootstrap4.min.css"
 		/>
-		<link rel="stylesheet" type="text/css" href="vendors/styles/style.css" />
-
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=G-GBZ3SGGX85"
-		></script>
-		<script
-			async
-			src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973766580778258"
-			crossorigin="anonymous"
-		></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
-
-			gtag("config", "G-GBZ3SGGX85");
-		</script>
-		<!-- Google Tag Manager -->
-		<script>
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != "dataLayer" ? "&l=" + l : "";
-				j.async = true;
-				j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, "script", "dataLayer", "GTM-NXZMQSS");
-		</script>
-		<!-- End Google Tag Manager -->
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/style.css" />
 	</head>
 	<body>
 		<div class="pre-loader">
@@ -509,7 +475,7 @@
 							<!-- Export Datatable start -->
 							<div class="card-box mb-30 p-3">
 								<div class="row">
-								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Intellectual Property
+								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Journal Articles 
 											
 										</div>
 								<div class="text-right col-lg-6 col-md-6 col-sm-12 pb-2 ">
@@ -542,59 +508,55 @@
 									</div> -->
 								</div>
 	
-								<table
-										class="data-table table stripe hover nowrap  "
-									>
+								<table class="data-table table stripe hover nowrap  " id="reportgrid">
 								
-										<thead>
-										<tr>
-										<th class="table-plus">Faculty Name</th>
-										<th class="table-plus datatable-nosort">Title of Research Output/Product/Creative work</th>
-												<th>Type of Intellectual Property</th>
-												<th>Year of Issuance</th>
-												<th class="no-sort">Action</th>		
-											</tr>
-										</thead>
-										<tbody>
-										<tr>
-								<td>Dela Cruz, Jeremy C.</td>
-								<td>Title of Research Output/Product/Creative work 1</td>
-								<td>Utility Model</td>
-								<td>2023</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-		
-							</tr>
-							<tr>
-							<td>Caballero, Juan D.</td>
-								<td>Title of Research Output/Product/Creative work 2</td>
-								<td>Industrial Design</td>
-								<td>2021</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-		
-							</tr>
+								<thead>
+									<tr>
+										<th class="table-plus">Title of Research</th>
+										<th>Title of Journal Publication</th>
+										<th>Year Published</th>
+										<th class="no-sort">Action</th>		
+									</tr>
+								</thead>
+								<tbody>
+								<tr>
+						<td>Title of Research 1</td>
+						<td>Journal Title 1</td>
+						<td>2024</td>
+						<td>
+							<div class="table-actions">
+								<a href="#" data-color="#265ed7"
+									><i class="icon-copy dw dw-edit2"></i
+								></a>
+								<a href="#" data-color="#e95959"
+									><i class="icon-copy dw dw-delete-3"></i
+								></a>
+							</div>
+						</td>
 
-	
-											
-										</tbody>
-									</table>
+					</tr>
+					<tr>
+						<td>Title of Research 2</td>
+						<td>Journal Title 2</td>
+						<td>2024</td>
+						<td>
+							<div class="table-actions">
+								<a href="#" data-color="#265ed7"
+									><i class="icon-copy dw dw-edit2"></i
+								></a>
+								<a href="#" data-color="#e95959"
+									><i class="icon-copy dw dw-delete-3"></i
+								></a>
+							</div>
+						</td>
+
+					</tr>
+
+					
+									
+									
+								</tbody>
+							</table>
 
 			
 							</div>
@@ -699,35 +661,24 @@ Faculty Profile Management System 2024
 
 		</div>
 
-
 		<!-- js -->
-		<script src="vendors/scripts/core.js"></script>
-		<script src="vendors/scripts/script.min.js"></script>
-		<script src="vendors/scripts/process.js"></script>
-		<script src="vendors/scripts/layout-settings.js"></script>
-		<script src="src/plugins/datatables/js/jquery.dataTables.min.js"></script>
-		<script src="src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
-		<script src="src/plugins/datatables/js/dataTables.responsive.min.js"></script>
-		<script src="src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/core.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/script.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/process.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/layout-settings.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
 		<!-- buttons for Export datatable -->
-		<script src="src/plugins/datatables/js/dataTables.buttons.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.print.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.html5.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.flash.min.js"></script>
-		<script src="src/plugins/datatables/js/pdfmake.min.js"></script>
-		<script src="src/plugins/datatables/js/vfs_fonts.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.buttons.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.print.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.html5.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.flash.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/pdfmake.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/vfs_fonts.js"></script>
 		<!-- Datatable Setting js -->
-		<script src="vendors/scripts/datatable-setting.js"></script>
-		<!-- Google Tag Manager (noscript) -->
-		<noscript
-			><iframe
-				src="https://www.googletagmanager.com/ns.html?id=GTM-NXZMQSS"
-				height="0"
-				width="0"
-				style="display: none; visibility: hidden"
-			></iframe
-		></noscript>
-		<!-- End Google Tag Manager (noscript) -->
+		<script src="/rmo_fpms/vendors/scripts/datatable-setting.js"></script>
 	</body>
 </html>

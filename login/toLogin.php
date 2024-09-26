@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 title: "Login Success",
                
                 }).then(function() {
-                    window.location.replace("../user/profile.php");
+                    window.location.replace("../user/index.php");
                 });
                 </script>
                 <?php

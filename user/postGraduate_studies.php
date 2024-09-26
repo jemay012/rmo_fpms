@@ -79,22 +79,29 @@ session_start();
     $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     if (count($results) > 0) {
-        foreach ($results as $row) {
-            echo "<div class='col-md-4'>
-                    <div class='card'>
-                      <div class='card-body'>
-                        <h5 class='card-title'>{$row['title_of_degree_course']}</h5>
-                        <h6 class='card-subtitle mb-2 text-muted'>{$row['university_name']}</h6>
-                        <a href='modal/other_studies/edit_course.php?id={$row['faculty_uid']}&osid={$row['other_studies_id']}' class='btn btn-warning'>Edit</a>
-                        <a href='modal/other_studies/delete_course.php?id={$row['faculty_uid']}&osid={$row['other_studies_id']}' class='btn btn-danger' onclick=\"return confirm('Are you sure you want to delete this course?');\">Delete</a>
-                      </div>
-                    </div>
-                  </div>";
-        }
-    } else {
-        echo "<p>No courses available</p>";
-    }
-    
+      echo '<table class="table table-striped">';
+      echo '<thead>
+              <tr>
+                <th>Course Title</th>
+                <th>University Name</th>
+                <th>Actions</th>
+              </tr>
+            </thead>';
+      echo '<tbody>';
+      foreach ($results as $row) {
+          echo '<tr>
+                  <td>' . htmlspecialchars($row['title_of_degree_course']) . '</td>
+                  <td>' . htmlspecialchars($row['university_name']) . '</td>
+                  <td>
+                    <a href="modal/other_studies/edit_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['other_studies_id']) . '" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="modal/other_studies/delete_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['other_studies_id']) . '" class="btn btn-danger btn-sm" onclick="return confirm(\'Are you sure you want to delete this course?\');">Delete</a>
+                  </td>
+                </tr>';
+      }
+      echo '</tbody></table>';
+  } else {
+      echo '<div class="col-6 alert alert-info" style="display: inline-block; max-width: 300px; margin: 0; padding: 10px;">No courses available.</div>';
+  }
     ?>
   </div>
   <div class="alert alert-info mt-4" role="alert">

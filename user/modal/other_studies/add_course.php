@@ -27,4 +27,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "Error: " . $sql;
     }
 }
+else {
+
+include $_SERVER['DOCUMENT_ROOT'] . '/rmo_fpms/user/error/400.php'; // For file operations
+
+  
+}
 ?>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-	<head>
+<head>
 		<!-- Basic Page Info -->
 		<meta charset="utf-8" />
 		<title>FPMS</title>
@@ -9,19 +9,19 @@
 		<link
 			rel="apple-touch-icon"
 			sizes="180x180"
-			href="vendors/images/apple-touch-icon.png"
+			href="/rmo_fpms/vendors/images/apple-touch-icon.png"
 		/>
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="32x32"
-			href="vendors/images/favicon-32x32.png"
+			href="/rmo_fpms/vendors/images/favicon-32x32.png"
 		/>
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="16x16"
-			href="vendors/images/favicon-16x16.png"
+			href="/rmo_fpms/vendors/images/favicon-16x16.png"
 		/>
 
 		<!-- Mobile Specific Metas -->
@@ -36,57 +36,23 @@
 			rel="stylesheet"
 		/>
 		<!-- CSS -->
-		<link rel="stylesheet" type="text/css" href="vendors/styles/core.css" />
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/core.css" />
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="vendors/styles/icon-font.min.css"
+			href="/rmo_fpms/vendors/styles/icon-font.min.css"
 		/>
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="src/plugins/datatables/css/dataTables.bootstrap4.min.css"
+			href="/rmo_fpms/src/plugins/datatables/css/dataTables.bootstrap4.min.css"
 		/>
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="src/plugins/datatables/css/responsive.bootstrap4.min.css"
+			href="/rmo_fpms/src/plugins/datatables/css/responsive.bootstrap4.min.css"
 		/>
-		<link rel="stylesheet" type="text/css" href="vendors/styles/style.css" />
-
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=G-GBZ3SGGX85"
-		></script>
-		<script
-			async
-			src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973766580778258"
-			crossorigin="anonymous"
-		></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
-
-			gtag("config", "G-GBZ3SGGX85");
-		</script>
-		<!-- Google Tag Manager -->
-		<script>
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != "dataLayer" ? "&l=" + l : "";
-				j.async = true;
-				j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, "script", "dataLayer", "GTM-NXZMQSS");
-		</script>
-		<!-- End Google Tag Manager -->
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/style.css" />
 	</head>
 	<body>
 		<div class="pre-loader">
@@ -509,7 +475,20 @@
 							<!-- Export Datatable start -->
 							<div class="card-box mb-30 p-3">
 								<div class="row">
-								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Journal Articles 
+								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Faculty <?php if (!isset($_GET['c']) || $_GET['c']==='p'){
+											echo '
+											<small>(Personal Information)</small>
+											'; }
+											else if($_GET['c']==='a'){
+												echo '<small>(Academic Background)</small>';
+											}
+											else if($_GET['c']==='e'){
+												echo '<small>(Areas of Expertise)</small>';
+											}
+											else if($_GET['c']==='s'){
+												echo '<small>(Research Specialization/Subject Area)</small>';
+											}
+											?>
 											
 										</div>
 								<div class="text-right col-lg-6 col-md-6 col-sm-12 pb-2 ">
@@ -542,57 +521,245 @@
 									</div> -->
 								</div>
 	
-								<table class="data-table table stripe hover nowrap  " id="reportgrid">
-								
-								<thead>
-									<tr>
-										<th class="table-plus">Title of Research</th>
-										<th>Title of Journal Publication</th>
-										<th>Year Published</th>
-										<th class="no-sort">Action</th>		
-									</tr>
-								</thead>
-								<tbody>
-								<tr>
-						<td>Title of Research 1</td>
-						<td>Journal Title 1</td>
-						<td>2024</td>
-						<td>
-							<div class="table-actions">
-								<a href="#" data-color="#265ed7"
-									><i class="icon-copy dw dw-edit2"></i
-								></a>
-								<a href="#" data-color="#e95959"
-									><i class="icon-copy dw dw-delete-3"></i
-								></a>
-							</div>
-						</td>
+		
 
-					</tr>
-					<tr>
-						<td>Title of Research 2</td>
-						<td>Journal Title 2</td>
-						<td>2024</td>
-						<td>
-							<div class="table-actions">
-								<a href="#" data-color="#265ed7"
-									><i class="icon-copy dw dw-edit2"></i
-								></a>
-								<a href="#" data-color="#e95959"
-									><i class="icon-copy dw dw-delete-3"></i
-								></a>
-							</div>
-						</td>
+								<div class="pb-20">
+									<?php 
+									require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+									try {
+									// Create a PDO instance (connect to the database)
+									// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+									$stmt = $conn->prepare("SELECT * FROM faculty_users ");
+									// Bind the logged-in faculty UID to the SQL query
+									//$stmt->bindParam(':faculty_uid', $faculty_uid);
+									// Exeche query
+									$stmt->execute();
+									// Fetch all the results as an associative array
+									$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-					</tr>
+									// Check if any results were returned
+									if ($results) {
 
-					
-									
-									
-								</tbody>
-							</table>
+									// Loop through and display each row in the table
+										if (!isset($_GET['c']) || $_GET['c']==='p'){
+												echo '
+												<table class="data-table table stripe hover ">
 
+													<thead>
+														<tr>
+															<th class="table-plus datatable-nosort">Faculty ID</th>
+															<th>Faculty UID</th>
+															<th>Faculty name</th>
+															<th>Academic Rank</th>
+															<th>College</th>
+															<th>Campus</th>
+															<th>Email</th>
+															<th>Account Created</th>
+															<th>Actions</th>
+														</tr>
+													</thead>
+												<tbody> ';
+											foreach ($results as $row) {										
+
+												echo '
+													<tr>
+														<td>'.htmlspecialchars($row['faculty_id']).'</td>
+														<td>'.htmlspecialchars($row['faculty_uid']).'</td>
+														<td>'.htmlspecialchars($row['faculty_first_name']).'</td>
+														<td>'.htmlspecialchars($row['faculty_academic_rank']).'</td>
+														<td>'.htmlspecialchars($row['faculty_campus']).'</td>
+														<td>'.htmlspecialchars($row['faculty_college']).'</td>
+														<td>'.htmlspecialchars($row['faculty_email']).'</td>
+														<td>'.htmlspecialchars($row['account_created']).'</td>
+														<td>
+															<div class="table-actions">
+																<a href="#" data-color="#265ed7"><i class="icon-copy dw dw-edit2"></i></a>
+																<a href="#" data-color="#e95959"><i class="icon-copy dw dw-delete-3"></i></a>
+															</div>
+														</td>
+													</tr>';
+											}
+												echo '</tbody></table>';
+											}
 			
+
+
+											if($_GET['c']==='a'){
+								
+												echo '
+												<table class="data-table table stripe hover ">
+
+													<thead>
+														<tr>
+															<th class="table-plus datatable-nosort">Faculty ID</th>
+															<th>Faculty UID</th>
+															<th>Faculty name</th>
+															<th>Doctorate Degree</th>
+															<th>Master\'s Degree</th>
+															<th>Other post-graduate studies</th>
+															<th>Actions</th>
+														</tr>
+													</thead>
+												<tbody> ';
+											foreach ($results as $row) {										
+
+												echo '
+													<tr>
+														<td>'.htmlspecialchars($row['faculty_id']).'</td>
+														<td>'.htmlspecialchars($row['faculty_uid']).'</td>
+														<td>'.htmlspecialchars($row['faculty_first_name']).'</td>
+														<td>';
+															try {
+																$stmt2 = $conn->prepare("SELECT * FROM faculty_academicbackground_otherstudies WHERE faculty_uid =:id");
+																// Bind the logged-in faculty UID to the SQL query
+																$stmt2->bindParam(':id', $row['faculty_uid']);
+																// Exeche query
+																$stmt2->execute();
+																// Fetch all the results as an associative array
+																$results2 = $stmt2->fetchAll(PDO::FETCH_ASSOC);
+														
+																// Check if any results were returned
+																if ($results2) {
+
+																	foreach ($results2 as $row2) {
+																		echo '
+																		<ul class="custom-list">
+																			<li>'.$row2['title_of_degree_course'].'
+																			<ul>
+																			<li style="list-style: inside;">'.$row2['university_name'].'</li>
+																			</ul>
+																			</li>
+																		</ul><hr>';
+
+																	}	
+																}
+														}
+															catch (PDOException $e) {
+																// Display error message if something goes wrong
+																echo "Error: " . $e->getMessage();
+																}
+
+															'</td>
+														<td>
+														<td>
+															<div class="table-actions">
+																<a href="#" data-color="#265ed7"><i class="icon-copy dw dw-edit2"></i></a>
+																<a href="#" data-color="#e95959"><i class="icon-copy dw dw-delete-3"></i></a>
+															</div>
+														</td>
+													</tr>';
+											}
+												echo '</tbody></table>';
+												}
+												
+
+												else if($_GET['c']==='e'){
+													echo '<table class="data-table table stripe hover ">
+												
+												<thead>
+													<tr>
+														<th class="table-plus datatable-nosort">Faculty name</th>
+														
+														<th>Expertise</th>
+														<th>Actions</th>
+													</tr>
+												</thead>
+												<tbody>
+												<tr>
+										<td>Dela Cruz, Jeremy C.</td>
+										<td> 
+				
+										Expertise 1
+										Expertise 2
+				
+										</td>
+										<td>
+											<div class="table-actions">
+												<a href="#" data-color="#265ed7"
+													><i class="icon-copy dw dw-edit2"></i
+												></a>
+												<a href="#" data-color="#e95959"
+													><i class="icon-copy dw dw-delete-3"></i
+												></a>
+											</div>
+										</td>
+									</tr>
+				
+									
+												</tbody>
+											</table>';
+												}
+												else if($_GET['c']==='s'){
+													echo '<table class="data-table table stripe hover ">
+												
+												<thead>
+													<tr>
+														<th class="table-plus datatable-nosort">Faculty name</th>
+														
+														<th>Expertise</th>
+														<th>Actions</th>
+													</tr>
+												</thead>
+												<tbody>
+												<tr>
+										<td>Dela Cruz, Jeremy C.</td>
+										<td> 
+				
+										Expertise 1
+										Expertise 2
+				
+										</td>
+										<td>
+											<div class="table-actions">
+												<a href="#" data-color="#265ed7"
+													><i class="icon-copy dw dw-edit2"></i
+												></a>
+												<a href="#" data-color="#e95959"
+													><i class="icon-copy dw dw-delete-3"></i
+												></a>
+											</div>
+										</td>
+									</tr>
+				
+									
+												</tbody>
+											</table>';
+												}
+
+										} // end of if(result)
+										} catch (PDOException $e) {
+											// Display error message if something goes wrong
+											echo "Error: " . $e->getMessage();
+											}
+									?>
+		
+
+										
+										<style>
+										.custom-list li {
+										font-size: 0.9rem;
+										}
+
+										.custom-list li ul li {
+										font-size: 0.85rem;
+										}
+
+										/* Responsive adjustments */
+										@media (max-width: 768px) {
+										.custom-list li {
+										font-size: 0.85rem;
+										}
+
+										.custom-list li ul li {
+										font-size: 0.75rem;
+										}
+										}
+										</style>
+
+
+
+
+								</div>
 							</div>
 							<!-- Export Datatable End -->
 			
@@ -695,35 +862,25 @@ Faculty Profile Management System 2024
 
 		</div>
 
-
 		<!-- js -->
-		<script src="vendors/scripts/core.js"></script>
-		<script src="vendors/scripts/script.min.js"></script>
-		<script src="vendors/scripts/process.js"></script>
-		<script src="vendors/scripts/layout-settings.js"></script>
-		<script src="src/plugins/datatables/js/jquery.dataTables.min.js"></script>
-		<script src="src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
-		<script src="src/plugins/datatables/js/dataTables.responsive.min.js"></script>
-		<script src="src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/core.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/script.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/process.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/layout-settings.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
 		<!-- buttons for Export datatable -->
-		<script src="src/plugins/datatables/js/dataTables.buttons.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.print.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.html5.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.flash.min.js"></script>
-		<script src="src/plugins/datatables/js/pdfmake.min.js"></script>
-		<script src="src/plugins/datatables/js/vfs_fonts.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.buttons.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.print.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.html5.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.flash.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/pdfmake.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/vfs_fonts.js"></script>
 		<!-- Datatable Setting js -->
-		<script src="vendors/scripts/datatable-setting.js"></script>
-		<!-- Google Tag Manager (noscript) -->
-		<noscript
-			><iframe
-				src="https://www.googletagmanager.com/ns.html?id=GTM-NXZMQSS"
-				height="0"
-				width="0"
-				style="display: none; visibility: hidden"
-			></iframe
-		></noscript>
-		<!-- End Google Tag Manager (noscript) -->
+		<script src="/rmo_fpms/vendors/scripts/datatable-setting.js"></script>
+
 	</body>
 </html>

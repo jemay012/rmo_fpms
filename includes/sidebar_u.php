@@ -16,7 +16,7 @@
 				<div class="sidebar-menu">
 					<ul id="accordion-menu">
 						<li>
-							<a href="profile.php" class="dropdown-toggle no-arrow">
+							<a href="index.php" class="dropdown-toggle no-arrow">
 							<span class="micon bi bi-house"></span>
 							<span class="mtext">Home</span>
 							</a>

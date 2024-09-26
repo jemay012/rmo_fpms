@@ -60,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 $conn = null;
 
 // Redirect or display a success message
-$redirectUrl = isset($_POST['redirect']) ? $_POST['redirect'] : '/profile.php';
+$redirectUrl = isset($_POST['redirect']) ? $_POST['redirect'] : '/index.php';
 header("Location: $redirectUrl");
 exit();
 ?>

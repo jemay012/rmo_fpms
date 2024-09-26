@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-	<head>
+<head>
 		<!-- Basic Page Info -->
 		<meta charset="utf-8" />
 		<title>FPMS</title>
@@ -9,19 +9,19 @@
 		<link
 			rel="apple-touch-icon"
 			sizes="180x180"
-			href="vendors/images/apple-touch-icon.png"
+			href="/rmo_fpms/vendors/images/apple-touch-icon.png"
 		/>
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="32x32"
-			href="vendors/images/favicon-32x32.png"
+			href="/rmo_fpms/vendors/images/favicon-32x32.png"
 		/>
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="16x16"
-			href="vendors/images/favicon-16x16.png"
+			href="/rmo_fpms/vendors/images/favicon-16x16.png"
 		/>
 
 		<!-- Mobile Specific Metas -->
@@ -36,57 +36,23 @@
 			rel="stylesheet"
 		/>
 		<!-- CSS -->
-		<link rel="stylesheet" type="text/css" href="vendors/styles/core.css" />
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/core.css" />
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="vendors/styles/icon-font.min.css"
+			href="/rmo_fpms/vendors/styles/icon-font.min.css"
 		/>
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="src/plugins/datatables/css/dataTables.bootstrap4.min.css"
+			href="/rmo_fpms/src/plugins/datatables/css/dataTables.bootstrap4.min.css"
 		/>
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="src/plugins/datatables/css/responsive.bootstrap4.min.css"
+			href="/rmo_fpms/src/plugins/datatables/css/responsive.bootstrap4.min.css"
 		/>
-		<link rel="stylesheet" type="text/css" href="vendors/styles/style.css" />
-
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=G-GBZ3SGGX85"
-		></script>
-		<script
-			async
-			src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973766580778258"
-			crossorigin="anonymous"
-		></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
-
-			gtag("config", "G-GBZ3SGGX85");
-		</script>
-		<!-- Google Tag Manager -->
-		<script>
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != "dataLayer" ? "&l=" + l : "";
-				j.async = true;
-				j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, "script", "dataLayer", "GTM-NXZMQSS");
-		</script>
-		<!-- End Google Tag Manager -->
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/style.css" />
 	</head>
 	<body>
 		<div class="pre-loader">
@@ -509,20 +475,7 @@
 							<!-- Export Datatable start -->
 							<div class="card-box mb-30 p-3">
 								<div class="row">
-								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Faculty <?php if (!isset($_GET['c']) || $_GET['c']==='p'){
-											echo '
-											<small>(Personal Information)</small>
-											'; }
-											else if($_GET['c']==='a'){
-												echo '<small>(Academic Background)</small>';
-											}
-											else if($_GET['c']==='e'){
-												echo '<small>(Areas of Expertise)</small>';
-											}
-											else if($_GET['c']==='s'){
-												echo '<small>(Research Specialization/Subject Area)</small>';
-											}
-											?>
+								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Intellectual Property
 											
 										</div>
 								<div class="text-right col-lg-6 col-md-6 col-sm-12 pb-2 ">
@@ -555,235 +508,61 @@
 									</div> -->
 								</div>
 	
+								<table
+										class="data-table table stripe hover nowrap  "
+									>
+								
+										<thead>
+										<tr>
+										<th class="table-plus">Faculty Name</th>
+										<th class="table-plus datatable-nosort">Title of Research Output/Product/Creative work</th>
+												<th>Type of Intellectual Property</th>
+												<th>Year of Issuance</th>
+												<th class="no-sort">Action</th>		
+											</tr>
+										</thead>
+										<tbody>
+										<tr>
+								<td>Dela Cruz, Jeremy C.</td>
+								<td>Title of Research Output/Product/Creative work 1</td>
+								<td>Utility Model</td>
+								<td>2023</td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
 		
+							</tr>
+							<tr>
+							<td>Caballero, Juan D.</td>
+								<td>Title of Research Output/Product/Creative work 2</td>
+								<td>Industrial Design</td>
+								<td>2021</td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
+		
+							</tr>
 
-								<div class="pb-20">
-									<?php 
-										if (!isset($_GET['c']) || $_GET['c']==='p'){
-											echo '
-												<table class="data-table table stripe hover ">
-								
-								<thead>
-									<tr>
-										<th class="table-plus datatable-nosort">Faculty name</th>
-										<th>Academic Rank</th>
-										<th>College/Campus</th>
-										<th>Email</th>
-										<th>Account Created</th>
-
-										<th>Actions</th>
-										
-									</tr>
-								</thead>
-								<tbody>
-								<tr>
-						<td>Jeremy C. Dela Cruz</td>
-						<td>Associate Professor</td>
-						<td>College of Information & Communication Technology</td>
-						<td>jemay01272dc@gmail.com</td>
-						<td>
-							01-07-2024
-						</td>
-						<td>
-							<div class="table-actions">
-								<a href="#" data-color="#265ed7"
-									><i class="icon-copy dw dw-edit2"></i
-								></a>
-								<a href="#" data-color="#e95959"
-									><i class="icon-copy dw dw-delete-3"></i
-								></a>
-							</div>
-						</td>
-					</tr>
-
-					
-								</tbody>
-							</table>
+	
 											
-											';
-										}
-								else if($_GET['c']==='a'){
-									echo '
-								<table class="data-table table stripe hover wrap ">
-								
-								<thead>
-									<tr>
-										<th class="table-plus datatable-nosort">Faculty name</th>
-										<th>College/Campus</th>
-										<th>Doctorate Degree</th>
-										<th>Master\'s Degree</th>
-										<th>Other post-graduate studies</th>
+										</tbody>
+									</table>
 
-										<th>Actions</th>
-										
-									</tr>
-								</thead>
-								<tbody>
-								<tr>
-						<td>Dela Cruz, Jeremy C.</td>
-						<td> 
-							<ul class="custom-list">
-								<li>Bachelor of Science in Information Technology
-									<ul>
-										<li style="list-style: inside;">Bulacan State University</li>
-									</ul>
-								</li>
-							</ul>
-						</td>
-						<td>
-
-						<ul class="custom-list">
-								<li>Doctor of Architecture
-									<ul>
-										<li style="list-style: inside;">University of the Philippines</li>
-									</ul>
-								</li>
-							</ul>
-						</td>
-						<td>
-							
-						<ul class="custom-list">
-								<li>Master of Architecture
-									<ul>
-										<li style="list-style: inside;">University of Manitoba</li>
-									</ul>
-								</li>
-							</ul>
-						</td>
-						<td>
-						<ul class="custom-list">
-						<li>Doctor of Philosophy
-									<ul>
-										<li style="list-style: inside;">University of the Philippines</li>
-									</ul>
-								</li>
-								<hr>
-								<li>Doctor of Engineering
-									<ul>
-										<li style="list-style: inside;">University of the Philippines</li>
-									</ul>
-								</li>
-							</ul>
-
-						</td>
-						<td>
-							<div class="table-actions">
-								<a href="#" data-color="#265ed7"
-									><i class="icon-copy dw dw-edit2"></i
-								></a>
-								<a href="#" data-color="#e95959"
-									><i class="icon-copy dw dw-delete-3"></i
-								></a>
-							</div>
-						</td>
-					</tr>
-
-					
-								</tbody>
-							</table>
-									';
-								}
-								else if($_GET['c']==='e'){
-									echo '<table class="data-table table stripe hover ">
-								
-								<thead>
-									<tr>
-										<th class="table-plus datatable-nosort">Faculty name</th>
-										
-										<th>Expertise</th>
-										<th>Actions</th>
-									</tr>
-								</thead>
-								<tbody>
-								<tr>
-						<td>Dela Cruz, Jeremy C.</td>
-						<td> 
-
-						Expertise 1
-						Expertise 2
-
-						</td>
-						<td>
-							<div class="table-actions">
-								<a href="#" data-color="#265ed7"
-									><i class="icon-copy dw dw-edit2"></i
-								></a>
-								<a href="#" data-color="#e95959"
-									><i class="icon-copy dw dw-delete-3"></i
-								></a>
-							</div>
-						</td>
-					</tr>
-
-					
-								</tbody>
-							</table>';
-								}
-								else if($_GET['c']==='s'){
-									echo '<table class="data-table table stripe hover ">
-								
-								<thead>
-									<tr>
-										<th class="table-plus datatable-nosort">Faculty name</th>
-										
-										<th>Expertise</th>
-										<th>Actions</th>
-									</tr>
-								</thead>
-								<tbody>
-								<tr>
-						<td>Dela Cruz, Jeremy C.</td>
-						<td> 
-
-						Expertise 1
-						Expertise 2
-
-						</td>
-						<td>
-							<div class="table-actions">
-								<a href="#" data-color="#265ed7"
-									><i class="icon-copy dw dw-edit2"></i
-								></a>
-								<a href="#" data-color="#e95959"
-									><i class="icon-copy dw dw-delete-3"></i
-								></a>
-							</div>
-						</td>
-					</tr>
-
-					
-								</tbody>
-							</table>';
-								}
-									
-									?>	
-
-										
-										<style>
-										.custom-list li {
-										font-size: 0.9rem;
-										}
-
-										.custom-list li ul li {
-										font-size: 0.85rem;
-										}
-
-										/* Responsive adjustments */
-										@media (max-width: 768px) {
-										.custom-list li {
-										font-size: 0.85rem;
-										}
-
-										.custom-list li ul li {
-										font-size: 0.75rem;
-										}
-										}
-										</style>
-
-
-
-
-								</div>
+			
 							</div>
 							<!-- Export Datatable End -->
 			
@@ -885,36 +664,24 @@ Faculty Profile Management System 2024
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 
 		</div>
-
-
 		<!-- js -->
-		<script src="vendors/scripts/core.js"></script>
-		<script src="vendors/scripts/script.min.js"></script>
-		<script src="vendors/scripts/process.js"></script>
-		<script src="vendors/scripts/layout-settings.js"></script>
-		<script src="src/plugins/datatables/js/jquery.dataTables.min.js"></script>
-		<script src="src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
-		<script src="src/plugins/datatables/js/dataTables.responsive.min.js"></script>
-		<script src="src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/core.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/script.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/process.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/layout-settings.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
 		<!-- buttons for Export datatable -->
-		<script src="src/plugins/datatables/js/dataTables.buttons.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.print.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.html5.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.flash.min.js"></script>
-		<script src="src/plugins/datatables/js/pdfmake.min.js"></script>
-		<script src="src/plugins/datatables/js/vfs_fonts.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.buttons.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.print.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.html5.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.flash.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/pdfmake.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/vfs_fonts.js"></script>
 		<!-- Datatable Setting js -->
-		<script src="vendors/scripts/datatable-setting.js"></script>
-		<!-- Google Tag Manager (noscript) -->
-		<noscript
-			><iframe
-				src="https://www.googletagmanager.com/ns.html?id=GTM-NXZMQSS"
-				height="0"
-				width="0"
-				style="display: none; visibility: hidden"
-			></iframe
-		></noscript>
-		<!-- End Google Tag Manager (noscript) -->
+		<script src="/rmo_fpms/vendors/scripts/datatable-setting.js"></script>
 	</body>
 </html>

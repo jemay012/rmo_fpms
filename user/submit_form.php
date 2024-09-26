@@ -55,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
         
     }
-    $redirectUrl = isset($_POST['redirect']) ? $_POST['redirect'] : '/profile.php';
+    $redirectUrl = isset($_POST['redirect']) ? $_POST['redirect'] : '/index.php';
 header("Location: $redirectUrl");
 $conn = null;
 exit;

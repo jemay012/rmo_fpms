@@ -13,7 +13,7 @@ if (isset($_GET['edit']) && $_GET['edit'] === "true") {
     $edit = 0;
 }
 $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/'; 
-require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -562,7 +562,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 										}
 										else if($edit===1){
 											echo '
-											<a href="profile.php#profile-info" class="btn btn-primary custom-btn" style="line-height:0px;" id="editButton">
+											<a href="index.php#profile-info" class="btn btn-primary custom-btn" style="line-height:0px;" id="editButton">
 											<i class="bi bi-pencil-square"></i> Done
 											</a>
 											';

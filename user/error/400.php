@@ -1,3 +1,17 @@
+<?php
+// Determine the protocol (http or https)
+$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https://" : "http://";
+
+// Get the host (localhost or domain)
+$host = $_SERVER['HTTP_HOST'];
+
+// Define the base path for your project
+$basePath = "/rmo_fpms"; // Adjust if your base folder changes
+
+// Create the absolute URL for the apple touch icon
+$iconUrl = $protocol . $host . $basePath . "/vendors/images/apple-touch-icon.png";
+echo "why this doesnt apply";
+?>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -9,7 +23,7 @@
 		<link
 			rel="apple-touch-icon"
 			sizes="180x180"
-			href="vendors/images/apple-touch-icon.png"
+			 href="<?php echo $protocol . $host . $basePath . '/vendors/images/apple-touch-icon.png'; ?>"
 		/>
 		<link
 			rel="icon"
@@ -40,9 +54,9 @@
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="vendors/styles/icon-font.min.css"
+			href="../../vendors/styles/icon-font.min.css"
 		/>
-		<link rel="stylesheet" type="text/css" href="vendors/styles/style.css" />
+		<link rel="stylesheet" type="text/css" href="../../vendors/styles/style.css" />
 
 		<!-- Global site tag (gtag.js) - Google Analytics -->
 		<script
@@ -84,9 +98,9 @@
 		>
 			<div class="pd-10">
 				<div class="error-page-wrap text-center">
-					<h1>503</h1>
-					<h3>This Site Is Getting Up In Few Minutes.</h3>
-					<p>Please Try After Some Time</p>
+					<h1>400</h1>
+					<h3>Error: 400 PAGE NOT FOUND !</h3>
+					<p>You Seem To Be Trying To Find His Way Home</p>
 					<div class="pt-20 mx-auto max-width-200">
 						<a href="index.html" class="btn btn-primary btn-block btn-lg"
 							>Back To Home</a
@@ -108,7 +122,7 @@
 				src="https://www.googletagmanager.com/ns.html?id=GTM-NXZMQSS"
 				height="0"
 				width="0"
-				style="display: none; visibility: hidden"
+
 			></iframe
 		></noscript>
 		<!-- End Google Tag Manager (noscript) -->
