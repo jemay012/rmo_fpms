@@ -525,7 +525,11 @@
 
 								<div class="pb-20">
 									<?php 
+
 									require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+									if (!isset($_GET['c'])){
+										$_GET['c'] = 'p';
+									}
 									try {
 									// Create a PDO instance (connect to the database)
 									// Prepare a SQL query to fetch rows based on logged-in faculty_uid

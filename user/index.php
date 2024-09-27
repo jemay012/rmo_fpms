@@ -583,7 +583,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										<li>
 											<span >Academic Rank:</span>
 											<?php 
-													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+													require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
 														// Create a PDO instance (connect to the database)
 														// Prepare a SQL query to fetch rows based on logged-in faculty_uid
@@ -704,17 +704,104 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										<h5 class="mb-20 h5 text-black">Academic Background</h5>
 										<li>
 										<span >Doctorate Degree:</span>
+										<?php 
+												$faculty_uid = $_SESSION['faculty_uid'];
+													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+													try {
+														// Create a PDO instance (connect to the database)
+														// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+														$stmt = $conn->prepare("SELECT * FROM faculty_academicbackground_doctorate WHERE faculty_uid = :faculty_uid");
+														// Bind the logged-in faculty UID to the SQL query
+														$stmt->bindParam(':faculty_uid', $faculty_uid);
+														// Execute the query
+														$stmt->execute();
+														// Fetch all the results as an associative array
+														$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+														// Check if any results were returned
+														if ($results) {
+
+															// Loop through and display each row in the table
+															foreach ($results as $row) {
+
+																echo '
+																<span style="font-weight:500; font-size:14px;">' . htmlspecialchars($row["title_of_degree_course"]) . '</span>
+																<span style="font-weight:500; font-size:12px;">' . htmlspecialchars($row["university_name"]) . '</span>
+																  <hr style="width: 50%; ">
+															';
+															}
+														} else {
+															// No results found for the current faculty_uid
+															if ($edit === 1){
+															}
+															else{
+																echo "----------";
+															}
+																
+														}
+													} catch (PDOException $e) {
+														// Display error message if something goes wrong
+														echo "Error: " . $e->getMessage();
+													}
+													
+										
+													?>
 											<?php if ($edit === 1){
-												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit Doctorate".' </a>';
-																		} ?>
+													
+												echo '<a href="#" onclick="openCenteredPopup(\'popup-edit-add_doctorate.php\', \'PopupWindow\', 1000, 500); return false;">Add/Edit Doctorate</a>';
+												}
+											?>
+																		
 										</li>
 										<li>
 										<span >Master's Degree:</span>
+										<?php 
+												$faculty_uid = $_SESSION['faculty_uid'];
+													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+													try {
+														// Create a PDO instance (connect to the database)
+														// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+														$stmt = $conn->prepare("SELECT * FROM faculty_academicbackground_masters WHERE faculty_uid = :faculty_uid");
+														// Bind the logged-in faculty UID to the SQL query
+														$stmt->bindParam(':faculty_uid', $faculty_uid);
+														// Execute the query
+														$stmt->execute();
+														// Fetch all the results as an associative array
+														$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+														// Check if any results were returned
+														if ($results) {
+
+															// Loop through and display each row in the table
+															foreach ($results as $row) {
+
+																echo '
+																<span style="font-weight:500; font-size:14px;">' . htmlspecialchars($row["title_of_degree_course"]) . '</span>
+																<span style="font-weight:500; font-size:12px;">' . htmlspecialchars($row["university_name"]) . '</span>
+																  <hr style="width: 50%; ">
+															';
+															}
+														} else {
+															// No results found for the current faculty_uid
+															if ($edit === 1){
+															}
+															else{
+																echo "----------";
+															}
+																
+														}
+													} catch (PDOException $e) {
+														// Display error message if something goes wrong
+														echo "Error: " . $e->getMessage();
+													}
+													
+										
+													?>
 											<?php if ($edit === 1){
-												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit Master's Degree".' </a>';
-																		} ?>
-											<span style="font-weight:500; font-size:14px;">Masters of Education (Ed.D.) in Education and Language</span>
-											<span style="font-weight:500; font-size:12px;">Bulacan State University</span>
+													
+												echo '<a href="#" onclick="openCenteredPopup(\'popup-edit-add_masters.php\', \'PopupWindow\', 1000, 500); return false;">Add/Edit Master\'s</a>';
+												}
+											?>
 										</li>
 									</ul>
 										</div>
@@ -771,13 +858,12 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 												echo '<a href="#" onclick="openCenteredPopup(\'postGraduate_studies.php\', \'PopupWindow\', 1000, 500); return false;">Add/Edit Post-Graduate Studies</a>';
 											}
 											?>
-
-											<script>
+												<script>
 													function openCenteredPopup(url, title, width, height) {
 														const left = (screen.width / 2) - (width / 2);
 														const top = (screen.height / 2) - (height / 2);
 														const popup = window.open(url, title, `width=${width},height=${height},top=${top},left=${left},scrollbars=yes,resizable=yes`);
-														
+
 														// Refresh the parent window when the popup is closed
 														const refreshParent = setInterval(function() {
 															if (popup.closed) {
@@ -785,13 +871,56 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 																window.location.reload(); // Refresh the parent window
 															}
 														}, 500);
+
+														// Refresh parent on popup blur (minimize)
+														popup.addEventListener('blur', function() {
+															window.location.reload(); // Refresh the parent window
+														});
 													}
-											</script>
+												</script>
 										</li>
 										<li>
 										<span >Professional Certification/License:</span>
-											Certified Teacher<br>
-											Licensed Professional Engineer
+													<?php 
+
+																	//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+																	try {
+																		// Create a PDO instance (connect to the database)
+																		// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+																		$stmt = $conn->prepare("SELECT faculty_certificationLicense FROM faculty_users WHERE faculty_uid = :faculty_uid");
+																		// Bind the logged-in faculty UID to the SQL query
+																		$stmt->bindParam(':faculty_uid', $faculty_uid);
+																		// Execute the query
+																		$stmt->execute();
+																		// Fetch all the results as an associative array
+																		$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+																		// Check if any results were returned
+																		if ($results) {
+																			// Loop through and display each row in the table
+																			foreach ($results as $row) {
+																				echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['faculty_certificationLicense']) . "</div>";
+																			}
+																		} else {
+																			// No results found for the current faculty_uid
+																			if ($edit === 1){
+																			}
+																			else{
+																				echo "----------";
+																			}
+																				
+																		}
+																	} catch (PDOException $e) {
+																		// Display error message if something goes wrong
+																		echo "Error: " . $e->getMessage();
+																	}
+																	?>
+															<?php if ($edit === 1){
+																echo '<a href="#" data-toggle="modal" data-target="#campusModal">'. "Edit Campus".' </a>';
+																						} ?>
+															</li>
+
+											
 										</li>
 										
 										</ul>
