@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         ?>
         <script> Swal.fire({ icon: "error", title: "Oops...", text: "Invalid Email Format",
-        }).then(function() { window.location.replace("login.php"); });
+        }).then(function() { window.location.replace("index.php"); });
         </script>
         <?php
         exit;
@@ -30,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
          //   echo "Please enter an email ending with one of these domains: " . implode(', ', $allowed_domains);
          ?>
          <script> Swal.fire({ icon: "error", title: "Oops...", text: "Invalid Email Domain",
-         }).then(function() {  window.location.replace("login.php"); });
+         }).then(function() {  window.location.replace("index.php"); });
          </script>
          <?php
           exit;
@@ -73,7 +73,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               $conn =null;
                 ?>
                 <script> Swal.fire({ icon: "error", title: "Oops...", text: "Incorrect Email/Password",
-                }).then(function() { window.location.replace("login.php"); });
+                }).then(function() { window.location.replace("index.php"); });
                 </script>
                 <?php
               

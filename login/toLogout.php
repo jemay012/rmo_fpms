@@ -12,7 +12,7 @@ session_destroy();
                 title: "Your have successfully logged out.",
                
                 }).then(function() {
-                    window.location.replace("login.php");
+                    window.location.replace("index.php");
                 });
                 </script>
 

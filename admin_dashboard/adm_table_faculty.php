@@ -545,9 +545,10 @@
 									if ($results) {
 
 									// Loop through and display each row in the table
+									
 										if (!isset($_GET['c']) || $_GET['c']==='p'){
 												echo '
-												<table class="data-table table stripe hover ">
+												<table class="data-table-export	 table stripe hover ">
 
 													<thead>
 														<tr>
@@ -579,6 +580,7 @@
 															<div class="table-actions">
 																<a href="#" data-color="#265ed7"><i class="icon-copy dw dw-edit2"></i></a>
 																<a href="#" data-color="#e95959"><i class="icon-copy dw dw-delete-3"></i></a>
+																 <a href="#" class="action-eye" data-color="gray"><i class="icon-copy dw dw-eye"></i></a>
 															</div>
 														</td>
 													</tr>';
@@ -888,3 +890,19 @@ Faculty Profile Management System 2024
 
 	</body>
 </html>
+<script>
+
+$(document).ready(function() {
+    // Hide the row when the eye icon is clicked
+    $('.table-actions').on('click', '.action-eye', function(e) {
+        e.preventDefault(); // Prevent the default anchor click behavior
+        $(this).closest('tr').hide(); // Hide the closest <tr> to the clicked icon
+    });
+});
+
+
+
+
+</script>
+
+

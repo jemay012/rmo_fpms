@@ -248,7 +248,7 @@ $stmt2->execute();
     title: "Success",
     text: "Account Created!",
     }).then(function() {
-        window.location.replace("login.php");
+        window.location.replace("index.php");
     });
     </script>
     <?php

@@ -142,7 +142,7 @@ input::placeholder {
 
 								<div class="col-12 text-right">
 										<div class="forgot-password">
-											<a href="login.php">I already have an account</a>
+											<a href="index.php">I already have an account</a>
 										</div>
 									</div>
 								</div>

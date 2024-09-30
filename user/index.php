@@ -322,6 +322,11 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 							class="btn btn-outline-primary header-dark"
 							>Dark</a
 						>
+						<a
+							href="javascript:void(0);"
+							class="btn btn-outline-primary header-dark"
+							>Alab BulSU</a
+						>
 					</div>
 
 					<h4 class="weight-600 font-18 pb-10">Sidebar Background</h4>
@@ -334,7 +339,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 						<a
 							href="javascript:void(0);"
 							class="btn btn-outline-primary sidebar-dark active"
-							>Dark</a
+							>Alab BulSU</a
 						>
 					</div>
 
@@ -887,7 +892,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 																	try {
 																		// Create a PDO instance (connect to the database)
 																		// Prepare a SQL query to fetch rows based on logged-in faculty_uid
-																		$stmt = $conn->prepare("SELECT faculty_certificationLicense FROM faculty_users WHERE faculty_uid = :faculty_uid");
+																		$stmt = $conn->prepare("SELECT * FROM faculty_licenseCertification WHERE faculty_uid = :faculty_uid");
 																		// Bind the logged-in faculty UID to the SQL query
 																		$stmt->bindParam(':faculty_uid', $faculty_uid);
 																		// Execute the query
@@ -899,7 +904,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 																		if ($results) {
 																			// Loop through and display each row in the table
 																			foreach ($results as $row) {
-																				echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['faculty_certificationLicense']) . "</div>";
+																				echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['certificationLicense']) . "</div>";
 																			}
 																		} else {
 																			// No results found for the current faculty_uid
@@ -915,12 +920,14 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 																		echo "Error: " . $e->getMessage();
 																	}
 																	?>
-															<?php if ($edit === 1){
-																echo '<a href="#" data-toggle="modal" data-target="#campusModal">'. "Edit Campus".' </a>';
-																						} ?>
+																	<?php if ($edit === 1){
+																			
+																			echo '<a href="#" onclick="openCenteredPopup(\'popup-edit-add_licenseCertifications.php\', \'PopupWindow\', 1000, 500); return false;">Add/Edit License/Certification\'s</a>';
+																			}
+																		?>
 															</li>
 
-											
+					
 										</li>
 										
 										</ul>

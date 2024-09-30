@@ -582,7 +582,7 @@ Faculty Profile Management System 2024
   <div class="modal-dialog">
     <div class="modal-content">
 	<div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">BulSU Research Division
+                    <h5 class="modal-title" id="exampleModalLabel">Add Journal Articles
 </h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -590,7 +590,7 @@ Faculty Profile Management System 2024
                 </div>
       <div class="modal-body">
         <!-- Form starts here -->
-        <form id="researchForm" action="submit_url_here" method="POST">
+        <form id="researchForm" action="process/publication/toAdd_journalArticles.php" method="POST">
           <div class="mb-3">
             <label for="titleOfResearch" class="form-label">Title of Research</label>
             <input type="text" class="form-control" id="titleOfResearch" name="titleOfResearch" placeholder="Enter title of research" required>
@@ -601,7 +601,8 @@ Faculty Profile Management System 2024
           </div>
           <div class="mb-3">
             <label for="yearPublished" class="form-label">Year Published</label>
-            <input type="number" class="form-control" id="yearPublished" name="yearPublished" placeholder="Enter year published" required>
+			<input type="number" class="form-control" id="yearPublished" name="yearPublished" placeholder="Enter year published" required min="1900" max="2024">
+
           </div>
         </form>
         <!-- Form ends here -->
