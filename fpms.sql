@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Sep 30, 2024 at 01:32 PM
+-- Generation Time: Oct 01, 2024 at 01:30 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -336,6 +336,15 @@ CREATE TABLE `faculty_publications_journalarticles` (
   `year_published` int(4) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `faculty_publications_journalarticles`
+--
+
+INSERT INTO `faculty_publications_journalarticles` (`id`, `faculty_uid`, `research_title`, `journal_publication_link`, `year_published`) VALUES
+(6, 'user_cfae458f', 'w', 'https://www.bloomberg.com/quote/EEEG:SW', 2024),
+(7, 'user_cfae458f', 'test', 'https://www.bloomberg.com/quote/EEEG:SW', 2024),
+(9, 'user_cfae458f', 'test2', 'https://www.bloomberg.com/quote/EEEG:SW', 2021);
+
 -- --------------------------------------------------------
 
 --
@@ -590,7 +599,7 @@ ALTER TABLE `faculty_licensecertification`
 -- AUTO_INCREMENT for table `faculty_publications_journalarticles`
 --
 ALTER TABLE `faculty_publications_journalarticles`
-  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `faculty_research_division`
