@@ -552,7 +552,7 @@
 
 													<thead>
 														<tr>
-															<th class="table-plus datatable-nosort">Faculty ID</th>
+															<th class="table-plus ">Faculty ID</th>
 															<th>Faculty UID</th>
 															<th>Faculty name</th>
 															<th>Academic Rank</th>
@@ -560,7 +560,7 @@
 															<th>Campus</th>
 															<th>Email</th>
 															<th>Account Created</th>
-															<th>Actions</th>
+															<th datatable-nosort>Actions</th>
 														</tr>
 													</thead>
 												<tbody> ';
@@ -570,7 +570,7 @@
 													<tr>
 														<td>'.htmlspecialchars($row['faculty_id']).'</td>
 														<td>'.htmlspecialchars($row['faculty_uid']).'</td>
-														<td>'.htmlspecialchars($row['faculty_first_name']).'</td>
+														<td><a href="printable.php" target="_blank">'.htmlspecialchars($row['faculty_first_name']." ".$row['faculty_middle_name']." ".$row['faculty_last_name']).'</a></td>
 														<td>'.htmlspecialchars($row['faculty_academic_rank']).'</td>
 														<td>'.htmlspecialchars($row['faculty_campus']).'</td>
 														<td>'.htmlspecialchars($row['faculty_college']).'</td>

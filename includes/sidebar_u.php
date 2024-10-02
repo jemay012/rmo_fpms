@@ -18,7 +18,7 @@
 						<li>
 							<a href="index.php" class="dropdown-toggle no-arrow">
 							<span class="micon bi bi-house"></span>
-							<span class="mtext">Home</span>
+							<span class="mtext">Profile</span>
 							</a>
 						</li>
 						<li class="dropdown">

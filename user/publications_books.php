@@ -1,3 +1,7 @@
+<?php 
+session_start()
+
+?>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -485,7 +489,7 @@
 									</div>
 									<div class="pd-20 col-6 d-flex justify-content-end">
 										<!-- Button trigger modal -->
-										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModal">
 										Add Book
 										</button>
 									</div>
@@ -499,9 +503,9 @@
 								
 										<thead>
 											<tr>
-												<th class="table-plus">Title of Research</th>
-												<th>Title of Journal Publication</th>
+												<th class="table-plus">Book Title</th>
 												<th>Year Published</th>
+												<th>Publisher</th>
 												<th class="no-sort">Action</th>		
 											</tr>
 										</thead>
@@ -578,11 +582,11 @@ Faculty Profile Management System 2024
 
 	
 	<!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
 	<div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">BulSU Research Division
+                    <h5 class="modal-title" id="addModalLabel">Add Books
 </h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -590,25 +594,34 @@ Faculty Profile Management System 2024
                 </div>
       <div class="modal-body">
         <!-- Form starts here -->
-        <form id="researchForm" action="submit_url_here" method="POST">
+        <form id="addForm" action="process/publication/book/toAdd_books.php" method="POST">
           <div class="mb-3">
-            <label for="titleOfResearch" class="form-label">Title of Research</label>
-            <input type="text" class="form-control" id="titleOfResearch" name="titleOfResearch" placeholder="Enter title of research" required>
+            <label for="title" class="form-label">Title of Book</label>
+            <input type="text" class="form-control" id="title" name="title" placeholder="Enter title of book" required>
           </div>
           <div class="mb-3">
-            <label for="titleOfJournal" class="form-label">Title of Journal Publication</label>
-            <input type="text" class="form-control" id="titleOfJournal" name="titleOfJournal" placeholder="Enter journal title" required>
+            <label for="publisherName" class="form-label">Publisher</label>
+            <input type="text" class="form-control" id="publisherName" name="publisherName" placeholder="Enter publisher name" required>
           </div>
           <div class="mb-3">
             <label for="yearPublished" class="form-label">Year Published</label>
-            <input type="number" class="form-control" id="yearPublished" name="yearPublished" placeholder="Enter year published" required>
+			<!-- <input type="number" class="form-control" id="yearPublished" name="yearPublished" placeholder="Enter year published" required min="1900" max="2024"> -->
+				<select class="form-control" id="yearPublished" name="yearPublished" required>
+					<option value="">Select year published</option>
+					<!-- Loop through years from 2024 down to 1900 -->
+					<?php
+					for ($year = 2024; $year >= 1900; $year--) {
+					echo "<option value='$year'>$year</option>";
+					}
+					?>
+				</select>
           </div>
         </form>
         <!-- Form ends here -->
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-        <button type="submit" class="btn btn-primary" form="researchForm">Submit</button>
+        <button type="submit" class="btn btn-primary" form="addForm">Submit</button>
       </div>
     </div>
   </div>

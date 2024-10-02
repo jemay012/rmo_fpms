@@ -18,11 +18,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
 
     // Execute the query
     if ($stmt->execute()) {
-        // Success
-        header("Location: ../../../../publications_journalArticles.php"); // Redirect to a success page
+        echo "<script>
+ Swal.fire({ icon: 'success', title: 'Deleted!', text: 'Please fill in all fields before submitting.'}).then(function() {
+     window.location.href='../../publications_journalArticles.php';
+    });
+ </script>";
     } else {
         // Failure
-        echo "Failed to update record!";
+        echo "<script>
+ Swal.fire({
+     icon: 'error',
+     title: 'Failed to update records',
+     text: ''
+ }).then(function() {
+     window.location.href='../../publications_journalArticles.php?';
+ });
+ </script>";
     }
 }
 else{
