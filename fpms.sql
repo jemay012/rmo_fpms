@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 01, 2024 at 01:30 PM
+-- Generation Time: Oct 04, 2024 at 01:26 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -233,7 +233,9 @@ CREATE TABLE `faculty_academicbackground_otherstudies` (
 INSERT INTO `faculty_academicbackground_otherstudies` (`other_studies_id`, `faculty_uid`, `title_of_degree_course`, `university_name`) VALUES
 (4, 'user_6e5d2232', 'Masters of Education (Ed.D.) in Education and Lang', 'Bulacan State University'),
 (8, 'user_6e5d2232', 'Masters of Education (Ed.D.) in Education and Lang', 'wew'),
-(13, 'user_cfae458f', 'Masters of Education (Ed.D.) in Education and Language', 'Bulacan State University');
+(13, 'user_cfae458f', 'Masters of Education (Ed.D.) in Education and Language', 'Bulacan State University'),
+(16, 'user_cfae458f', 'Masters of Education in Education and Language', 'Bulacan State University'),
+(17, 'user_cfae458f', 'Masters of Education and Language', 'Bulacan State University');
 
 -- --------------------------------------------------------
 
@@ -342,7 +344,7 @@ CREATE TABLE `faculty_publications_journalarticles` (
 
 INSERT INTO `faculty_publications_journalarticles` (`id`, `faculty_uid`, `research_title`, `journal_publication_link`, `year_published`) VALUES
 (6, 'user_cfae458f', 'w', 'https://www.bloomberg.com/quote/EEEG:SW', 2024),
-(7, 'user_cfae458f', 'test', 'https://www.bloomberg.com/quote/EEEG:SW', 2024),
+(7, 'user_cfae458f', 'test', 'https://www.tandfonline.com/doi/abs/10.1080/095530098142176', 2024),
 (9, 'user_cfae458f', 'test2', 'https://www.bloomberg.com/quote/EEEG:SW', 2021);
 
 -- --------------------------------------------------------
@@ -587,7 +589,7 @@ ALTER TABLE `faculty_academicbackground_masters`
 -- AUTO_INCREMENT for table `faculty_academicbackground_otherstudies`
 --
 ALTER TABLE `faculty_academicbackground_otherstudies`
-  MODIFY `other_studies_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `other_studies_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `faculty_licensecertification`

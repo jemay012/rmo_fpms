@@ -291,7 +291,9 @@ else {
 
 
 else{
-    echo "invalid request";
+    // Invalid entry, not thru POST form
+    header("Location:index.php");
+      exit; // Ensure that script execution stops after redirection
 }
 ?>
 

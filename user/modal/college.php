@@ -11,8 +11,20 @@
             <form action="process/toUpdate_college.php" method="post">
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label for="editCollege" class="form-label">College</label>
-                        <input type="text" class="form-control" id="editCollege" name="editCollege" value='<?php echo $_SESSION['faculty_college'] ?>'required placeholder="Enter College">
+        <label for="editCollege" class="form-label">College:</label>
+        <input type="text" class="form-control" id="editCollege" name="editCollege" 
+               value='<?php echo htmlspecialchars($_SESSION['faculty_college'], ENT_QUOTES); ?>' 
+               required placeholder="Enter College" list="collegeSuggestions">
+        <datalist id="collegeSuggestions">
+            <option value="College of Sample and Sample">
+            <option value="College of Sample and Sample2">
+            <option value="College of Sample and Sample3">
+            <option value="College of Sample and Sample4">
+            <option value="College of Sample and Sample5">
+            <option value="College of Sample and Sample6">
+            <option value="College of Sample and Sample7">
+            <!-- Add more suggestions as needed -->
+        </datalist>
                     </div>
                 </div>
                 <div class="modal-footer">

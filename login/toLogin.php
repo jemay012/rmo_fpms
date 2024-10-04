@@ -114,7 +114,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 else{
     // Invalid entry, not thru POST form
-    header("Location: login.php");
+    header("Location:index.php");
       exit; // Ensure that script execution stops after redirection
 }
 

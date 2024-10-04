@@ -12434,9 +12434,20 @@ wysihtml5.dom.replaceWithChildNodes = function(node) {
           });
 
       // Create the basic dom tree including proper DOCTYPE and charset
-      iframeDocument.open("text/html", "replace");
-      iframeDocument.write(sandboxHtml);
-      iframeDocument.close();
+     // iframeDocument.open("text/html", "replace");
+     // iframeDocument.write(sandboxHtml);
+     // iframeDocument.close();
+        // Assuming you have access to your iframe element
+        var iframe = document.getElementById('your-iframe-id'); // Replace with your iframe ID
+        var iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
+
+        // Clear the iframe document
+        iframeDocument.open();
+        iframeDocument.write('<!DOCTYPE html><html><head><title>Your Title</title></head><body></body></html>');
+        iframeDocument.close();
+
+        // Now set the innerHTML of the body
+        iframeDocument.body.innerHTML = sandboxHtml;
 
       this.getWindow = function() { return iframe.contentWindow; };
       this.getDocument = function() { return iframe.contentWindow.document; };
