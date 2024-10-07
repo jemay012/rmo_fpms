@@ -81,7 +81,7 @@
 							<div class="sidebar-small-cap">Need Help?</div>
 						</li>
 						<li>
-							<a href="chat.html" class="dropdown-toggle no-arrow">
+							<a href="contactUs.php" class="dropdown-toggle no-arrow">
 							<span class="micon bi bi-chat-right-dots"></span>
 							<span class="mtext">Contact Us</span>
 							</a>

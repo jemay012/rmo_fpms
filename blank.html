@@ -697,7 +697,7 @@
 						<div class="row">
 							<div class="col-md-6 col-sm-12">
 								<div class="title">
-									<h4>blank</h4>
+									<h4>Contact Us</h4>
 								</div>
 								<nav aria-label="breadcrumb" role="navigation">
 									<ol class="breadcrumb">
@@ -705,7 +705,7 @@
 											<a href="index.html">Home</a>
 										</li>
 										<li class="breadcrumb-item active" aria-current="page">
-											blank
+											Contact Us
 										</li>
 									</ol>
 								</nav>
@@ -718,7 +718,7 @@
 										role="button"
 										data-toggle="dropdown"
 									>
-										January 2018
+										January 2024
 									</a>
 									<div class="dropdown-menu dropdown-menu-right">
 										<a class="dropdown-item" href="#">Export List</a>
@@ -729,13 +729,118 @@
 							</div>
 						</div>
 					</div>
-					<div class="pd-20 bg-white border-radius-4 box-shadow mb-30"></div>
+		
+					<!-- Interactive Contact Us Form -->
+					<div class="pd-20 bg-white border-radius-4 box-shadow mb-30">
+						<h5 class="mb-20">Get in Touch</h5>
+						<form action="contact_process.php" method="POST" class="needs-validation" novalidate>
+							<div class="form-row">
+								<div class="form-group col-md-6">
+									<label for="name">Full Name</label>
+									<input type="text" class="form-control form-control-lg" id="name" name="name" placeholder="Enter your full name" required>
+									<div class="invalid-feedback">Please provide your name.</div>
+								</div>
+								<div class="form-group col-md-6">
+									<label for="email">Email Address</label>
+									<input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="Enter your email address" required>
+									<div class="invalid-feedback">Please provide a valid email address.</div>
+								</div>
+							</div>
+							<div class="form-group">
+								<label for="subject">Subject</label>
+								<input type="text" class="form-control form-control-lg" id="subject" name="subject" placeholder="Enter the subject" required>
+								<div class="invalid-feedback">Please provide a subject.</div>
+							</div>
+							<div class="form-group">
+								<label for="message">Message</label>
+								<textarea class="form-control form-control-lg" id="message" name="message" rows="6" placeholder="Enter your message" required></textarea>
+								<div class="invalid-feedback">Please enter a message.</div>
+							</div>
+							<button type="submit" class="btn btn-primary btn-lg btn-block">Send Message</button>
+						</form>
+					</div>
+					<!-- End of Interactive Contact Us Form -->
+		
 				</div>
 				<div class="footer-wrap pd-20 mb-20 card-box">
-Faculty Profile Management System 2024
+					Faculty Profile Management System 2024
 				</div>
 			</div>
 		</div>
+		
+		<!-- Add some custom CSS for enhanced design -->
+		<style>
+			.form-control-lg {
+				border-radius: 10px;
+				padding: 20px;
+				transition: border-color 0.3s, box-shadow 0.3s;
+			}
+		
+			.form-control-lg:focus {
+				border-color: #5b9bd5;
+				box-shadow: 0 0 10px rgba(91, 155, 213, 0.3);
+			}
+		
+			button[type="submit"] {
+				background-color: #5b9bd5;
+				transition: background-color 0.3s, box-shadow 0.3s;
+				border-radius: 10px;
+				box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+			}
+		
+			button[type="submit"]:hover {
+				background-color: #487eb0;
+				box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+			}
+		
+			.form-group label {
+				font-weight: bold;
+				color: #333;
+			}
+		
+			.form-group input::placeholder, .form-group textarea::placeholder {
+				color: #999;
+			}
+		
+			.pd-20 {
+				padding: 30px;
+			}
+		
+			.breadcrumb {
+				background-color: transparent;
+				padding: 0;
+				margin-bottom: 20px;
+			}
+		
+			.box-shadow {
+				box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+			}
+		
+			.card-box {
+				background-color: #f7f9fc;
+			}
+		</style>
+		
+		<!-- Add Bootstrap validation JS for form -->
+		<script>
+			// Bootstrap validation example
+			(function() {
+				'use strict';
+				window.addEventListener('load', function() {
+					var forms = document.getElementsByClassName('needs-validation');
+					Array.prototype.filter.call(forms, function(form) {
+						form.addEventListener('submit', function(event) {
+							if (form.checkValidity() === false) {
+								event.preventDefault();
+								event.stopPropagation();
+							}
+							form.classList.add('was-validated');
+						}, false);
+					});
+				}, false);
+			})();
+		</script>
+		
 
 
 		<!-- js -->

@@ -253,6 +253,13 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 															// Loop through and display each row in the table
 															foreach ($results as $row) {
 																echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['faculty_academic_rank']) . "</div>";
+																if($row['faculty_academic_rank']==null){
+																	if($edit === 1){
+																	}
+																	else{
+																		echo "----------";
+																	}
+																}
 															}
 														} else {
 															// No results found for the current faculty_uid
@@ -274,7 +281,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 											?>
 										</li>
 										<li>
-										<span >College</span>
+										<span >College: </span>
 										<?php 
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
@@ -294,6 +301,13 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 															// Loop through and display each row in the table
 															foreach ($results as $row) {
 																echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['faculty_college']) . "</div>";
+																if($row['faculty_college']==null){
+																	if($edit === 1){
+																	}
+																	else{
+																		echo "----------";
+																	}
+																}
 															}
 														} else {
 															// No results found for the current faculty_uid
@@ -315,7 +329,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 																		} ?>
 										</li>
 										<li>
-										<span >Campus</span>
+										<span >Campus: </span>
 										<?php 
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
@@ -334,10 +348,19 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 															// Loop through and display each row in the table
 															foreach ($results as $row) {
 																echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['faculty_campus']) . "</div>";
+																if($row['faculty_campus']==null){
+																	if($edit === 1){
+																	}
+																	else{
+																		echo "----------";
+																	}
+																}
 															}
 														} else {
 															// No results found for the current faculty_uid
+															
 															if ($edit === 1){
+																
 															}
 															else{
 																echo "----------";
@@ -348,6 +371,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 														// Display error message if something goes wrong
 														echo "Error: " . $e->getMessage();
 													}
+													
 													?>
 											<?php if ($edit === 1){
 												echo '<a href="#" data-toggle="modal" data-target="#campusModal">'. "Edit Campus".' </a>';

@@ -465,9 +465,77 @@
 						<div class="card-box height-100-p widget-style3">
 							<div class="d-flex flex-wrap">
 								<div class="widget-data">
-									<div class="weight-700 font-24 text-dark">1,000</div>
+									<div class="weight-700 font-24 text-dark">0</div>
 									<div class="font-14 text-secondary weight-500">
-										Active Research
+										Journal Articles
+									</div>
+								</div>
+								<div class="widget-icon">
+									<div class="icon" data-color="#ff5b5b">
+									<i class="icon-copy bi bi-book"></i>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+						<div class="card-box height-100-p widget-style3">
+							<div class="d-flex flex-wrap">
+								<div class="widget-data">
+									<div class="weight-700 font-24 text-dark">0</div>
+									<div class="font-14 text-secondary weight-500">
+										Book Chapters
+									</div>
+								</div>
+								<div class="widget-icon">
+									<div class="icon" data-color="#ff5b5b">
+									<i class="icon-copy bi bi-book"></i>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+						<div class="card-box height-100-p widget-style3">
+							<div class="d-flex flex-wrap">
+								<div class="widget-data">
+									<div class="weight-700 font-24 text-dark">0</div>
+									<div class="font-14 text-secondary weight-500">
+										Books
+									</div>
+								</div>
+								<div class="widget-icon">
+									<div class="icon" data-color="#ff5b5b">
+									<i class="icon-copy bi bi-book"></i>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+						<div class="card-box height-100-p widget-style3">
+							<div class="d-flex flex-wrap">
+								<div class="widget-data">
+									<div class="weight-700 font-24 text-dark">0</div>
+									<div class="font-14 text-secondary weight-500">
+										Intellectual Property
+									</div>
+								</div>
+								<div class="widget-icon">
+									<div class="icon" data-color="#ff5b5b">
+									<i class="icon-copy bi bi-book"></i>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+						<div class="card-box height-100-p widget-style3">
+							<div class="d-flex flex-wrap">
+								<div class="widget-data">
+									<div class="weight-700 font-24 text-dark">0</div>
+									<div class="font-14 text-secondary weight-500">
+										Creative Works
 									</div>
 								</div>
 								<div class="widget-icon">
@@ -513,18 +581,18 @@
 				</div>
 				
 
-				<div class="title pb-20 pt-20 d-none">
+				<div class="title pb-20 pt-20 ">
 					<h2 class="h3 mb-0">Quick Start</h2>
 				</div>
 
-				<div class="row d-none">
+				<div class="row">
 					<div class="col-md-4 mb-20">
 						<a href="#" class="card-box d-block mx-auto pd-20 text-secondary">
 							<div class="img pb-30">
 								<img src="vendors/images/medicine-bro.svg" alt="" />
 							</div>
 							<div class="content">
-								<h3 class="h4">Services</h3>
+								<h3 class="h4">Create User</h3>
 								<p class="max-width-200">
 									We provide superior health care in a compassionate maner
 								</p>
@@ -537,7 +605,7 @@
 								<img src="vendors/images/remedy-amico.svg" alt="" />
 							</div>
 							<div class="content">
-								<h3 class="h4">Medications</h3>
+								<h3 class="h4">View Faculty List</h3>
 								<p class="max-width-200">
 									Look for prescription and over-the-counter drug information.
 								</p>
@@ -550,7 +618,7 @@
 								<img src="vendors/images/paper-map-cuate.svg" alt="" />
 							</div>
 							<div class="content">
-								<h3 class="h4">Locations</h3>
+								<h3 class="h4">View Publications</h3>
 								<p class="max-width-200">
 									Convenient locations when and where you need them.
 								</p>
@@ -838,7 +906,7 @@
 					</div>
 				</div>
 
-				<div class="card-box pb-10">
+				<div class="card-box pb-10 mb-10 d-none">
 					<div class="h5 pd-20 mb-0">List of Faculty</div>
 					<table class="	data-table table stripe hover nowrap">
 						<thead>
@@ -979,11 +1047,11 @@
 
 
 
-				<div class="footer-wrap pd-20 mb-20 mt-10 card-box d-none">
+				<div class="footer-wrap pd-20 mb-20 mt-15 card-box ">
 						Faculty Profile Management System 2024
 				</div>
 
-				<div class="row mt-2">
+				<div class="row mt-2 d-none">
 					<div class="col-12 text-center" style="font-weight:100; font-size:0.8em">BulSU Faculty Profile Management System 2024</div>
 					
 				</div>

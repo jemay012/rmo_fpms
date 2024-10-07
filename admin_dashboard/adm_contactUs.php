@@ -1,0 +1,285 @@
+<?php
+session_start();
+
+
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+		<!-- Basic Page Info -->
+		<meta charset="utf-8" />
+		<title>FPMS</title>
+
+		<!-- Site favicon -->
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="/rmo_fpms/vendors/images/apple-touch-icon.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="/rmo_fpms/vendors/images/favicon-32x32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="/rmo_fpms/vendors/images/favicon-16x16.png"
+		/>
+
+		<!-- Mobile Specific Metas -->
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, maximum-scale=1"
+		/>
+
+		<!-- Google Font -->
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<!-- CSS -->
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/core.css" />
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="/rmo_fpms/vendors/styles/icon-font.min.css"
+		/>
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="/rmo_fpms/src/plugins/datatables/css/dataTables.bootstrap4.min.css"
+		/>
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="/rmo_fpms/src/plugins/datatables/css/responsive.bootstrap4.min.css"
+		/>
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/style.css" />
+	</head>
+	<body>
+		<div class="pre-loader">
+			<div class="pre-loader-box">
+				<div class="loader-logo">
+					<img src="vendors/images/bfms-logo.svg" alt="" />
+				</div>
+				<div class="loader-progress" id="progress_div">
+					<div class="bar" id="bar1"></div>
+				</div>
+				<div class="percent" id="percent1">0%</div>
+				<div class="loading-text">Loading...</div>
+			</div>
+		</div>
+
+		<!-- header -->
+		<?php 
+    $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/'; 
+    $basePath = $_SERVER['DOCUMENT_ROOT'] . '/rmo_fpms/';
+    include $basePath . 'includes/header.php';
+		?>
+		<!-- end header -->
+
+		<?php require "includes/sidebar.php"; ?>
+		<div class="mobile-menu-overlay"></div>
+
+		<div class="main-container">
+		<div class="pd-ltr-20 xs-pd-20-10">
+				<div class="min-height-200px">
+					<div class="page-header">
+						<div class="row">
+							<div class="col-md-6 col-sm-12">
+								<div class="title">
+									<h4>Contact Us</h4>
+								</div>
+								<nav aria-label="breadcrumb" role="navigation">
+									<ol class="breadcrumb">
+										<li class="breadcrumb-item">
+											<a href="index.html">Home</a>
+										</li>
+										<li class="breadcrumb-item active" aria-current="page">
+											Contact Us
+										</li>
+									</ol>
+								</nav>
+							</div>
+							<div class="col-md-6 col-sm-12 text-right">
+								<div class="dropdown">
+									<a
+										class="btn btn-primary dropdown-toggle"
+										href="#"
+										role="button"
+										data-toggle="dropdown"
+									>
+										January 2024
+									</a>
+									<div class="dropdown-menu dropdown-menu-right">
+										<a class="dropdown-item" href="#">Export List</a>
+										<a class="dropdown-item" href="#">Policies</a>
+										<a class="dropdown-item" href="#">View Assets</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+		
+					<!-- Interactive Contact Us Form -->
+					<div class="pd-20 bg-white border-radius-4 box-shadow mb-30">
+						<h5 class="mb-20">Get in Touch</h5>
+						<form action="contact_process.php" method="POST" class="needs-validation" novalidate>
+							<div class="form-row">
+								<div class="form-group col-md-6">
+									<label for="name">Full Name</label>
+									<input type="text" class="form-control form-control-lg" id="name" name="name" placeholder="Enter your full name" required pattern="[A-Za-z\s]+" title="Please use letters only.">
+									<div class="invalid-feedback">Please provide your name (letters only).</div>
+								</div>
+								<div class="form-group col-md-6">
+									<label for="email">Email Address</label>
+									<input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="Enter your email address" required 
+           pattern="^[a-zA-Z0-9._%+-]+@(gmail\.com|yahoo\.com|bulsu\.edu\.ph)$" 
+           title="Please enter a valid email address (only @gmail.com, @yahoo.com, @bulsu.edu.ph).">
+    <div class="invalid-feedback">Please provide a valid email address (only @gmail.com, @yahoo.com, @bulsu.edu.ph).</div>
+								</div>
+							</div>
+							<div class="form-group">
+								<label for="subject">Subject</label>
+								<input type="text" class="form-control form-control-lg" id="subject" name="subject" placeholder="Enter the subject" required>
+								<div class="invalid-feedback">Please provide a subject.</div>
+							</div>
+							<div class="form-group">
+								<label for="message">Message</label>
+								<textarea class="form-control form-control-lg" id="message" name="message" rows="6" placeholder="Enter your message" required></textarea>
+								<div class="invalid-feedback">Please enter a message.</div>
+							</div>
+							<button type="submit" class="btn btn-primary btn-lg btn-block">Send Message</button>
+						</form>
+
+					</div>
+					<!-- End of Interactive Contact Us Form -->
+		
+				</div>
+				<div class="footer-wrap pd-20 mb-20 card-box">
+					Faculty Profile Management System 2024
+				</div>
+			</div>
+		</div>
+		
+					<!-- Add some custom CSS for enhanced design -->
+					<style>
+						.form-control-lg {
+							border-radius: 10px;
+							padding: 20px;
+							transition: border-color 0.3s, box-shadow 0.3s;
+						}
+					
+						.form-control-lg:focus {
+							border-color: #5b9bd5;
+							box-shadow: 0 0 10px rgba(91, 155, 213, 0.3);
+						}
+					
+						button[type="submit"] {
+							background-color: #5b9bd5;
+							transition: background-color 0.3s, box-shadow 0.3s;
+							border-radius: 10px;
+							box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+						}
+					
+						button[type="submit"]:hover {
+							background-color: #487eb0;
+							box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+						}
+					
+						.form-group label {
+							font-weight: bold;
+							color: #333;
+						}
+					
+						.form-group input::placeholder, .form-group textarea::placeholder {
+							color: #999;
+						}
+					
+						.pd-20 {
+							padding: 30px;
+						}
+					
+						.breadcrumb {
+							background-color: transparent;
+							padding: 0;
+							margin-bottom: 20px;
+						}
+					
+						.box-shadow {
+							box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+						}
+					
+						.card-box {
+							background-color: #f7f9fc;
+						}
+					</style>
+		
+		<!-- Add Bootstrap validation JS for form -->
+		<script>
+			// Bootstrap validation example
+			(function() {
+				'use strict';
+				window.addEventListener('load', function() {
+					var forms = document.getElementsByClassName('needs-validation');
+					Array.prototype.filter.call(forms, function(form) {
+						form.addEventListener('submit', function(event) {
+							if (form.checkValidity() === false) {
+								event.preventDefault();
+								event.stopPropagation();
+							}
+							form.classList.add('was-validated');
+						}, false);
+					});
+				}, false);
+			})();
+		</script>
+		
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+
+
+		<!-- js -->
+		<script src="/rmo_fpms/vendors/scripts/core.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/script.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/process.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/layout-settings.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+		<!-- buttons for Export datatable -->
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.buttons.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.print.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.html5.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.flash.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/pdfmake.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/vfs_fonts.js"></script>
+		<!-- Datatable Setting js -->
+		<script src="/rmo_fpms/vendors/scripts/datatable-setting.js"></script>
+
+	</body>
+</html>
+<script>
+
+$(document).ready(function() {
+    // Hide the row when the eye icon is clicked
+    $('.table-actions').on('click', '.action-eye', function(e) {
+        e.preventDefault(); // Prevent the default anchor click behavior
+        $(this).closest('tr').hide(); // Hide the closest <tr> to the clicked icon
+    });
+});
+
+
+
+
+</script>
+
+
