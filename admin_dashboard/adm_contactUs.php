@@ -138,9 +138,9 @@ session_start();
 								<div class="form-group col-md-6">
 									<label for="email">Email Address</label>
 									<input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="Enter your email address" required 
-           pattern="^[a-zA-Z0-9._%+-]+@(gmail\.com|yahoo\.com|bulsu\.edu\.ph)$" 
-           title="Please enter a valid email address (only @gmail.com, @yahoo.com, @bulsu.edu.ph).">
-    <div class="invalid-feedback">Please provide a valid email address (only @gmail.com, @yahoo.com, @bulsu.edu.ph).</div>
+									pattern="^[a-zA-Z0-9._%+-]+@(gmail\.com|yahoo\.com|bulsu\.edu\.ph)$" 
+									title="Please enter a valid email address (only @gmail.com, @yahoo.com, @bulsu.edu.ph).">
+									<div class="invalid-feedback">Please provide a valid email address (only @gmail.com, @yahoo.com, @bulsu.edu.ph).</div>
 								</div>
 							</div>
 							<div class="form-group">
@@ -164,6 +164,7 @@ session_start();
 					Faculty Profile Management System 2024
 				</div>
 			</div>
+</div>
 		</div>
 		
 					<!-- Add some custom CSS for enhanced design -->

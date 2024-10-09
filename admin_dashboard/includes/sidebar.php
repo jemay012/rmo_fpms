@@ -40,9 +40,28 @@
 								<span class="micon bi bi-diagram-3"></span
 								><span class="mtext">Manage Users</span>
 							</a>
+							<style>
+    /* Styles for the notification bubble */
+    .notification-bubble {
+        position: absolute;
+        top: -5px;
+        right: -10px;
+        background-color: #f44336; /* Red bubble background */
+        color: white; /* White text */
+        padding: 2px 6px;
+        border-radius: 50%;
+        font-size: 12px;
+        font-weight: bold;
+    }
+</style>
 							<ul class="submenu">
 								<li><a href="#">Create User</a></li>
+								<li style="position: relative;">
+    <a href="adm_table_pendingRegistration.php">Pending Registration</a>
+    <span class="notification-bubble">2</span>
+</li>
 								<li><a href="adm_table_faculty.php">View Users List</a></li>
+								
 							</ul>
 						</li>
 
