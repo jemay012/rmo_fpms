@@ -135,7 +135,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 
 								<h4 class="font-20 weight-500 mb-10 ">
 									Welcome!
-									<div class="weight-600 font-30 text-blue"><?php echo $_SESSION['name'] ?></div>
+									<div class="weight-600 font-30" style="color:#a60212"><?php echo $_SESSION['name'] ?></div>
 								</h4>
 								<p class="font-18 max-width-600">
 									Dummy text, also known as filler text, is a sequence of Latin words that are used as a placeholder in graphic and typographic design. It is often used to demonstrate the look and feel of a design, such as a website, brochure, or book, without having to worry about the actual content.
@@ -207,14 +207,14 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										<span class="input-group-btn">
 										<?php if($edit===0){
 											echo '
-											<a href="?edit=true#profile-info" class="btn btn-info custom-btn" style="line-height:0px;" id="editButton">
+											<a href="?edit=true#profile-info" style="background-color:#a60212; color:#fff" class="btn custom-btn" style="line-height:0px;" id="editButton">
 										<i class="bi bi-pencil-square"></i> Edit Details
 										</a>
 											';
 										}
 										else if($edit===1){
 											echo '
-											<a href="index.php#profile-info" class="btn btn-primary custom-btn" style="line-height:0px;" id="editButton">
+											<a href="index.php#profile-info" style="background-color:#f5ab29; color:#fff" class="btn custom-btn" style="line-height:0px;" id="editButton">
 											<i class="bi bi-pencil-square"></i> Done
 											</a>
 											';
@@ -233,7 +233,15 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 									<ul>
 								
 										<li>
-											<span >Academic Rank:</span>
+											<span>Academic Rank: 
+												<span style="font-size: 0.8em; display: inline;">
+													<?php if ($edit === 1): ?>
+														<a href="#" data-toggle="modal" data-target="#academicModal" style="display: inline;">
+															<i class="bi bi-pencil"></i> Edit Academic Rank
+														</a>
+													<?php endif; ?>
+												</span>
+											</span>
 											<?php 
 													require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
@@ -275,13 +283,20 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 														echo "Error: " . $e->getMessage();
 													}
 													?>
-											<?php if ($edit === 1){
-												echo '<a href="#" data-toggle="modal" data-target="#academicModal">'. "Edit Academic Rank".' </a>';
-																		} 
-											?>
+
 										</li>
 										<li>
-										<span >College: </span>
+
+										<span>College:
+												<span style="font-size: 0.8em; display: inline;">
+													<?php if ($edit === 1): ?>
+														<a href="#" data-toggle="modal" data-target="#collegeModal" style="display: inline;">
+															<i class="bi bi-pencil"></i> Edit College
+														</a>
+													<?php endif; ?>
+												</span>
+											</span>
+	
 										<?php 
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
@@ -324,12 +339,18 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 													}
 													?>
 
-											<?php if ($edit === 1){
-												echo '<a href="#" data-toggle="modal" data-target="#collegeModal">'. "Edit College".' </a>';
-																		} ?>
+
 										</li>
 										<li>
-										<span >Campus: </span>
+										<span>Campus:
+												<span style="font-size: 0.8em; display: inline;">
+													<?php if ($edit === 1): ?>
+														<a href="#" data-toggle="modal" data-target="#campusModal" style="display: inline;">
+															<i class="bi bi-pencil"></i> Edit Campus
+														</a>
+													<?php endif; ?>
+												</span>
+											</span>
 										<?php 
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
@@ -373,13 +394,17 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 													}
 													
 													?>
-											<?php if ($edit === 1){
-												echo '<a href="#" data-toggle="modal" data-target="#campusModal">'. "Edit Campus".' </a>';
-																		} ?>
+
 										</li>
 										<h5 class="mb-20 h5 text-black">Academic Background</h5>
 										<li>
-										<span >Doctorate Degree:</span>
+										<span>Doctorate Degree: 
+											<?php if ($edit === 1): ?>
+												<a href="#" onclick="openCenteredPopup('popup-edit-add_doctorate.php', 'PopupWindow', 1000, 500); return false;" style="font-size: 0.8em; display: inline;">
+													<i class="bi bi-pencil"></i> Edit Doctorate Degree
+												</a>
+											<?php endif; ?>
+											</span>
 										<?php 
 												$faculty_uid = $_SESSION['faculty_uid'];
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
@@ -422,15 +447,17 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 													
 										
 													?>
-											<?php if ($edit === 1){
-													
-												echo '<a href="#" onclick="openCenteredPopup(\'popup-edit-add_doctorate.php\', \'PopupWindow\', 1000, 500); return false;">Add/Edit Doctorate</a>';
-												}
-											?>
+
 																		
 										</li>
 										<li>
-										<span >Master's Degree:</span>
+										<span>Master's Degree: 
+											<?php if ($edit === 1): ?>
+												<a href="#" onclick="openCenteredPopup('popup-edit-add_masters.php', 'PopupWindow', 1000, 500); return false;" style="font-size: 0.8em; display: inline;">
+													<i class="bi bi-pencil"></i> Edit Master's Degree
+												</a>
+											<?php endif; ?>
+										</span>
 										<?php 
 												$faculty_uid = $_SESSION['faculty_uid'];
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
@@ -463,29 +490,26 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 															}
 															else{
 																echo "----------";
-															}
-																
+															}	
 														}
 													} catch (PDOException $e) {
 														// Display error message if something goes wrong
 														echo "Error: " . $e->getMessage();
 													}
-													
-										
 													?>
-											<?php if ($edit === 1){
-													
-												echo '<a href="#" onclick="openCenteredPopup(\'popup-edit-add_masters.php\', \'PopupWindow\', 1000, 500); return false;">Add/Edit Master\'s</a>';
-												}
-											?>
 										</li>
 									</ul>
 										</div>
 										<div class="col-lg-4 col-sm-12" >
 									<ul>
 										<li>
-										<span >Other post-graduate studies:</span>
-
+										<span>Other post-graduate studies: 
+											<?php if ($edit === 1): ?>
+												<a href="#" onclick="openCenteredPopup('postGraduate_studies.php', 'PopupWindow', 1000, 500); return false;" style="font-size: 0.8em; display: inline;">
+													<i class="bi bi-pencil"></i> Edit post-graduate studies
+												</a>
+											<?php endif; ?>
+										</span>
 										<?php 
 												$faculty_uid = $_SESSION['faculty_uid'];
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
@@ -529,11 +553,6 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										
 													?>
 
-											<?php 
-											if ($edit === 1) {
-												echo '<a href="#" onclick="openCenteredPopup(\'postGraduate_studies.php\', \'PopupWindow\', 1000, 500); return false;">Add/Edit Post-Graduate Studies</a>';
-											}
-											?>
 												<script>
 													function openCenteredPopup(url, title, width, height) {
 														const left = (screen.width / 2) - (width / 2);
@@ -556,7 +575,13 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 												</script>
 										</li>
 										<li>
-										<span >Professional Certification/License:</span>
+											<span>Professional Certification/License: 
+												<?php if ($edit === 1): ?>
+													<a href="#" onclick="openCenteredPopup('popup-edit-add_licenseCertifications.php', 'PopupWindow', 1000, 500); return false;" style="font-size: 0.8em; display: inline;">
+														<i class="bi bi-pencil"></i> Add/Edit License/Certification
+													</a>
+												<?php endif; ?>
+											</span>
 													<?php 
 
 																	//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
@@ -591,11 +616,6 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 																		echo "Error: " . $e->getMessage();
 																	}
 																	?>
-																	<?php if ($edit === 1){
-																			
-																			echo '<a href="#" onclick="openCenteredPopup(\'popup-edit-add_licenseCertifications.php\', \'PopupWindow\', 1000, 500); return false;">Add/Edit License/Certification\'s</a>';
-																			}
-																		?>
 															</li>
 
 					
@@ -607,25 +627,24 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										<div class="col-lg-4 col-sm-12" >
 									<ul>
 									<li>
-									<span >Expertise:</span>
-
+									<span >Expertise:
+										<span style="font-size: 0.8em; display: inline;">
+											<?php if ($edit === 1): ?>
+											<a href="#" data-toggle="modal" data-target="#exampleModal" style="display: inline;">
+											<i class="bi bi-pencil"></i> Edit expertise
+											</a>
+											<?php endif; ?>
+										</span>
+									</span>
+											
 													<?php 
-													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
-														// Create a PDO instance (connect to the database)
-														// Prepare a SQL query to fetch rows based on logged-in faculty_uid
 														$stmt = $conn->prepare("SELECT division, sub_category FROM faculty_research_division WHERE faculty_uid = :faculty_uid");
-														// Bind the logged-in faculty UID to the SQL query
 														$stmt->bindParam(':faculty_uid', $faculty_uid);
-														// Execute the query
 														$stmt->execute();
-														// Fetch all the results as an associative array
 														$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-														// Check if any results were returned
 														if ($results) {
-
-															// Loop through and display each row in the table
 															foreach ($results as $row) {
 																echo "<div style='margin-bottom: 5px;'>" . htmlspecialchars($row['sub_category']) . "</div>";
 															}
@@ -639,7 +658,6 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 																
 														}
 													} catch (PDOException $e) {
-														// Display error message if something goes wrong
 														echo "Error: " . $e->getMessage();
 													}
 													try {// Fetch divisions and subcategories from the database
@@ -698,16 +716,21 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 													?>
 											
 											<?php 
-											if ($edit === 1){
-												echo '<a href="#" data-toggle="modal" data-target="#exampleModal">'. "Add Expertise".' </a>';
-											}
+
 
 											?>
 												
 										</li>
 										<li>
-										<span >Research Specialization/Subject Area:</span>
-				
+										<span >Research Specialization/Subject Area:
+										<span style="font-size: 0.8em; display: inline;">
+											<?php if ($edit === 1): ?>
+											<a href="#" data-toggle="modal" data-target="#exampleModal2">
+											<i class="bi bi-pencil"></i> Edit Specialization/Subject
+											</a>
+											<?php endif; ?>
+										</span>
+									</span>
 											<?php 
 													//require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 													try {
@@ -793,12 +816,6 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 													}
 													?>
 
-											<?php 
-											if ($edit === 1){
-												echo '<a href="#" data-toggle="modal" data-target="#exampleModal2">'. "Add Specialization".' </a>';
-											}
-
-											?>
 										</li>
 										</ul>
 										</div>
@@ -817,7 +834,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 
 					</div>
 				</div>
-				<div class="pd-ltr-20 xs-pd-20-10">
+				<div class="pd-ltr-20 xs-pd-20-10 d-none">
 				<div class="min-height-200px">
 				<div class="card-box pd-20 mb-30 ">
 				<div class="card-box pb-10">

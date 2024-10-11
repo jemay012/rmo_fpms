@@ -2,3 +2,7 @@ google.com, pub-2973766580778258, DIRECT, f08c47fec0942fa0
 
 
 there's two different style.css used in this website, the one start with src/ and the other one is vendors/ mostly of the html file here are using vendors/
+
+PHPWord Library
+
+Change #142127 to #a60212 (which is Alab BulSU main color)

@@ -49,7 +49,7 @@ input::placeholder {
 					<div class="col-md-6 col-lg-5">
 						<div class="login-box bg-white box-shadow border-radius-10" style="max-width:1000px;">
 							<div class="login-title">
-								<h2 class="text-center text-warning">Registration</h2>
+								<h2 class="text-center" style="color:#f5ab29">Registration</h2>
 							</div>
 							<form id="registrationForm" action="toRegister.php" method="POST">
 								<div class="row">
@@ -151,7 +151,7 @@ input::placeholder {
 										<div class="input-group mb-0">
 											<!--
 											use code for form submit	-->
-											<input class="btn btn-primary btn-lg btn-block" type="submit" value="Register">
+											<input style="background-color:#a60212; color:#fff"class="btn btn-lg btn-block" type="submit" value="Register">
 									
 									
 										</div>

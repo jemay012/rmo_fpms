@@ -521,7 +521,7 @@
                     </a>
                     <a href="delete_query.php?id=1" data-color="#e95959" onclick="return confirm('Are you sure you want to delete this query?')">
                         <i class="icon-copy dw dw-delete-3"></i> Delete
-                    </a>
+                    </a>	
                 </div>
             </td>
         </tr>

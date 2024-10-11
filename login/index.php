@@ -4,11 +4,9 @@ header("Content-Security-Policy: script-src 'self'");
 
 session_start();
 
-// Check if the user is already logged in by checking a session variable
 if (isset($_SESSION['faculty_uid'])) {
-    // Redirect the user to the dashboard or another page
     header("Location: /rmo_fpms/user/");
-    exit; // Ensure the script stops after redirection
+    exit; 
 }
 
 $folderLevel ='one';
@@ -48,7 +46,7 @@ if ($folderLevel === 'one'){
 					<div class="col-md-6 col-lg-5">
 						<div class="login-box bg-white box-shadow border-radius-10">
 							<div class="login-title">
-								<h2 class="text-center text-warning">Login To FMS</h2>
+								<h2 class="text-center" style="color:#a60212">Login To FMS</h2>
 							</div>
 							<form action="toLogin.php" method="POST">
 								<div class="input-group custom">
@@ -102,7 +100,7 @@ if ($folderLevel === 'one'){
 										<div class="input-group mb-0">
 											<!--
 											use code for form submit	-->
-											<input class="btn btn-primary btn-lg btn-block" type="submit" value="Sign In">
+											<input style="background-color:#a60212; color:#fff" class="btn btn-lg btn-block" type="submit" value="Sign In">
 									
 									
 										</div>

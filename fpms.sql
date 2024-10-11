@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 04, 2024 at 01:26 PM
+-- Generation Time: Oct 11, 2024 at 01:04 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -210,8 +210,7 @@ CREATE TABLE `faculty_academicbackground_masters` (
 --
 
 INSERT INTO `faculty_academicbackground_masters` (`id`, `faculty_uid`, `title_of_degree_course`, `university_name`) VALUES
-(1, 'user_cfae458f', 'Masters of Education (Ed.D.) in Education and Language', 'Bulacan State University'),
-(2, 'user_cfae458f', '', '');
+(1, 'user_cfae458f', 'Masters of Education (Ed.D.) in Education and Language', 'Bulacan State University');
 
 -- --------------------------------------------------------
 
@@ -345,7 +344,9 @@ CREATE TABLE `faculty_publications_journalarticles` (
 INSERT INTO `faculty_publications_journalarticles` (`id`, `faculty_uid`, `research_title`, `journal_publication_link`, `year_published`) VALUES
 (6, 'user_cfae458f', 'w', 'https://www.bloomberg.com/quote/EEEG:SW', 2024),
 (7, 'user_cfae458f', 'test', 'https://www.tandfonline.com/doi/abs/10.1080/095530098142176', 2024),
-(9, 'user_cfae458f', 'test2', 'https://www.bloomberg.com/quote/EEEG:SW', 2021);
+(9, 'user_cfae458f', 'test2', 'https://www.bloomberg.com/quote/EEEG:SW', 2021),
+(10, 'user_408d2859', 'qwe', 'https://www.bloomberg.com/quote/EEEG:SW', 1973),
+(11, 'user_bbde4cfc', 'sasdasdas', '#', 2024);
 
 -- --------------------------------------------------------
 
@@ -388,7 +389,9 @@ INSERT INTO `faculty_research_division` (`id`, `faculty_uid`, `division`, `sub_c
 (6, 'user_d2731dca', 'Division II', 'Applied Science'),
 (7, 'user_5667121b', 'Division I', 'Culture'),
 (8, 'user_5667121b', 'Division I', 'Design'),
-(12, 'user_cfae458f', 'Division VI', 'Digital Technology');
+(12, 'user_cfae458f', 'Division VI', 'Digital Technology'),
+(13, 'user_408d2859', 'Division I', 'Heritage'),
+(14, 'user_408d2859', 'Division III', 'Humanities');
 
 -- --------------------------------------------------------
 
@@ -408,9 +411,13 @@ CREATE TABLE `faculty_research_specialization` (
 --
 
 INSERT INTO `faculty_research_specialization` (`id`, `faculty_uid`, `division`, `sub_category`) VALUES
-(5, 'user_cfae458f', 'Agricultural and Biological Sciences', 'Forestry'),
-(6, 'user_cfae458f', 'Agricultural and Biological Sciences', 'General Agricultural and Biological Sciences'),
-(7, 'user_cfae458f', 'Business, Management, and Accounting\r\n', 'Business Administration');
+(8, 'user_408d2859', 'Agricultural and Biological Sciences', 'Forestry'),
+(9, 'user_408d2859', 'Biochemistry and Molecular Biology', 'Cell Biology'),
+(10, 'user_408d2859', 'Energy', 'Energy Engineering'),
+(13, 'user_cfae458f', 'Agricultural and Biological Sciences', 'Food Science'),
+(14, 'user_cfae458f', 'Agricultural and Biological Sciences', 'Forestry'),
+(15, 'user_cfae458f', 'Agricultural and Biological Sciences', 'General Agricultural and Biological Sciences'),
+(16, 'user_cfae458f', 'Business, Management, and Accounting\r\n', 'Business Administration');
 
 -- --------------------------------------------------------
 
@@ -447,7 +454,9 @@ INSERT INTO `faculty_users` (`faculty_id`, `faculty_uid`, `faculty_first_name`, 
 (4, 'user_d2731dca', 'Dev', '', 'Test', '', '', '', 'mro@bulsu.edu.ph', '$2y$10$75ElkYWiZxR1v.JrIXHOVepjrzQNayPWsiwLLNjiqOfNDt2Z6kHgO', 'Active', 'No', '', '2024-09-05 18:51:19', '0000-00-00 00:00:00'),
 (5, 'user_5667121b', 'Devtwo', '', 'Two Dev', '', '', '', 'dev@gmail.com', '$2y$10$yMqAE7EBvZ7zNYwjg6pYkuuvS23t2XlZvvkhSABBihHLzPz3/wGPO', 'Active', 'No', '', '2024-09-09 14:27:50', '0000-00-00 00:00:00'),
 (6, 'user_5e3275bb', 'Jeremy', '', 'Dc', '', '', '', 'jemay@gmail.com', '$2y$10$EHbSo4vdbJ7aBj0/ng.pu.hBkcG8A7pUKnw9mPSE61IHSZd0BUDh.', 'Active', 'No', '', '2024-09-13 16:20:51', '0000-00-00 00:00:00'),
-(7, 'user_cfae458f', 'Jemay', '', 'Dela Cruz', 'Professor II', 'College of Information and Communication Technology', 'Main Campus', 'jemay012@gmail.com', '$2y$10$lH3lHYQTYshHMBGoZmIm.uraPkUrrlfFjIwvtIzuSGmqz.Tc1z25S', 'Active', 'No', '', '2024-09-24 16:48:58', '0000-00-00 00:00:00');
+(7, 'user_cfae458f', 'Jemay', '', 'Dela Cruz', 'Professor II', 'College of Information and Communication Technology', 'Main Campus', 'jemay012@gmail.com', '$2y$10$lH3lHYQTYshHMBGoZmIm.uraPkUrrlfFjIwvtIzuSGmqz.Tc1z25S', 'Active', 'No', '', '2024-09-24 16:48:58', '0000-00-00 00:00:00'),
+(8, 'user_408d2859', 'Juan', '', 'Dela Cruz', 'Professor II', 'College of Information and Communication Technology', 'Main Campus', 'juantest@bulsu.edu.ph', '$2y$10$Zd9IGx5lDSerTYBJGMeJheJpayPef1vuFjBrgosX92r2sXdCj0lKW', 'Active', 'No', '', '2024-10-07 17:04:08', '0000-00-00 00:00:00'),
+(9, 'user_bbde4cfc', 'Testt', '', 'Test', '', '', '', 'testt@gmail.com', '$2y$10$SSALg6hwCk4oJgrOR0MZ4e9YfKh1c65psRfPjt2p8K4TnBtf.2fN2', 'Active', 'No', '', '2024-10-08 14:05:49', '0000-00-00 00:00:00');
 
 --
 -- Indexes for dumped tables
@@ -601,25 +610,25 @@ ALTER TABLE `faculty_licensecertification`
 -- AUTO_INCREMENT for table `faculty_publications_journalarticles`
 --
 ALTER TABLE `faculty_publications_journalarticles`
-  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `faculty_research_division`
 --
 ALTER TABLE `faculty_research_division`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `faculty_research_specialization`
 --
 ALTER TABLE `faculty_research_specialization`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `faculty_users`
 --
 ALTER TABLE `faculty_users`
-  MODIFY `faculty_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `faculty_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- Constraints for dumped tables
