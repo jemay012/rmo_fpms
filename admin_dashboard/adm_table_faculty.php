@@ -86,7 +86,7 @@ session_start();
 		<div class="mobile-menu-overlay"></div>
 
 		<div class="main-container">
-			<div class="pd-ltr-20 xs-pd-20-10">
+			<div class="pd-ltr-10 xs-pd-20-10">
 				<div class="min-height-200px">
 					<div class="page-header d-none">
 						<div class="row">
@@ -213,11 +213,11 @@ session_start();
 									
 										if (!isset($_GET['c']) || $_GET['c']==='p'){
 												echo '
-												<table class="data-table	 table stripe hover ">
+												<table class="data-table table stripe hover ">
 
 													<thead>
 														<tr>
-															<th class="table-plus ">Faculty ID</th>
+															<th ">Faculty ID</th>
 															<th>Faculty UID</th>
 															<th>Faculty name</th>
 															<th>Academic Rank</th>
@@ -235,7 +235,7 @@ session_start();
 													<tr>
 														<td>'.htmlspecialchars($row['faculty_id']).'</td>
 														<td>'.htmlspecialchars($row['faculty_uid']).'</td>
-														<td><a href="printable.php" target="_blank">'.htmlspecialchars($row['faculty_first_name']." ".$row['faculty_middle_name']." ".$row['faculty_last_name']).'</a></td>
+														<td><a href="../test.php?id='.$row['faculty_uid'].'" target="_blank">'.htmlspecialchars($row['faculty_first_name']." ".$row['faculty_middle_name']." ".$row['faculty_last_name']).'</a></td>
 														<td>'.htmlspecialchars($row['faculty_academic_rank']).'</td>
 														<td>'.htmlspecialchars($row['faculty_campus']).'</td>
 														<td>'.htmlspecialchars($row['faculty_college']).'</td>
@@ -278,7 +278,7 @@ session_start();
 													<tr>
 														<td>'.htmlspecialchars($row['faculty_id']).'</td>
 														<td>'.htmlspecialchars($row['faculty_uid']).'</td>
-														<td>'.htmlspecialchars($row['faculty_first_name']).'</td>
+														<td><a href="../test.php?id='.$row['faculty_uid'].'" target="_blank">'.htmlspecialchars($row['faculty_first_name']." ".$row['faculty_middle_name']." ".$row['faculty_last_name']).'</a></td>
 														<td>';
 															try {
 																$stmt2 = $conn->prepare("SELECT * FROM faculty_academicbackground_doctorate WHERE faculty_uid =:id");
@@ -388,76 +388,128 @@ session_start();
 												
 
 												else if($_GET['c']==='e'){
-													echo '<table class="data-table table stripe hover ">
-												
-												<thead>
-													<tr>
+													
+								
+												echo '
+												<table class="data-table table stripe hover ">
+
+													<thead>
+														<tr>
+														<th>Faculty ID</th>
+														<th>Faculty UID</th>
 														<th class="table-plus datatable-nosort">Faculty name</th>
-														
 														<th>Expertise</th>
 														<th>Actions</th>
-													</tr>
-												</thead>
-												<tbody>
-												<tr>
-										<td>Dela Cruz, Jeremy C.</td>
-										<td> 
-				
-										Expertise 1
-										Expertise 2
-				
-										</td>
-										<td>
-											<div class="table-actions">
-												<a href="#" data-color="#265ed7"
-													><i class="icon-copy dw dw-edit2"></i
-												></a>
-												<a href="#" data-color="#e95959"
-													><i class="icon-copy dw dw-delete-3"></i
-												></a>
-											</div>
-										</td>
-									</tr>
-				
-									
-												</tbody>
-											</table>';
+														</tr>
+													</thead>
+												<tbody> ';
+											foreach ($results as $row) {										
+
+												echo '
+													<tr>
+														<td>'.htmlspecialchars($row['faculty_id']).'</td>
+														<td>'.htmlspecialchars($row['faculty_uid']).'</td>
+														<td><a href="../test.php?id='.$row['faculty_uid'].'" target="_blank">'.htmlspecialchars($row['faculty_first_name']." ".$row['faculty_middle_name']." ".$row['faculty_last_name']).'</a></td>
+														<td>';
+															try {
+																$stmt2 = $conn->prepare("SELECT * FROM faculty_research_division WHERE faculty_uid =:id");
+																// Bind the logged-in faculty UID to the SQL query
+																$stmt2->bindParam(':id', $row['faculty_uid']);
+																// Exeche query
+																$stmt2->execute();
+																// Fetch all the results as an associative array
+																$results2 = $stmt2->fetchAll(PDO::FETCH_ASSOC);
+														
+																// Check if any results were returned
+																if ($results2) {
+
+																	foreach ($results2 as $row2) {
+																		echo '
+																		<ul class="custom-list">
+																			<li>'.htmlspecialchars($row2['sub_category']).'
+																			</li>
+																		</ul>';
+
+																	}	
+																}
+														}
+															catch (PDOException $e) {
+																// Display error message if something goes wrong
+																echo "Error: " . $e->getMessage();
+																}
+
+													echo '	<td>
+															<div class="table-actions">
+																<a href="#" data-color="#265ed7"><i class="icon-copy dw dw-edit2"></i></a>
+																<a href="#" data-color="#e95959"><i class="icon-copy dw dw-delete-3"></i></a>
+															</div>
+														</td>
+													</tr>';
+											}
+												echo '</tbody></table>';
+
 												}
 												else if($_GET['c']==='s'){
-													echo '<table class="data-table table stripe hover ">
-												
-												<thead>
-													<tr>
-														<th class="table-plus datatable-nosort">Faculty name</th>
-														
-														<th>Expertise</th>
-														<th>Actions</th>
-													</tr>
-												</thead>
-												<tbody>
-												<tr>
-										<td>Dela Cruz, Jeremy C.</td>
-										<td> 
-				
-										Expertise 1
-										Expertise 2
-				
-										</td>
-										<td>
-											<div class="table-actions">
-												<a href="#" data-color="#265ed7"
-													><i class="icon-copy dw dw-edit2"></i
-												></a>
-												<a href="#" data-color="#e95959"
-													><i class="icon-copy dw dw-delete-3"></i
-												></a>
-											</div>
-										</td>
-									</tr>
-				
-									
-												</tbody>
-											</table>';
+													
+								
+													echo '
+													<table class="data-table table stripe hover ">
+	
+														<thead>
+															<tr>
+															<th>Faculty ID</th>
+															<th>Faculty UID</th>
+															<th class="table-plus datatable-nosort">Faculty name</th>
+															<th>Expertise</th>
+															<th>Actions</th>
+															</tr>
+														</thead>
+													<tbody> ';
+												foreach ($results as $row) {										
+	
+													echo '
+														<tr>
+															<td>'.htmlspecialchars($row['faculty_id']).'</td>
+															<td>'.htmlspecialchars($row['faculty_uid']).'</td>
+															<td><a href="../test.php?id='.$row['faculty_uid'].'" target="_blank">'.htmlspecialchars($row['faculty_first_name']." ".$row['faculty_middle_name']." ".$row['faculty_last_name']).'</a></td>
+															<td>';
+																try {
+																	$stmt2 = $conn->prepare("SELECT * FROM faculty_research_specialization WHERE faculty_uid =:id");
+																	// Bind the logged-in faculty UID to the SQL query
+																	$stmt2->bindParam(':id', $row['faculty_uid']);
+																	// Exeche query
+																	$stmt2->execute();
+																	// Fetch all the results as an associative array
+																	$results2 = $stmt2->fetchAll(PDO::FETCH_ASSOC);
+															
+																	// Check if any results were returned
+																	if ($results2) {
+	
+																		foreach ($results2 as $row2) {
+																			echo '
+																			<ul class="custom-list">
+																				<li>'.htmlspecialchars($row2['sub_category']).'
+																				</li>
+																			</ul>';
+	
+																		}	
+																	}
+															}
+																catch (PDOException $e) {
+																	// Display error message if something goes wrong
+																	echo "Error: " . $e->getMessage();
+																	}
+	
+														echo '	<td>
+																<div class="table-actions">
+																	<a href="#" data-color="#265ed7"><i class="icon-copy dw dw-edit2"></i></a>
+																	<a href="#" data-color="#e95959"><i class="icon-copy dw dw-delete-3"></i></a>
+																</div>
+															</td>
+														</tr>';
+												}
+													echo '</tbody></table>';
+	
 												}
 
 										} // end of if(result)

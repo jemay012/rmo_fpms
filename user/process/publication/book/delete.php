@@ -1,31 +1,43 @@
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>'
 <?php
 session_start();
 
-// delete_research.php
 require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 
 if ($_SERVER['REQUEST_METHOD'] == 'GET') {
      $id = $_GET['id'];
 
     // Prepare and execute the SQL statement
-    $sql = "DELETE FROM faculty_publications_journalarticles WHERE id = :id AND faculty_uid =:faculty_uid";
+    $sql = "DELETE FROM faculty_publications_bookchapter WHERE id = :id AND faculty_uid =:faculty_uid";
     $stmt = $conn->prepare($sql);
 
-    // Bind the values safely
     $stmt->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt->bindParam(':faculty_uid', $_SESSION['faculty_uid'], PDO::PARAM_STR);
 
 
     // Execute the query
     if ($stmt->execute()) {
-        // Success
-        header("Location: ../../../../publications_journalArticles.php"); // Redirect to a success page
+        echo "<script>
+ Swal.fire({ icon: 'success', title: 'Deleted!',}).then(function() {
+   window.location.replace('../../../publications_bookchapters.php');
+    });
+ </script>";
     } else {
         // Failure
-        echo "Failed to update record!";
+        echo "<script>
+ Swal.fire({
+     icon: 'Deletion Error',
+     title: '',
+     text: ''
+ }).then(function() {
+      window.location.replace('../../../publications_bookchapters.php');
+ });
+ </script>";
     }
 }
 else{
-    echo "invalid";
+    echo "<script>
+    window.location.replace('../../../publications_bookchapters.php');
+</script>";
 }
 $conn = null;

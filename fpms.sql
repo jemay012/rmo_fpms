@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 11, 2024 at 01:04 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Oct 13, 2024 at 12:09 PM
+-- Server version: 10.4.24-MariaDB
+-- PHP Version: 7.4.24
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -31,7 +31,7 @@ CREATE TABLE `category_research_division` (
   `id` int(11) NOT NULL,
   `division` varchar(50) NOT NULL,
   `subcategories` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `category_research_division`
@@ -67,7 +67,7 @@ CREATE TABLE `category_research_specialization` (
   `id` int(50) NOT NULL,
   `category` varchar(50) NOT NULL,
   `subcategories` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `category_research_specialization`
@@ -183,14 +183,15 @@ CREATE TABLE `faculty_academicbackground_doctorate` (
   `faculty_uid` varchar(50) NOT NULL,
   `title_of_degree_course` varchar(100) NOT NULL,
   `university_name` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `faculty_academicbackground_doctorate`
 --
 
 INSERT INTO `faculty_academicbackground_doctorate` (`id`, `faculty_uid`, `title_of_degree_course`, `university_name`) VALUES
-(4, 'user_cfae458f', 'Doctor of Business Administration (DBA)', 'Bulacan State University');
+(4, 'user_cfae458f', 'Doctor of Business Administration (DBA)', 'Bulacan State University'),
+(5, 'user_cfae458f', 'Doctor of Philosophy', 'Bulacan State University');
 
 -- --------------------------------------------------------
 
@@ -203,14 +204,7 @@ CREATE TABLE `faculty_academicbackground_masters` (
   `faculty_uid` varchar(50) NOT NULL,
   `title_of_degree_course` varchar(100) NOT NULL,
   `university_name` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `faculty_academicbackground_masters`
---
-
-INSERT INTO `faculty_academicbackground_masters` (`id`, `faculty_uid`, `title_of_degree_course`, `university_name`) VALUES
-(1, 'user_cfae458f', 'Masters of Education (Ed.D.) in Education and Language', 'Bulacan State University');
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -223,7 +217,7 @@ CREATE TABLE `faculty_academicbackground_otherstudies` (
   `faculty_uid` varchar(50) NOT NULL,
   `title_of_degree_course` varchar(100) NOT NULL,
   `university_name` varchar(75) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `faculty_academicbackground_otherstudies`
@@ -248,7 +242,7 @@ CREATE TABLE `faculty_awardsrecognitions` (
   `award_type` varchar(20) NOT NULL,
   `organizerConferringBody` varchar(20) NOT NULL,
   `year_received` int(4) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -261,7 +255,7 @@ CREATE TABLE `faculty_creativeworks` (
   `creativeWork_title` varchar(255) NOT NULL,
   `creativeWork_type` varchar(50) NOT NULL,
   `year_completed` int(4) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -274,7 +268,7 @@ CREATE TABLE `faculty_licensecertification` (
   `faculty_uid` varchar(50) NOT NULL,
   `certificationLicense` varchar(100) NOT NULL,
   `type` varchar(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `faculty_licensecertification`
@@ -295,7 +289,7 @@ CREATE TABLE `faculty_publications_book` (
   `book_title` varchar(150) NOT NULL,
   `year_published` int(4) NOT NULL,
   `publisher_name` varchar(150) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -304,11 +298,14 @@ CREATE TABLE `faculty_publications_book` (
 --
 
 CREATE TABLE `faculty_publications_bookchapter` (
-  `facuilty_uid` varchar(25) NOT NULL,
+  `id` int(50) NOT NULL,
+  `faculty_uid` varchar(25) NOT NULL,
   `book_title` varchar(150) NOT NULL,
   `publisher_name` varchar(150) NOT NULL,
-  `chapter_title` varchar(150) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `chapter_title` varchar(150) NOT NULL,
+  `date_added` timestamp(6) NOT NULL DEFAULT current_timestamp(6),
+  `year_published` int(4) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -321,7 +318,7 @@ CREATE TABLE `faculty_publications_intellectualproperty` (
   `research_output_title` varchar(150) NOT NULL,
   `intellectualProperty_type` varchar(50) NOT NULL,
   `issuance_year` int(4) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -334,19 +331,18 @@ CREATE TABLE `faculty_publications_journalarticles` (
   `faculty_uid` varchar(55) NOT NULL,
   `research_title` varchar(255) NOT NULL,
   `journal_publication_link` varchar(255) NOT NULL,
-  `year_published` int(4) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `year_published` int(4) NOT NULL,
+  `date_added` timestamp(6) NOT NULL DEFAULT current_timestamp(6)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `faculty_publications_journalarticles`
 --
 
-INSERT INTO `faculty_publications_journalarticles` (`id`, `faculty_uid`, `research_title`, `journal_publication_link`, `year_published`) VALUES
-(6, 'user_cfae458f', 'w', 'https://www.bloomberg.com/quote/EEEG:SW', 2024),
-(7, 'user_cfae458f', 'test', 'https://www.tandfonline.com/doi/abs/10.1080/095530098142176', 2024),
-(9, 'user_cfae458f', 'test2', 'https://www.bloomberg.com/quote/EEEG:SW', 2021),
-(10, 'user_408d2859', 'qwe', 'https://www.bloomberg.com/quote/EEEG:SW', 1973),
-(11, 'user_bbde4cfc', 'sasdasdas', '#', 2024);
+INSERT INTO `faculty_publications_journalarticles` (`id`, `faculty_uid`, `research_title`, `journal_publication_link`, `year_published`, `date_added`) VALUES
+(10, 'user_408d2859', 'qwe', 'https://www.bloomberg.com/quote/EEEG:SW', 1973, '2024-10-12 07:40:53.086851'),
+(12, 'user_cfae458f', 'Sample of Journal Publication', 'https://www.slideshare.net/slideshow/final-research-sample/6581613', 2021, '2024-10-12 07:40:53.086851'),
+(14, 'user_153866c8', 'test', 'https://docs.google.com/document/d/1Yg8TgVyb4GqGhgbgkcu0jRT3Zr7aabXFuGgGQJypZfw/edit?pli=1', 2013, '2024-10-12 07:40:53.086851');
 
 -- --------------------------------------------------------
 
@@ -361,7 +357,7 @@ CREATE TABLE `faculty_publications_researchgrants` (
   `research_scope` varchar(50) NOT NULL,
   `research_duration_start` int(4) NOT NULL,
   `research_duration_end` int(4) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -374,7 +370,7 @@ CREATE TABLE `faculty_research_division` (
   `faculty_uid` varchar(50) NOT NULL,
   `division` varchar(50) NOT NULL,
   `sub_category` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `faculty_research_division`
@@ -391,7 +387,8 @@ INSERT INTO `faculty_research_division` (`id`, `faculty_uid`, `division`, `sub_c
 (8, 'user_5667121b', 'Division I', 'Design'),
 (12, 'user_cfae458f', 'Division VI', 'Digital Technology'),
 (13, 'user_408d2859', 'Division I', 'Heritage'),
-(14, 'user_408d2859', 'Division III', 'Humanities');
+(14, 'user_408d2859', 'Division III', 'Humanities'),
+(15, 'user_153866c8', 'Division I', 'Culture');
 
 -- --------------------------------------------------------
 
@@ -404,7 +401,7 @@ CREATE TABLE `faculty_research_specialization` (
   `faculty_uid` varchar(50) NOT NULL,
   `division` varchar(100) NOT NULL,
   `sub_category` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `faculty_research_specialization`
@@ -417,7 +414,10 @@ INSERT INTO `faculty_research_specialization` (`id`, `faculty_uid`, `division`, 
 (13, 'user_cfae458f', 'Agricultural and Biological Sciences', 'Food Science'),
 (14, 'user_cfae458f', 'Agricultural and Biological Sciences', 'Forestry'),
 (15, 'user_cfae458f', 'Agricultural and Biological Sciences', 'General Agricultural and Biological Sciences'),
-(16, 'user_cfae458f', 'Business, Management, and Accounting\r\n', 'Business Administration');
+(16, 'user_cfae458f', 'Business, Management, and Accounting\r\n', 'Business Administration'),
+(17, 'user_153866c8', 'Architecture, Engineering and Technology', 'Industrial Technology'),
+(18, 'user_153866c8', 'Arts and Humanities', 'Religious Studies'),
+(19, 'user_153866c8', 'Biochemistry and Molecular Biology', 'Biotechnology');
 
 -- --------------------------------------------------------
 
@@ -441,14 +441,13 @@ CREATE TABLE `faculty_users` (
   `unique_token` varchar(255) NOT NULL,
   `account_created` datetime NOT NULL DEFAULT current_timestamp(),
   `last_login` datetime NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `faculty_users`
 --
 
 INSERT INTO `faculty_users` (`faculty_id`, `faculty_uid`, `faculty_first_name`, `faculty_middle_name`, `faculty_last_name`, `faculty_academic_rank`, `faculty_college`, `faculty_campus`, `faculty_email`, `faculty_password`, `account_status`, `isAccount_verified`, `unique_token`, `account_created`, `last_login`) VALUES
-(1, 'user_2bb61ccf', 'Qwe', '', 'Qwe', '', '', '', 'test@gmail.com', '$2y$10$3qRpqHkNse8bP1f7XqW3sOdB3En2EMoYoVYsXD5mtMaRMTN2Yfdqu', 'Active', 'No', '', '2024-08-07 09:31:18', '0000-00-00 00:00:00'),
 (2, 'user_6e5d2232', 'Jeremy', '', 'Dela Cruz', '', '', '', 'jemay01272dc@gmail.com', '$2y$10$0tGNYVKOkbZC2TIlECynF.8uEKElthLZPDvp4YXPb6aDQmx89OpKm', 'Active', 'No', '', '2024-08-16 11:26:29', '0000-00-00 00:00:00'),
 (3, 'user_b862efdf', 'User', '', 'Pass', '', '', '', 'jemay0127232dc@gmail.com', '$2y$10$b/K9BGpNzQGSdZdHlqc0ZuApLaeHzVr75O3PUs7McmhNvnJIMZtqi', 'Active', 'No', '', '2024-09-01 12:20:22', '0000-00-00 00:00:00'),
 (4, 'user_d2731dca', 'Dev', '', 'Test', '', '', '', 'mro@bulsu.edu.ph', '$2y$10$75ElkYWiZxR1v.JrIXHOVepjrzQNayPWsiwLLNjiqOfNDt2Z6kHgO', 'Active', 'No', '', '2024-09-05 18:51:19', '0000-00-00 00:00:00'),
@@ -456,7 +455,7 @@ INSERT INTO `faculty_users` (`faculty_id`, `faculty_uid`, `faculty_first_name`, 
 (6, 'user_5e3275bb', 'Jeremy', '', 'Dc', '', '', '', 'jemay@gmail.com', '$2y$10$EHbSo4vdbJ7aBj0/ng.pu.hBkcG8A7pUKnw9mPSE61IHSZd0BUDh.', 'Active', 'No', '', '2024-09-13 16:20:51', '0000-00-00 00:00:00'),
 (7, 'user_cfae458f', 'Jemay', '', 'Dela Cruz', 'Professor II', 'College of Information and Communication Technology', 'Main Campus', 'jemay012@gmail.com', '$2y$10$lH3lHYQTYshHMBGoZmIm.uraPkUrrlfFjIwvtIzuSGmqz.Tc1z25S', 'Active', 'No', '', '2024-09-24 16:48:58', '0000-00-00 00:00:00'),
 (8, 'user_408d2859', 'Juan', '', 'Dela Cruz', 'Professor II', 'College of Information and Communication Technology', 'Main Campus', 'juantest@bulsu.edu.ph', '$2y$10$Zd9IGx5lDSerTYBJGMeJheJpayPef1vuFjBrgosX92r2sXdCj0lKW', 'Active', 'No', '', '2024-10-07 17:04:08', '0000-00-00 00:00:00'),
-(9, 'user_bbde4cfc', 'Testt', '', 'Test', '', '', '', 'testt@gmail.com', '$2y$10$SSALg6hwCk4oJgrOR0MZ4e9YfKh1c65psRfPjt2p8K4TnBtf.2fN2', 'Active', 'No', '', '2024-10-08 14:05:49', '0000-00-00 00:00:00');
+(10, 'user_153866c8', 'Test', '', 'Test', 'Proffesor I', 'College of Education', 'Sarmiento', 'test@gmail.com', '$2y$10$P1C6OYI9oPHqHJqNXRfbb.jjGStnTTD/kkaTLd9LRjx1nnhXFZdPm', 'Active', 'No', '', '2024-10-12 12:55:47', '0000-00-00 00:00:00');
 
 --
 -- Indexes for dumped tables
@@ -524,7 +523,8 @@ ALTER TABLE `faculty_publications_book`
 -- Indexes for table `faculty_publications_bookchapter`
 --
 ALTER TABLE `faculty_publications_bookchapter`
-  ADD KEY `facuilty_uid_fk` (`facuilty_uid`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `facuilty_uid_fk` (`faculty_uid`);
 
 --
 -- Indexes for table `faculty_publications_intellectualproperty`
@@ -586,13 +586,13 @@ ALTER TABLE `category_research_specialization`
 -- AUTO_INCREMENT for table `faculty_academicbackground_doctorate`
 --
 ALTER TABLE `faculty_academicbackground_doctorate`
-  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `faculty_academicbackground_masters`
 --
 ALTER TABLE `faculty_academicbackground_masters`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `faculty_academicbackground_otherstudies`
@@ -604,31 +604,37 @@ ALTER TABLE `faculty_academicbackground_otherstudies`
 -- AUTO_INCREMENT for table `faculty_licensecertification`
 --
 ALTER TABLE `faculty_licensecertification`
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `faculty_publications_bookchapter`
+--
+ALTER TABLE `faculty_publications_bookchapter`
   MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `faculty_publications_journalarticles`
 --
 ALTER TABLE `faculty_publications_journalarticles`
-  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `faculty_research_division`
 --
 ALTER TABLE `faculty_research_division`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `faculty_research_specialization`
 --
 ALTER TABLE `faculty_research_specialization`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `faculty_users`
 --
 ALTER TABLE `faculty_users`
-  MODIFY `faculty_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `faculty_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- Constraints for dumped tables
@@ -668,7 +674,7 @@ ALTER TABLE `faculty_publications_book`
 -- Constraints for table `faculty_publications_bookchapter`
 --
 ALTER TABLE `faculty_publications_bookchapter`
-  ADD CONSTRAINT `faculty_publications_bookchapter_ibfk_1` FOREIGN KEY (`facuilty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+  ADD CONSTRAINT `faculty_publications_bookchapter_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
 
 --
 -- Constraints for table `faculty_publications_intellectualproperty`
@@ -680,7 +686,7 @@ ALTER TABLE `faculty_publications_intellectualproperty`
 -- Constraints for table `faculty_publications_journalarticles`
 --
 ALTER TABLE `faculty_publications_journalarticles`
-  ADD CONSTRAINT `faculty_publications_journalarticles_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+  ADD CONSTRAINT `faculty_publications_journalarticles_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `faculty_publications_researchgrants`

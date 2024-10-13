@@ -475,7 +475,7 @@
 							<!-- Export Datatable start -->
 							<div class="card-box mb-30 p-3">
 								<div class="row">
-								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Journal Articles 
+								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Books
 											
 										</div>
 								<div class="text-right col-lg-6 col-md-6 col-sm-12 pb-2 ">

@@ -1,3 +1,9 @@
+<?php
+session_start();
+
+
+
+?>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -70,368 +76,15 @@
 				<div class="loading-text">Loading...</div>
 			</div>
 		</div>
+		
+		<!-- header -->
+		<?php 
+    $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/'; 
+    $basePath = $_SERVER['DOCUMENT_ROOT'] . '/rmo_fpms/';
+    include $basePath . 'includes/header.php';
+		?>
+		<!-- end header -->
 
-		<div class="header">
-			<div class="header-left">
-				<div class="menu-icon bi bi-list"></div>
-				<div
-					class="search-toggle-icon bi bi-search"
-					data-toggle="header_search"
-				></div>
-				<div class="header-search">
-					<form>
-						<div class="form-group mb-0">
-							<i class="dw dw-search2 search-icon"></i>
-							<input
-								type="text"
-								class="form-control search-input"
-								placeholder="Search Here"
-							/>
-							<div class="dropdown">
-								<a
-									class="dropdown-toggle no-arrow"
-									href="#"
-									role="button"
-									data-toggle="dropdown"
-								>
-									<i class="ion-arrow-down-c"></i>
-								</a>
-								<div class="dropdown-menu dropdown-menu-right">
-									<div class="form-group row">
-										<label class="col-sm-12 col-md-2 col-form-label"
-											>From</label
-										>
-										<div class="col-sm-12 col-md-10">
-											<input
-												class="form-control form-control-sm form-control-line"
-												type="text"
-											/>
-										</div>
-									</div>
-									<div class="form-group row">
-										<label class="col-sm-12 col-md-2 col-form-label">To</label>
-										<div class="col-sm-12 col-md-10">
-											<input
-												class="form-control form-control-sm form-control-line"
-												type="text"
-											/>
-										</div>
-									</div>
-									<div class="form-group row">
-										<label class="col-sm-12 col-md-2 col-form-label"
-											>Subject</label
-										>
-										<div class="col-sm-12 col-md-10">
-											<input
-												class="form-control form-control-sm form-control-line"
-												type="text"
-											/>
-										</div>
-									</div>
-									<div class="text-right">
-										<button class="btn btn-primary">Search</button>
-									</div>
-								</div>
-							</div>
-						</div>
-					</form>
-				</div>
-			</div>
-			<div class="header-right">
-				<div class="dashboard-setting user-notification d-none">
-					<div class="dropdown">
-						<a
-							class="dropdown-toggle no-arrow"
-							href="javascript:;"
-							data-toggle="right-sidebar"
-						>
-							<i class="dw dw-settings2"></i>
-						</a>
-					</div>
-				</div>
-				<div class="user-notification d-none">
-					<div class="dropdown">
-						<a
-							class="dropdown-toggle no-arrow"
-							href="#"
-							role="button"
-							data-toggle="dropdown"
-						>
-							<i class="icon-copy dw dw-notification"></i>
-							<span class="badge notification-active"></span>
-						</a>
-						<div class="dropdown-menu dropdown-menu-right">
-							<div class="notification-list mx-h-350 customscroll">
-								<ul>
-									<li>
-										<a href="#">
-											<img src="/rmo_fpms/vendors/images/img.jpg" alt="" />
-											<h3>John Doe</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<img src="/rmo_fpms/vendors/images/photo1.jpg" alt="" />
-											<h3>Lea R. Frith</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<img src="/rmo_fpms/vendors/images/photo2.jpg" alt="" />
-											<h3>Erik L. Richards</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<img src="/rmo_fpms/vendors/images/photo3.jpg" alt="" />
-											<h3>John Doe</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<img src="/rmo_fpms/vendors/images/photo4.jpg" alt="" />
-											<h3>Renee I. Hansen</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<img src="/rmo_fpms/vendors/images/img.jpg" alt="" />
-											<h3>Vicki M. Coleman</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-								</ul>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="user-info-dropdown">
-					<div class="dropdown">
-						<a
-							class="dropdown-toggle"
-							href="#"
-							role="button"
-							data-toggle="dropdown"
-						>
-							<span class="user-icon">
-								<img src="/rmo_fpms/vendors/images/photo1.jpg" alt="" />
-							</span>
-							<span class="user-name">Adminstrator</span>
-						</a>
-						<div
-							class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list"
-						>
-							<a class="dropdown-item" href="profile.html"
-								><i class="dw dw-user1"></i> Profile</a
-							>
-							<a class="dropdown-item" href="profile.html"
-								><i class="dw dw-settings2"></i> Setting</a
-							>
-							<a class="dropdown-item" href="faq.html"
-								><i class="dw dw-help"></i> Help</a
-							>
-							<a class="dropdown-item" href="login.html"
-								><i class="dw dw-logout"></i> Log Out</a
-							>
-						</div>
-					</div>
-				</div>
-
-			</div>
-		</div>
-
-		<div class="right-sidebar">
-			<div class="sidebar-title">
-				<h3 class="weight-600 font-16 text-blue">
-					Layout Settings
-					<span class="btn-block font-weight-400 font-12"
-						>User Interface Settings</span
-					>
-				</h3>
-				<div class="close-sidebar" data-toggle="right-sidebar-close">
-					<i class="icon-copy ion-close-round"></i>
-				</div>
-			</div>
-			<div class="right-sidebar-body customscroll">
-				<div class="right-sidebar-body-content">
-					<h4 class="weight-600 font-18 pb-10">Header Background</h4>
-					<div class="sidebar-btn-group pb-30 mb-10">
-						<a
-							href="javascript:void(0);"
-							class="btn btn-outline-primary header-white active"
-							>White</a
-						>
-						<a
-							href="javascript:void(0);"
-							class="btn btn-outline-primary header-dark"
-							>Dark</a
-						>
-					</div>
-
-					<h4 class="weight-600 font-18 pb-10">Sidebar Background</h4>
-					<div class="sidebar-btn-group pb-30 mb-10">
-						<a
-							href="javascript:void(0);"
-							class="btn btn-outline-primary sidebar-light"
-							>White</a
-						>
-						<a
-							href="javascript:void(0);"
-							class="btn btn-outline-primary sidebar-dark active"
-							>Dark</a
-						>
-					</div>
-
-					<h4 class="weight-600 font-18 pb-10">Menu Dropdown Icon</h4>
-					<div class="sidebar-radio-group pb-10 mb-10">
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebaricon-1"
-								name="menu-dropdown-icon"
-								class="custom-control-input"
-								value="icon-style-1"
-								checked=""
-							/>
-							<label class="custom-control-label" for="sidebaricon-1"
-								><i class="fa fa-angle-down"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebaricon-2"
-								name="menu-dropdown-icon"
-								class="custom-control-input"
-								value="icon-style-2"
-							/>
-							<label class="custom-control-label" for="sidebaricon-2"
-								><i class="ion-plus-round"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebaricon-3"
-								name="menu-dropdown-icon"
-								class="custom-control-input"
-								value="icon-style-3"
-							/>
-							<label class="custom-control-label" for="sidebaricon-3"
-								><i class="fa fa-angle-double-right"></i
-							></label>
-						</div>
-					</div>
-
-					<h4 class="weight-600 font-18 pb-10">Menu List Icon</h4>
-					<div class="sidebar-radio-group pb-30 mb-10">
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-1"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-1"
-								checked=""
-							/>
-							<label class="custom-control-label" for="sidebariconlist-1"
-								><i class="ion-minus-round"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-2"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-2"
-							/>
-							<label class="custom-control-label" for="sidebariconlist-2"
-								><i class="fa fa-circle-o" aria-hidden="true"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-3"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-3"
-							/>
-							<label class="custom-control-label" for="sidebariconlist-3"
-								><i class="dw dw-check"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-4"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-4"
-								checked=""
-							/>
-							<label class="custom-control-label" for="sidebariconlist-4"
-								><i class="icon-copy dw dw-next-2"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-5"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-5"
-							/>
-							<label class="custom-control-label" for="sidebariconlist-5"
-								><i class="dw dw-fast-forward-1"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-6"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-6"
-							/>
-							<label class="custom-control-label" for="sidebariconlist-6"
-								><i class="dw dw-next"></i
-							></label>
-						</div>
-					</div>
-
-					<div class="reset-options pt-30 text-center">
-						<button class="btn btn-danger" id="reset-settings">
-							Reset Settings
-						</button>
-					</div>
-				</div>
-			</div>
-		</div>
 
 		<?php require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/includes/sidebar_u.php"; ?>
 		<div class="mobile-menu-overlay"></div>
@@ -480,13 +133,13 @@
 								
 								<div class="row">
 									<div class="pd-20 col-6">
-										<h4 class="text-black h4"> Book Chapters <small>(last 5 years)</small></h4>
+										<h4 class="text-black h4">Book Chapters</h4>
 										
 									</div>
 									<div class="pd-20 col-6 d-flex justify-content-end">
 										<!-- Button trigger modal -->
 										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-										Add Book Chapter
+										Add
 										</button>
 									</div>
 								</div>
@@ -495,53 +148,72 @@
 
 
 								<div class="pb-20">
+									
 									<table class="data-table table stripe hover nowrap  " id="reportgrid">
-								
+							
 										<thead>
 											<tr>
-												<th class="table-plus">Title of Book 1</th>
+											<th class="table-plus">Title of Book 1</th>
 												<th>Title of Chapter</th>
 												<th>Year Published</th>
 												<th>Name of Publisher</th>
-												<th class="no-sort">Action</th>		
+												<th class="no-sort">Action</th>	
 											</tr>
 										</thead>
 										<tbody>
-										<tr>
-								<td>Title of Book 1</td>
-								<td>Title of Chapter
-								</td>
-								<td>2024</td>
-								<td><a href="#">sample publisher name</a></td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-		
-							</tr>
-							<tr>
-								<td>Title of Book 2</td>
-								<td>Title of Chapter</td>
-								<td>2024</td>
-								<td><a href="#">sample publisher name 2</a></td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-		
-							</tr>
+								<?php 
+								require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+								try {
+								// Create a PDO instance (connect to the database)
+								// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+					
+								$stmt = $conn->prepare("SELECT * FROM faculty_publications_bookchapter WHERE faculty_uid = :faculty_uid");
+								// Bind the logged-in faculty UID to the SQL query
+								$stmt->bindParam(':faculty_uid', $_SESSION['faculty_uid']);
+								// Execute the query
+								$stmt->execute();
+								// Fetch all the results as an associative array
+								$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+								// Check if any results were returned
+								if ($results) {
+								// Loop through and display each row in the table
+								foreach ($results as $row) {
+									echo '
+									<tr>
+										<td>'.htmlspecialchars($row["book_title"], ENT_QUOTES, 'UTF-8').'</td>
+										<td>'.htmlspecialchars($row["chapter_title"], ENT_QUOTES, 'UTF-8').'</td>
+										<td>'.htmlspecialchars($row["year_published"], ENT_QUOTES, 'UTF-8').'</td>
+										<td>'.htmlspecialchars($row["publisher_name"], ENT_QUOTES, 'UTF-8').'</td>
+										<td>
+										
+											<div class="table-actions">
+												<!-- Edit Button -->
+												<a data-toggle="modal" data-target="#editModal" href="#" 
+												   data-id="'.htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8').'" 
+												   data-booktitle="'.htmlspecialchars($row["book_title"], ENT_QUOTES, 'UTF-8').'" 
+												   data-chaptertitle="'.htmlspecialchars($row["chapter_title"], ENT_QUOTES, 'UTF-8').'" 
+												   data-year="'.htmlspecialchars($row['year_published'], ENT_QUOTES, 'UTF-8').'"
+												   data-publisher="'.htmlspecialchars($row["publisher_name"], ENT_QUOTES, 'UTF-8').'"
+												   class="edit-btn">
+												   <i class="icon-copy dw dw-edit2"></i>
+												</a>
+												<a href="#" data-id="'.$row['id'].'" class="delete-btn" data-color="#e95959">
+													<i class="icon-copy dw dw-delete-3"></i>
+												</a>
+											</div>
+										</td>
+									</tr>';
+								}
+								} else {
+								// No results found for the current faculty_uid
+
+								}
+								} catch (PDOException $e) {
+								// Display error message if something goes wrong
+								echo "Error: " . $e->getMessage();
+								}
+								?>
 
 							
 											
@@ -582,11 +254,11 @@ Faculty Profile Management System 2024
 
 	
 	<!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+	<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
 	<div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">BulSU Research Division
+                    <h5 class="modal-title" id="exampleModalLabel">Add Book Title
 </h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -594,18 +266,32 @@ Faculty Profile Management System 2024
                 </div>
       <div class="modal-body">
         <!-- Form starts here -->
-        <form id="researchForm" action="submit_url_here" method="POST">
-          <div class="mb-3">
-            <label for="titleOfResearch" class="form-label">Title of Research</label>
-            <input type="text" class="form-control" id="titleOfResearch" name="titleOfResearch" placeholder="Enter title of research" required>
+        <form id="researchForm" action="process/publication/bookChapter/toAdd_bookChapter.php" method="POST">
+
+		<div class="mb-3">
+            <label for="titleOfbook" class="form-label">Title of Book</label>
+            <input type="text" class="form-control" id="titleOfbook" name="titleOfbook" placeholder="Enter book title" required>
           </div>
-          <div class="mb-3">
-            <label for="titleOfJournal" class="form-label">Title of Journal Publication</label>
-            <input type="text" class="form-control" id="titleOfJournal" name="titleOfJournal" placeholder="Enter journal title" required>
+		  <div class="mb-3">
+            <label for="titleOfChapter" class="form-label">Title of Chapter</label>
+            <input type="text" class="form-control" id="titleOfChapter" name="titleOfChapter" placeholder="Enter Chapter title" required>
+          </div>
+		  <div class="mb-3">
+            <label for="publisherName" class="form-label">Publisher name</label>
+            <input type="text" class="form-control" id="publisherName" name="publisherName" placeholder="Enter book title" required>
           </div>
           <div class="mb-3">
             <label for="yearPublished" class="form-label">Year Published</label>
-            <input type="number" class="form-control" id="yearPublished" name="yearPublished" placeholder="Enter year published" required>
+			<!-- <input type="number" class="form-control" id="yearPublished" name="yearPublished" placeholder="Enter year published" required min="1900" max="2024"> -->
+				<select class="form-control" id="yearPublished" name="yearPublished" required>
+					<option value="">Select year published</option>
+					<!-- Loop through years from 2024 down to 1900 -->
+					<?php
+					for ($year = 2024; $year >= 1900; $year--) {
+					echo "<option value='$year'>$year</option>";
+					}
+					?>
+				</select>
           </div>
         </form>
         <!-- Form ends here -->
@@ -618,6 +304,87 @@ Faculty Profile Management System 2024
   </div>
 </div>
 <!-- end modal -->
+
+
+	<!--Edit Modal -->
+	<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+	<div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Edit Book Chapter
+</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+      <div class="modal-body">
+        <!-- Form starts here -->
+		<form id="edit" action="process/publication/bookChapter/update.php" method="POST">
+    <input type="hidden" id="hiddenId" name="hiddenId" value="">
+		<div class="mb-3">
+            <label for="edittitleOfbook" class="form-label">Title of Book</label>
+            <input type="text" class="form-control" id="edittitleOfbook" name="edittitleOfbook" placeholder="Enter book title" required>
+          </div>
+		  <div class="mb-3">
+            <label for="edittitleOfChapter" class="form-label">Title of Chapter</label>
+            <input type="text" class="form-control" id="edittitleOfChapter" name="edittitleOfChapter" placeholder="Enter Chapter title" required>
+          </div>
+		  <div class="mb-3">
+            <label for="editpublisherName" class="form-label">Publisher name</label>
+            <input type="text" class="form-control" id="editpublisherName" name="editpublisherName" placeholder="Enter book title" required>
+          </div>
+          <div class="mb-3">
+            <label for="edityearPublished" class="form-label">Year Published</label>
+			<!-- <input type="number" class="form-control" id="yearPublished" name="yearPublished" placeholder="Enter year published" required min="1900" max="2024"> -->
+				<select class="form-control" id="edityearPublished" name="edityearPublished" required>
+					<option value="">Select year published</option>
+					<!-- Loop through years from 2024 down to 1900 -->
+					<?php
+					for ($year = 2024; $year >= 1900; $year--) {
+					echo "<option value='$year'>$year</option>";
+					}
+					?>
+				</select>
+          </div>
+</form>
+        <!-- Form ends here -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary" form="edit">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end modal -->
+
+<!-- delete modal-->
+
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmDeleteModalLabel">Confirm Delete</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete this record?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+        <a href="#" id="confirmDeleteBtn" class="btn btn-danger">Delete</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end modal -->
+
+
+
+
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 
 		</div>
@@ -654,3 +421,41 @@ Faculty Profile Management System 2024
 		<!-- End Google Tag Manager (noscript) -->
 	</body>
 </html>
+
+<script>
+$(document).ready(function() {
+    $('.edit-btn').on('click', function() {
+        // Get data attributes
+        var id = $(this).data('id');
+        var booktitle = $(this).data('booktitle');
+		var chaptertitle = $(this).data('chaptertitle');
+		var pushlishername =  $(this).data('publisher');
+        var year = $(this).data('year');
+        
+console.log(chaptertitle);
+
+        $('#hiddenId').val(id);         // Set the ID
+        $('#edittitleOfbook').val(booktitle); 
+		$('#edittitleOfChapter').val(chaptertitle);
+        $('#editpublisherName').val(pushlishername);         
+        $('#edityearPublished').val(year);   
+    });
+});
+
+$(document).ready(function() {
+    // Handle delete button click
+    $('.delete-btn').on('click', function(e) {
+        e.preventDefault();
+        var id = $(this).data('id');
+        var deleteUrl = 'process/publication/bookChapter/delete.php?id=' + id;
+        
+        // Show the confirmation modal
+        $('#confirmDeleteModal').modal('show');
+        
+        // Update the confirm delete button's URL
+        $('#confirmDeleteBtn').attr('href', deleteUrl);
+    });
+});
+</script>
+
+<?php $conn = null; ?>

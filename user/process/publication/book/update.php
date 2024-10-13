@@ -1,3 +1,4 @@
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>'
 <?php
 session_start();
 // Database connection
@@ -6,37 +7,66 @@ $faculty_uid = $_SESSION['faculty_uid'];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   // Sanitize the input values
-  $researchId = filter_input(INPUT_POST, 'researchId', FILTER_SANITIZE_NUMBER_INT);
-  $editTitle = filter_input(INPUT_POST, 'editTitle', FILTER_SANITIZE_STRING);
-  $editUrl = filter_input(INPUT_POST, 'editUrl', FILTER_SANITIZE_URL);
-  $edityearPublished = filter_input(INPUT_POST, 'edityearPublished', FILTER_SANITIZE_NUMBER_INT);
+ echo $hiddenId = filter_input(INPUT_POST, 'hiddenId', FILTER_SANITIZE_NUMBER_INT);
+  $titleOfBook = htmlspecialchars(trim($_POST['edittitleOfbook']));
+  $titleOfChapter = htmlspecialchars(trim($_POST['edittitleOfChapter']));
+  $publisherName = htmlspecialchars(trim($_POST['editpublisherName']));
+  $yearPublished = filter_var(trim($_POST['edityearPublished']), FILTER_SANITIZE_NUMBER_INT);
 
   // Basic validation (server-side)
-  if (!empty($researchId) && !empty($editTitle) && !empty($editUrl) && !empty($edityearPublished)) {
+  if (!empty($hiddenId) && !empty($titleOfBook) && !empty($titleOfChapter) && !empty($publisherName) && !empty($yearPublished)) {
       // Prepare an update statement
-      $sql = "UPDATE faculty_publications_journalarticles
-              SET research_title = :editTitle, journal_publication_link = :editUrl, year_published = :edityearPublished 
-              WHERE id = :researchId AND faculty_uid =:faculty_uid";
+      $sql = "UPDATE faculty_publications_bookchapter
+              SET book_title = :book_title, chapter_title = :chapter_title, year_published = :year_published 
+              WHERE id = :hiddenId AND faculty_uid =:faculty_uid";
 
       $stmt = $conn->prepare($sql);
 
       // Bind the values safely
-      $stmt->bindParam(':researchId', $researchId, PDO::PARAM_INT);
-      $stmt->bindParam(':editTitle', $editTitle, PDO::PARAM_STR);
-      $stmt->bindParam(':editUrl', $editUrl, PDO::PARAM_STR);
+      $stmt->bindParam(':hiddenId', $hiddenId, PDO::PARAM_INT);
+      $stmt->bindParam(':book_title', $titleOfBook, PDO::PARAM_STR);
+      $stmt->bindParam(':chapter_title', $titleOfChapter, PDO::PARAM_STR);
       $stmt->bindParam(':faculty_uid', $faculty_uid, PDO::PARAM_STR);
-      $stmt->bindParam(':edityearPublished', $edityearPublished, PDO::PARAM_INT);
+      $stmt->bindParam(':year_published', $yearPublished, PDO::PARAM_INT);
 
       // Execute the query
       if ($stmt->execute()) {
-          // Success
-          header("Location: ../../../publications_journalArticles.php"); // Redirect to a success page
+        ?>
+        <script>
+            Swal.fire({
+                icon: "success",
+                title: "Updated",
+             //   text: "Please contact your administrator",
+            }).then(function() {
+                window.location.replace("../../../publications_bookChapters.php");
+            });
+        </script>
+        <?php
       } else {
-          // Failure
-          header("Location: ../../../publications_journalArticles.php"); // Redirect to a success page
+        ?>
+        <script>
+            Swal.fire({
+                icon: "error",
+                title: "Error...",
+                text: "Please contact your administrator",
+            }).then(function() {
+                window.location.replace("../../../publications_bookChapters.php");
+            });
+        </script>
+        <?php
       }
     } else {
-        echo "Some input cannot be empty.";
+        ?>
+        <script>
+            Swal.fire({
+                icon: "error",
+                title: "Error...",
+                text: "Please contact your administrator",
+            }).then(function() {
+                window.location.replace("../../../publications_bookChapters.php");
+            });
+        </script>
+        <?php
     }
 }
 

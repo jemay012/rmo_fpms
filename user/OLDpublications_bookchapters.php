@@ -4,24 +4,24 @@
 		<!-- Basic Page Info -->
 		<meta charset="utf-8" />
 		<title>FPMS</title>
-
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<!-- Site favicon -->
 		<link
 			rel="apple-touch-icon"
 			sizes="180x180"
-			href="vendors/images/apple-touch-icon.png"
+			href="/rmo_fpms/vendors/images/apple-touch-icon.png"
 		/>
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="32x32"
-			href="vendors/images/favicon-32x32.png"
+			href="/rmo_fpms/vendors/images/favicon-32x32.png"
 		/>
 		<link
 			rel="icon"
 			type="image/png"
 			sizes="16x16"
-			href="vendors/images/favicon-16x16.png"
+			href="/rmo_fpms/vendors/images/favicon-16x16.png"
 		/>
 
 		<!-- Mobile Specific Metas -->
@@ -36,63 +36,32 @@
 			rel="stylesheet"
 		/>
 		<!-- CSS -->
-		<link rel="stylesheet" type="text/css" href="vendors/styles/core.css" />
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/core.css" />
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="vendors/styles/icon-font.min.css"
+			href="/rmo_fpms/vendors/styles/icon-font.min.css"
 		/>
 		<link
 			rel="stylesheet"
 			type="text/css"
-			href="src/plugins/datatables/css/dataTables.bootstrap4.min.css"
+			href="/rmo_fpms/src/plugins/datatables/css/dataTables.bootstrap4.min.css"
 		/>
 		<link
 			rel="stylesheet"
-			type="text/css"														 
-			href="src/plugins/datatables/css/responsive.bootstrap4.min.css"
+			type="text/css"
+			href="/rmo_fpms/src/plugins/datatables/css/responsive.bootstrap4.min.css"
 		/>
-		<link rel="stylesheet" type="text/css" href="vendors/styles/style.css" />
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/style.css" />
 
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=G-GBZ3SGGX85"
-		></script>
-		<script
-			async
-			src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973766580778258"
-			crossorigin="anonymous"
-		></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
+		
 
-			gtag("config", "G-GBZ3SGGX85");
-		</script>
-		<!-- Google Tag Manager -->
-		<script>
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != "dataLayer" ? "&l=" + l : "";
-				j.async = true;
-				j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, "script", "dataLayer", "GTM-NXZMQSS");
-		</script>
-		<!-- End Google Tag Manager -->
 	</head>
 	<body>
 		<div class="pre-loader">
 			<div class="pre-loader-box">
 				<div class="loader-logo">
-					<img src="vendors/images/bfms-logo.svg" alt="" />
+					<img src="/rmo_fpms/vendors/images/bfms-logo.svg" alt="" />
 				</div>
 				<div class="loader-progress" id="progress_div">
 					<div class="bar" id="bar1"></div>
@@ -169,7 +138,7 @@
 				</div>
 			</div>
 			<div class="header-right">
-				<div class="dashboard-setting user-notification">
+				<div class="dashboard-setting user-notification d-none">
 					<div class="dropdown">
 						<a
 							class="dropdown-toggle no-arrow"
@@ -180,7 +149,7 @@
 						</a>
 					</div>
 				</div>
-				<div class="user-notification">
+				<div class="user-notification d-none">
 					<div class="dropdown">
 						<a
 							class="dropdown-toggle no-arrow"
@@ -196,7 +165,7 @@
 								<ul>
 									<li>
 										<a href="#">
-											<img src="vendors/images/img.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/img.jpg" alt="" />
 											<h3>John Doe</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -206,7 +175,7 @@
 									</li>
 									<li>
 										<a href="#">
-											<img src="vendors/images/photo1.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/photo1.jpg" alt="" />
 											<h3>Lea R. Frith</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -216,7 +185,7 @@
 									</li>
 									<li>
 										<a href="#">
-											<img src="vendors/images/photo2.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/photo2.jpg" alt="" />
 											<h3>Erik L. Richards</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -226,7 +195,7 @@
 									</li>
 									<li>
 										<a href="#">
-											<img src="vendors/images/photo3.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/photo3.jpg" alt="" />
 											<h3>John Doe</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -236,7 +205,7 @@
 									</li>
 									<li>
 										<a href="#">
-											<img src="vendors/images/photo4.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/photo4.jpg" alt="" />
 											<h3>Renee I. Hansen</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -246,7 +215,7 @@
 									</li>
 									<li>
 										<a href="#">
-											<img src="vendors/images/img.jpg" alt="" />
+											<img src="/rmo_fpms/vendors/images/img.jpg" alt="" />
 											<h3>Vicki M. Coleman</h3>
 											<p>
 												Lorem ipsum dolor sit amet, consectetur adipisicing
@@ -268,7 +237,7 @@
 							data-toggle="dropdown"
 						>
 							<span class="user-icon">
-								<img src="vendors/images/photo1.jpg" alt="" />
+								<img src="/rmo_fpms/vendors/images/photo1.jpg" alt="" />
 							</span>
 							<span class="user-name">Adminstrator</span>
 						</a>
@@ -464,65 +433,7 @@
 			</div>
 		</div>
 
-		<div class="left-side-bar">
-			<div class="brand-logo">
-				<a href="index.html">
-					<img src="vendors/images/bfms-logo.svg" alt="" class="dark-logo" />
-					<img
-						src="vendors/images/bfms-logo-white.svg"
-						alt=""
-						class="light-logo"
-					/>
-				</a>
-				<div class="close-sidebar" data-toggle="left-sidebar-close">
-					<i class="ion-close-round"></i>
-				</div>
-			</div>
-			<div class="menu-block customscroll">
-				<div class="sidebar-menu">
-					<ul id="accordion-menu">
-						<li>
-							<a href="profile.html" class="dropdown-toggle no-arrow">
-								<span class="micon bi bi-house"></span
-								><span class="mtext">Home</span>
-							</a>
-						</li>
-						<li>
-							<a href="myresearch.html" class="dropdown-toggle no-arrow">
-								<span class="micon bi bi-book"></span
-								><span class="mtext">My Research</span>
-							</a>
-						</li>
-
-						<li class="dropdown d-none">
-							<a href="javascript:;" class="dropdown-toggle">
-								<span class="micon bi bi-book"></span
-								><span class="mtext">My Research</span>
-							</a>
-							<ul class="submenu">
-								<li><a href="basic-table.html">Basic Tables</a></li>
-								<li><a href="datatable.html">DataTables</a></li>
-							</ul>
-						</li>
-
-						<li>
-							<div class="dropdown-divider"></div>
-						</li>
-						<li>
-							<div class="sidebar-small-cap">Need Help?</div>
-						</li>
-						<li>
-							<a href="chat.html" class="dropdown-toggle no-arrow">
-								<span class="micon bi bi-chat-right-dots"></span
-								><span class="mtext">Contact Us</span>
-							</a>
-						</li>
-
-
-					</ul>
-				</div>
-			</div>
-		</div>
+		<?php require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/includes/sidebar_u.php"; ?>
 		<div class="mobile-menu-overlay"></div>
 
 		<div class="main-container">
@@ -564,72 +475,81 @@
 							</div>
 						</div>
 					</div>
-							<!-- Export Datatable start -->
-							<div class="card-box mb-30">
-								<div class="pd-20">
-									<h4 class="text-blue h4">My Research</h4>
+							<!--  Datatable start -->
+							<div class="card-box mb-30 p-3">
+								
+								<div class="row">
+									<div class="pd-20 col-6">
+										<h4 class="text-black h4"> Book Chapters <small>(last 5 years)</small></h4>
+										
+									</div>
+									<div class="pd-20 col-6 d-flex justify-content-end">
+										<!-- Button trigger modal -->
+										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+										Add Book Chapter
+										</button>
+									</div>
 								</div>
+	
+
+
+
 								<div class="pb-20">
-									<table
-										class="data-table table stripe hover nowrap  "
-									>
+									<table class="data-table table stripe hover nowrap  " id="reportgrid">
 								
 										<thead>
 											<tr>
-												<th class="table-plus datatable-nosort">Title</th>
-												<th>Authors</th>
-												<th>Publication Date</th>
-												<th>Volume</th>
-												<th>Issue</th>
-												<th>Abstract</th>
-												<th>PDF Attachment</th>
-												<th>Actions</th>
+												<th class="table-plus">Title of Book 1</th>
+												<th>Title of Chapter</th>
+												<th>Year Published</th>
+												<th>Name of Publisher</th>
+												<th class="no-sort">Action</th>		
 											</tr>
 										</thead>
 										<tbody>
-											<tr>
-												<td class="table-plus">Sample Research Title</td>
-												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
-												<td>July 1, 2024</td>
-												<td>23</td>
-												<td>6</td>
-												<td style="  white-space:nowrap;
-												overflow:hidden;
-												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
-												<td><a href="#">pdf</a></td>
-												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
-											
-											</tr>
-											<tr>
-												<td class="table-plus">Sample Research Title</td>
-												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
-												<td>July 1, 2024</td>
-												<td>23</td>
-												<td>6</td>
-												<td style="  white-space:nowrap;
-												overflow:hidden;
-												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
-												<td><a href="#">pdf</a></td>
-												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
-											
-											</tr>
-											<tr>
-												<td class="table-plus">Sample Research Title</td>
-												<td>Juan Dela Cruz, FH Alhosani, SZ Ahmad</td>
-												<td>July 1, 2024</td>
-												<td>23</td>
-												<td>6</td>
-												<td style="  white-space:nowrap;
-												overflow:hidden;
-												text-overflow:ellipsis;">Dummy text, also known as text ... </td>
-												<td><a href="#">pdf</a></td>
-												<td><text style="color:blue">Edit</text> | <text style="color:red">Delete</text></td>
-											
-											</tr>
+										<tr>
+								<td>Title of Book 1</td>
+								<td>Title of Chapter
+								</td>
+								<td>2024</td>
+								<td><a href="#">sample publisher name</a></td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
+		
+							</tr>
+							<tr>
+								<td>Title of Book 2</td>
+								<td>Title of Chapter</td>
+								<td>2024</td>
+								<td><a href="#">sample publisher name 2</a></td>
+								<td>
+									<div class="table-actions">
+										<a href="#" data-color="#265ed7"
+											><i class="icon-copy dw dw-edit2"></i
+										></a>
+										<a href="#" data-color="#e95959"
+											><i class="icon-copy dw dw-delete-3"></i
+										></a>
+									</div>
+								</td>
+		
+							</tr>
+
 							
+											
 											
 										</tbody>
 									</table>
+
+
 								</div>
 							</div>
 							<!-- Export Datatable End -->
@@ -641,28 +561,87 @@
 Faculty Profile Management System 2024
 				</div>
 			</div>
+			<style>
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .division-label {
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .subcategory {
+            margin-left: 20px;
+        }
+    </style>
+
+
+
+
+	
+	<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+	<div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">BulSU Research Division
+</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+      <div class="modal-body">
+        <!-- Form starts here -->
+        <form id="researchForm" action="submit_url_here" method="POST">
+          <div class="mb-3">
+            <label for="titleOfResearch" class="form-label">Title of Research</label>
+            <input type="text" class="form-control" id="titleOfResearch" name="titleOfResearch" placeholder="Enter title of research" required>
+          </div>
+          <div class="mb-3">
+            <label for="titleOfJournal" class="form-label">Title of Journal Publication</label>
+            <input type="text" class="form-control" id="titleOfJournal" name="titleOfJournal" placeholder="Enter journal title" required>
+          </div>
+          <div class="mb-3">
+            <label for="yearPublished" class="form-label">Year Published</label>
+            <input type="number" class="form-control" id="yearPublished" name="yearPublished" placeholder="Enter year published" required>
+          </div>
+        </form>
+        <!-- Form ends here -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary" form="researchForm">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end modal -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
 		</div>
 
 
 		<!-- js -->
-		<script src="vendors/scripts/core.js"></script>
-		<script src="vendors/scripts/script.min.js"></script>
-		<script src="vendors/scripts/process.js"></script>
-		<script src="vendors/scripts/layout-settings.js"></script>
-		<script src="src/plugins/datatables/js/jquery.dataTables.min.js"></script>
-		<script src="src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
-		<script src="src/plugins/datatables/js/dataTables.responsive.min.js"></script>
-		<script src="src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/core.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/script.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/process.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/layout-settings.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
 		<!-- buttons for Export datatable -->
-		<script src="src/plugins/datatables/js/dataTables.buttons.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.print.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.html5.min.js"></script>
-		<script src="src/plugins/datatables/js/buttons.flash.min.js"></script>
-		<script src="src/plugins/datatables/js/pdfmake.min.js"></script>
-		<script src="src/plugins/datatables/js/vfs_fonts.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.buttons.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.print.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.html5.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.flash.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/pdfmake.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/vfs_fonts.js"></script>
 		<!-- Datatable Setting js -->
-		<script src="vendors/scripts/datatable-setting.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/datatable-setting.js"></script>
 		<!-- Google Tag Manager (noscript) -->
 		<noscript
 			><iframe

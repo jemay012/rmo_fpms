@@ -134,11 +134,11 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 							<div class="col-md-8">
 
 								<h4 class="font-20 weight-500 mb-10 ">
-									Welcome!
+
 									<div class="weight-600 font-30" style="color:#a60212"><?php echo $_SESSION['name'] ?></div>
 								</h4>
 								<p class="font-18 max-width-600">
-									Dummy text, also known as filler text, is a sequence of Latin words that are used as a placeholder in graphic and typographic design. It is often used to demonstrate the look and feel of a design, such as a website, brochure, or book, without having to worry about the actual content.
+									Welcome to the Research Management Office! We encourage you to input and update your research works, publications, and projects. Your contributions enhance our academic community and help showcase your expertise. Let's work together to elevate your profile and impact in the field!
 								</p>
 							</div>
 						</div>

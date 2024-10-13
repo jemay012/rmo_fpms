@@ -60,7 +60,7 @@
     <a href="adm_table_pendingRegistration.php">Pending Registration</a>
     <span class="notification-bubble">2</span>
 </li>
-								<li><a href="adm_table_faculty.php">View Users List</a></li>
+							<!-- <li><a href="adm_table_faculty.php">View Users List</a></li> -->
 								
 							</ul>
 						</li>

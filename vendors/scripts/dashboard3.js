@@ -28,7 +28,7 @@ var options = {
 			show: false
 		}
 	},
-	colors: ['#f0746c', '#255cd3'],
+	colors: ['#a60212', '#f5ab29'],
 	dataLabels: {
 		enabled: false,
 	},
@@ -40,7 +40,7 @@ var options = {
 		show: false,
 	},
 	markers: {
-		colors: ['#f0746c', '#255cd3'],
+		colors: ['#a60212', '#f5ab29'],
 		size: 5,
 		strokeColors: '#ffffff',
 		strokeWidth: 2,
