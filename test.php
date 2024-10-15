@@ -1,4 +1,5 @@
 <?php
+
 session_start();
 
 if(!isset($_GET['id'])){
@@ -98,10 +99,10 @@ $faculty_campus='';
 
 $facultyPersonalInformationResult = fetchData($conn, $facultyPersonalInformation, $faculty_uid, '------');
 if ($facultyPersonalInformationResult) {
-  $faculty_full_name = htmlspecialchars($facultyPersonalInformationResult['faculty_first_name'] ." ".$facultyPersonalInformationResult['faculty_middle_name']." ".$facultyPersonalInformationResult['faculty_last_name']);
-  $faculty_academic_rank = $facultyPersonalInformationResult['faculty_academic_rank'];
-  $faculty_college = $facultyPersonalInformationResult['faculty_campus'];
-  $faculty_campus = $facultyPersonalInformationResult['faculty_college'];
+ echo "Full Name: ". $faculty_full_name = htmlspecialchars($facultyPersonalInformationResult['faculty_first_name'] ." ".$facultyPersonalInformationResult['faculty_middle_name']." ".$facultyPersonalInformationResult['faculty_last_name']); echo "<br>";
+ echo "Academic Rank: ".$faculty_academic_rank = $facultyPersonalInformationResult['faculty_academic_rank'];
+  echo "College: ". $faculty_college = $facultyPersonalInformationResult['faculty_campus'];
+  echo "Campus: ".$faculty_campus = $facultyPersonalInformationResult['faculty_college'];
 }
 //----------------------------------------CERTIFICATION/LICENSE---------------------------------------------------------------------------------//
 $licenseCertification = "SELECT certificationLicense FROM faculty_licensecertification WHERE faculty_uid = :faculty_uid";
@@ -247,11 +248,20 @@ $templateProcessor->setValue('faculty_campus', !empty($faculty_campus) ? $facult
 // Set certifications, or blank if the list is empty
 $templateProcessor->setValue('certifications', !empty($certificationsList) ? implode("\n", $certificationsList) : '');
 
+// Normalize spaces in the faculty full name
+$faculty_full_name = preg_replace('/\s+/', ' ', trim($faculty_full_name));
 
-// Save as a new .docx file
-$filename = 'generated-document-with-certifications.docx';
+// Sanitize the faculty name to create a valid filename
+$sanitizedFacultyName = preg_replace('/[^a-zA-Z0-9-_\. ]/', '_', $faculty_full_name);
+
+// Remove spaces to prevent double spaces in the filename
+$sanitizedFacultyName = str_replace(' ', '_', $sanitizedFacultyName);
+
+// Set the filename
+$filename = "{$sanitizedFacultyName}-RMO_FPMS.docx";
+// Save the document
 $templateProcessor->saveAs($filename);
-
+exit;
 // Send the generated file to the browser as a download
 header('Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document');
 header('Content-Disposition: attachment; filename="' . $filename . '"');
