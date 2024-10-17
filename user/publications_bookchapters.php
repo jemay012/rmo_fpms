@@ -214,10 +214,6 @@ session_start();
 								echo "Error: " . $e->getMessage();
 								}
 								?>
-
-							
-											
-											
 										</tbody>
 									</table>
 
@@ -432,7 +428,6 @@ $(document).ready(function() {
 		var pushlishername =  $(this).data('publisher');
         var year = $(this).data('year');
         
-console.log(chaptertitle);
 
         $('#hiddenId').val(id);         // Set the ID
         $('#edittitleOfbook').val(booktitle); 

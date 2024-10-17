@@ -313,7 +313,7 @@ session_start();
 														echo '</td>
 														<td>';
 															try {
-																$stmt2 = $conn->prepare("SELECT * FROM faculty_academicbackground_doctorate WHERE faculty_uid =:id");
+																$stmt2 = $conn->prepare("SELECT * FROM faculty_academicbackground_masters WHERE faculty_uid =:id");
 																// Bind the logged-in faculty UID to the SQL query
 																$stmt2->bindParam(':id', $row['faculty_uid']);
 																// Exeche query

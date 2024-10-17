@@ -121,42 +121,7 @@ session_start();
 		<div class="main-container">
 			<div class="pd-ltr-20 xs-pd-20-10">
 				<div class="min-height-200px">
-					<div class="page-header d-none">
-						<div class="row">
-							<div class="col-md-6 col-sm-12">
-								<div class="title">
-									<h4>DataTable</h4>
-								</div>
-								<nav aria-label="breadcrumb" role="navigation">
-									<ol class="breadcrumb">
-										<li class="breadcrumb-item">
-											<a href="profile.html">Home</a>
-										</li>
-										<li class="breadcrumb-item active" aria-current="page">
-											DataTable
-										</li>
-									</ol>
-								</nav>
-							</div>
-							<div class="col-md-6 col-sm-12 text-right">
-								<div class="dropdown">
-									<a
-										class="btn btn-primary dropdown-toggle"
-										href="#"
-										role="button"
-										data-toggle="dropdown"
-									>
-										January 2018
-									</a>
-									<div class="dropdown-menu dropdown-menu-right">
-										<a class="dropdown-item" href="#">Export List</a>
-										<a class="dropdown-item" href="#">Policies</a>
-										<a class="dropdown-item" href="#">View Assets</a>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+
 							<!--  Datatable start -->
 							<div class="card-box mb-30 p-3">
 								<div class="row">
@@ -166,15 +131,12 @@ session_start();
 									</div>
 									<div class="pd-20 col-6 d-flex justify-content-end">
 										<!-- Button trigger modal -->
-										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-										Add Intellectual Property
+										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModal">
+										Add 
 										</button>
 									</div>
 								</div>
 	
-					
-
-
 								<div class="pb-20">
 									<table
 										class="data-table table stripe hover nowrap  "
@@ -275,9 +237,9 @@ Faculty Profile Management System 2024
     <label for="typeOfJournal" class="form-label">Type of Journal Publication</label>
     <select class="form-control" id="typeOfJournal" name="typeOfJournal" required>
         <option value="" disabled selected>Select Type of Intellectual Property</option>
-        <option value="patent">Patent (Invention)</option>
-        <option value="utility_model">Utility Model</option>
-        <option value="industrial_design">Industrial Design</option>
+        <option value=">Patent (Invention)">Patent (Invention)</option>
+        <option value="Utility Model">Utility Model</option>
+        <option value="Industrial Design">Industrial Design</option>
 		<option value="Copyright">Copyright</option>
     </select>
 </div>
@@ -299,6 +261,52 @@ Faculty Profile Management System 2024
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 
 		</div>
+
+<!-- Modal -->
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModal" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+	<div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Add Research Grant 
+</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+      <div class="modal-body">
+        <!-- Form starts here -->
+        <form id="addForm" action="process/research_grant/toAdd.php" method="POST">
+
+		<div class="mb-3">
+            <label for="partneragency_name" class="form-label">Title of Research Output/Product/Creative work</label>
+            <input type="text" class="form-control" id="partneragency_name" name="partneragency_name" placeholder="Enter Partner Agency" required>
+          </div>
+
+		  <div class="form-group">
+		<label for="scope">Scope</label>
+		<select class="form-control" id="scope" name="scope" required>
+        <option value="" disabled selected>Select Type of Intellectual Property</option>
+        <option value=">Patent (Invention)">Patent (Invention)</option>
+        <option value="Utility Model">Utility Model</option>
+        <option value="Industrial Design">Industrial Design</option>
+		<option value="Copyright">Copyright</option>
+    </select>
+		</div>
+		<div class="mb-3">
+            <label for="research_natureoflinkages" class="form-label">Year of Issuance</label>
+            <input type="text" class="form-control" id="research_natureoflinkages" name="research_natureoflinkages" placeholder="Enter Nature of Linkage" required>
+          </div>
+        </form>
+        <!-- Form ends here -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary" form="addForm">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end modal -->
 
 
 		<!-- js -->
@@ -332,3 +340,78 @@ Faculty Profile Management System 2024
 		<!-- End Google Tag Manager (noscript) -->
 	</body>
 </html>
+
+<script>
+$(document).ready(function() {
+    $('.edit-btn').on('click', function() {
+        // Get data attributes
+        var id = $(this).data('id');
+        var partneragency_name = $(this).data('partneragency_name');
+		var research_natureoflinkages =  $(this).data('research_natureoflinkages');
+		var research_scope =  $(this).data('research_scope');
+        var research_duration_start = $(this).data('research_duration_start');
+		var research_duration_end = $(this).data('research_duration_end');
+        
+
+        $('#hiddenId').val(id);         // Set the ID
+        $('#editpartneragency_name').val(partneragency_name); 
+        $('#editresearch_natureoflinkages').val(research_natureoflinkages);         
+	$('#editscope').val(research_scope);
+        $('#edityearPublished').val(research_duration_start);   
+		$('#edityearPublished2').val(research_duration_end);   
+		
+    });
+});
+
+$(document).ready(function() {
+    // Handle delete button click
+    $('.delete-btn').on('click', function(e) {
+        e.preventDefault();
+        var id = $(this).data('id');
+        var deleteUrl = 'process/research_grants/delete.php?id=' + id;
+        
+        // Show the confirmation modal
+        $('#confirmDeleteModal').modal('show');
+        
+        // Update the confirm delete button's URL
+        $('#confirmDeleteBtn').attr('href', deleteUrl);
+    });
+});
+
+
+$(document).ready(function() {
+    $('#yearPublished, #yearPublished2').on('change', function() {
+        // Get the values of both select elements
+        var startYear = parseInt($('#yearPublished').val());
+        var endYear = parseInt($('#yearPublished2').val());
+
+        // Check if both values are selected
+        if (startYear && endYear) {
+            if (startYear > endYear) {
+                alert("The end year must be greater than or equal to the start year.");
+                $('#yearPublished2').val(""); // Clear the end year selection
+            }
+        }
+    });
+
+});
+
+$(document).ready(function() {
+    $('#edityearPublished, #edityearPublished2').on('change', function() {
+        // Get the values of both select elements
+        var startYear = parseInt($('#edityearPublished').val());
+        var endYear = parseInt($('#edityearPublished2').val());
+
+        // Check if both values are selected
+        if (startYear && endYear) {
+            if (startYear > endYear) {
+                alert("The end year must be greater than or equal to the start year.");
+                $('#yearPublished2').val(""); // Clear the end year selection
+            }
+        }
+    });
+
+});
+</script>
+
+<?php $conn = null; ?>

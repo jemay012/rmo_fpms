@@ -8,7 +8,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 
 $titleOfBook = htmlspecialchars(trim($_POST['titleOfbook']));
-$titleOfChapter = htmlspecialchars(trim($_POST['titleOfChapter']));
 $publisherName = htmlspecialchars(trim($_POST['publisherName']));
 $yearPublished = filter_var(trim($_POST['yearPublished']), FILTER_SANITIZE_NUMBER_INT);
 
@@ -16,8 +15,8 @@ $yearPublished = filter_var(trim($_POST['yearPublished']), FILTER_SANITIZE_NUMBE
 
 
  echo "Form successfully submitted!";
-    $sql = "INSERT INTO faculty_publications_bookChapter (faculty_uid, book_title, publisher_name, chapter_title, year_published) 
-    VALUES (?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO faculty_publications_book (faculty_uid, book_title, publisher_name, year_published) 
+    VALUES (?, ?, ?, ?)";
 
     $stmt = $conn->prepare($sql);
 
@@ -25,15 +24,14 @@ $yearPublished = filter_var(trim($_POST['yearPublished']), FILTER_SANITIZE_NUMBE
     $stmt->bindParam(1, $faculty_uid);
     $stmt->bindParam(2, $titleOfBook);
     $stmt->bindParam(3, $publisherName);
-    $stmt->bindParam(4, $titleOfChapter);
-    $stmt->bindParam(5, $yearPublished);
+    $stmt->bindParam(4, $yearPublished);
 
     // Execute the statement
     if ($stmt->execute()) {
-        header("Location: ../../../publications_bookChapters.php"); // Redirect to the main page after successful insertion
+        header("Location: ../../../publications_books.php"); // Redirect to the main page after successful insertion
     } else {
         echo "Error: " . $sql;
-        header("Location: ../../../publications_bookChapters.php"); // Redirect to the main page after successful insertion
+        header("Location: ../../../publications_books.php"); // Redirect to the main page after successful insertion
     }
 }
 else {

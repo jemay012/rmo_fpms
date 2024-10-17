@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   if (!empty($hiddenId) && !empty($titleOfBook) && !empty($titleOfChapter) && !empty($publisherName) && !empty($yearPublished)) {
       // Prepare an update statement
       $sql = "UPDATE faculty_publications_bookchapter
-              SET book_title = :book_title, chapter_title = :chapter_title, year_published = :year_published 
+              SET book_title = :book_title, chapter_title = :chapter_title, year_published = :year_published, publisher_name = :publisherName
               WHERE id = :hiddenId AND faculty_uid =:faculty_uid";
 
       $stmt = $conn->prepare($sql);
@@ -26,6 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $stmt->bindParam(':hiddenId', $hiddenId, PDO::PARAM_INT);
       $stmt->bindParam(':book_title', $titleOfBook, PDO::PARAM_STR);
       $stmt->bindParam(':chapter_title', $titleOfChapter, PDO::PARAM_STR);
+      $stmt->bindParam(':publisherName', $publisherName, PDO::PARAM_STR);
       $stmt->bindParam(':faculty_uid', $faculty_uid, PDO::PARAM_STR);
       $stmt->bindParam(':year_published', $yearPublished, PDO::PARAM_INT);
 
