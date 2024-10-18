@@ -105,7 +105,35 @@
 					<div class="card-box height-100-p widget-style3">
 						<div class="d-flex flex-wrap">
 							<div class="widget-data">
-								<div class="weight-700 font-24 text-dark">75</div>
+								<div class="weight-700 font-24 text-dark">
+									<?php 
+								require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+
+									try {
+									// Create a PDO instance (connect to the database)
+									// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+									$stmt = $conn->prepare("SELECT * FROM faculty_users ");
+									// Bind the logged-in faculty UID to the SQL query
+									//$stmt->bindParam(':faculty_uid', $faculty_uid);
+									// Exeche query
+									$stmt->execute();
+									// Fetch all the results as an associative array
+									$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+									// Check if any results were returned
+							echo count($results);
+								}
+							
+					
+							 catch (PDOException $e) {
+							// Display error message if something goes wrong
+							echo "Error: " . $e->getMessage();
+							}
+										
+?>
+
+
+								</div>
 								<div class="font-14 text-secondary weight-500">Total Faculty</div>
 							</div>
 							<div class="widget-icon"  style="background-color: #a60212;">

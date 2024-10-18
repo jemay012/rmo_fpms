@@ -151,6 +151,60 @@ session_start();
 											</tr>
 										</thead>
 										<tbody>
+											<?php 
+											require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+											try {
+											// Create a PDO instance (connect to the database)
+											// Prepare a SQL query to fetch rows based on logged-in faculty_uid
+								
+											$stmt = $conn->prepare("SELECT * FROM faculty_intellectualproperty WHERE faculty_uid = :faculty_uid");
+											// Bind the logged-in faculty UID to the SQL query
+											$stmt->bindParam(':faculty_uid', $_SESSION['faculty_uid']);
+											// Execute the query
+											$stmt->execute();
+											// Fetch all the results as an associative array
+											$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+			
+											// Check if any results were returned
+											if ($results) {
+											// Loop through and display each row in the table
+											foreach ($results as $row) {
+												echo '
+												<tr>
+													<td>'.htmlspecialchars($row["research_output_title"], ENT_QUOTES, 'UTF-8').'</td>
+													<td>'.htmlspecialchars($row["intellectualProperty_type"], ENT_QUOTES, 'UTF-8').'</td>
+													<td>'.htmlspecialchars($row["issuance_year"], ENT_QUOTES, 'UTF-8').'</td>
+													<td>
+													
+														<div class="table-actions">
+															<!-- Edit Button -->
+															<a data-toggle="modal" data-target="#editModal" href="#" 
+															   data-id="'.htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8').'" 
+															   data-research_output_title="'.htmlspecialchars($row["research_output_title"], ENT_QUOTES, 'UTF-8').'" 
+															   data-intellectualProperty_type="'.htmlspecialchars($row['intellectualProperty_type'], ENT_QUOTES, 'UTF-8').'"
+															   data-issuance_year="'.htmlspecialchars($row["issuance_year"], ENT_QUOTES, 'UTF-8').'"
+															   class="edit-btn">
+															   <i class="icon-copy dw dw-edit2"></i>
+															</a>
+															<a href="#" data-id="'.$row['id'].'" class="delete-btn" data-color="#e95959">
+																<i class="icon-copy dw dw-delete-3"></i>
+															</a>
+														</div>
+													</td>
+												</tr>';
+											}
+											} else {
+											// No results found for the current faculty_uid
+			
+											}
+											} catch (PDOException $e) {
+											// Display error message if something goes wrong
+											echo "Error: " . $e->getMessage();
+											}
+											?>					
+									
+
+
 										<tr>
 								<td>Title of Research Output/Product/Creative work 1</td>
 								<td>Utility Model</td>
@@ -165,27 +219,7 @@ session_start();
 										></a>
 									</div>
 								</td>
-		
-							</tr>
-							<tr>
-								<td>Title of Research Output/Product/Creative work 2</td>
-								<td>Industrial Design</td>
-								<td>2021</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-		
-							</tr>
-
-	
-											
+							</tr>	
 										</tbody>
 									</table>
 
@@ -217,25 +251,25 @@ Faculty Profile Management System 2024
         }
     </style>
 	<!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Add Intellectual Property</h5>
+        <h5 class="modal-title" id="addModalLabel">Add Intellectual Property</h5>
 		<button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
       </div>
       <div class="modal-body">
         <!-- Form starts here -->
-        <form id="researchForm" action="submit_url_here" method="POST">
+        <form id="addForm" action="process/intellectual_property/toAdd.php" method="POST">
           <div class="mb-3">
-            <label for="titleOfResearch" class="form-label">Title of Research Output/Product/Creative work</label>
-            <input type="text" class="form-control" id="titleOfResearch" name="titleOfResearch" placeholder="Enter title of Research Output/Product/Creative work" required>
+            <label for="research_output_title" class="form-label">Title of Research Output/Product/Creative work</label>
+            <input type="text" class="form-control" id="research_output_title" name="research_output_title" placeholder="Enter title of Research Output/Product/Creative work" required>
           </div>
 		  <div class="mb-3">
-    <label for="typeOfJournal" class="form-label">Type of Journal Publication</label>
-    <select class="form-control" id="typeOfJournal" name="typeOfJournal" required>
+    <label for="intellectualProperty_type" class="form-label">Type of Journal Publication</label>
+    <select class="form-control" id="intellectualProperty_type" name="intellectualProperty_type" required>
         <option value="" disabled selected>Select Type of Intellectual Property</option>
         <option value=">Patent (Invention)">Patent (Invention)</option>
         <option value="Utility Model">Utility Model</option>
@@ -244,57 +278,8 @@ Faculty Profile Management System 2024
     </select>
 </div>
           <div class="mb-3">
-            <label for="yearPublished" class="form-label">Year of Issuance</label>
-            <input type="number" class="form-control" id="yearPublished" name="yearPublished" placeholder="Enter year issuance" required>
-          </div>
-        </form>
-        <!-- Form ends here -->
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-        <button type="submit" class="btn btn-primary" form="researchForm">Submit</button>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- end modal -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-
-		</div>
-
-<!-- Modal -->
-<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModal" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-	<div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Add Research Grant 
-</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-      <div class="modal-body">
-        <!-- Form starts here -->
-        <form id="addForm" action="process/research_grant/toAdd.php" method="POST">
-
-		<div class="mb-3">
-            <label for="partneragency_name" class="form-label">Title of Research Output/Product/Creative work</label>
-            <input type="text" class="form-control" id="partneragency_name" name="partneragency_name" placeholder="Enter Partner Agency" required>
-          </div>
-
-		  <div class="form-group">
-		<label for="scope">Scope</label>
-		<select class="form-control" id="scope" name="scope" required>
-        <option value="" disabled selected>Select Type of Intellectual Property</option>
-        <option value=">Patent (Invention)">Patent (Invention)</option>
-        <option value="Utility Model">Utility Model</option>
-        <option value="Industrial Design">Industrial Design</option>
-		<option value="Copyright">Copyright</option>
-    </select>
-		</div>
-		<div class="mb-3">
-            <label for="research_natureoflinkages" class="form-label">Year of Issuance</label>
-            <input type="text" class="form-control" id="research_natureoflinkages" name="research_natureoflinkages" placeholder="Enter Nature of Linkage" required>
+            <label for="issuance_year" class="form-label">Year of Issuance</label>
+            <input type="number" class="form-control" id="issuance_year" name="issuance_year" placeholder="Enter year issuance" required>
           </div>
         </form>
         <!-- Form ends here -->
@@ -307,7 +292,80 @@ Faculty Profile Management System 2024
   </div>
 </div>
 <!-- end modal -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 
+		</div>
+
+<!--Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Edit Book</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Form starts here -->
+                <form id="edit" action="process/intellect_property/update.php" method="POST">
+                    <input type="hidden" id="hiddenId" name="hiddenId" value="">
+					<div class="mb-3">
+					<label for="editresearch_output_title" class="form-label">Title of Research Output/Product/Creative work</label>
+					<input type="text" class="form-control" id="editresearch_output_title" name="editresearch_output_title" placeholder="Enter title of Research Output/Product/Creative work" required>
+				</div>
+				<div class="mb-3">
+			<label for="editintellectualProperty_type" class="form-label">Type of Journal Publication</label>
+			<select class="form-control" id="editintellectualProperty_type" name="editintellectualProperty_type" required>
+				<option value="" disabled selected>Select Type of Intellectual Property</option>
+				<option value=">Patent (Invention)">Patent (Invention)</option>
+				<option value="Utility Model">Utility Model</option>
+				<option value="Industrial Design">Industrial Design</option>
+				<option value="Copyright">Copyright</option>
+			</select>
+		</div>
+				<div class="mb-3">
+					<label for="editissuance_year" class="form-label">Year of Issuance</label>
+					<input type="number" class="form-control" id="editissuance_year" name="editissuance_year" placeholder="Enter year issuance" required>
+				</div>
+                </form>
+                <!-- Form ends here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary" form="edit">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- delete modal-->
+
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmDeleteModalLabel">Confirm Delete</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete this record?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+        <a href="#" id="confirmDeleteBtn" class="btn btn-danger">Delete</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end modal -->
+
+
+<!-- end modal -->
 
 		<!-- js -->
 		<script src="/rmo_fpms/vendors/scripts/core.js"></script>
@@ -341,24 +399,22 @@ Faculty Profile Management System 2024
 	</body>
 </html>
 
+
 <script>
 $(document).ready(function() {
     $('.edit-btn').on('click', function() {
         // Get data attributes
         var id = $(this).data('id');
-        var partneragency_name = $(this).data('partneragency_name');
-		var research_natureoflinkages =  $(this).data('research_natureoflinkages');
-		var research_scope =  $(this).data('research_scope');
-        var research_duration_start = $(this).data('research_duration_start');
-		var research_duration_end = $(this).data('research_duration_end');
+        var research_output_title = $(this).data('research_output_title');
+		var intellectualProperty_type =  $(this).data('intellectualProperty_type');
+		var issuance_year =  $(this).data('issuance_year');
+
         
 
         $('#hiddenId').val(id);         // Set the ID
-        $('#editpartneragency_name').val(partneragency_name); 
-        $('#editresearch_natureoflinkages').val(research_natureoflinkages);         
-	$('#editscope').val(research_scope);
-        $('#edityearPublished').val(research_duration_start);   
-		$('#edityearPublished2').val(research_duration_end);   
+        $('#editresearch_output_title').val(research_output_title); 
+        $('#editintellectualProperty_type').val(intellectualProperty_type);         
+        $('#editissuance_year').val(issuance_year);   
 		
     });
 });
@@ -368,7 +424,7 @@ $(document).ready(function() {
     $('.delete-btn').on('click', function(e) {
         e.preventDefault();
         var id = $(this).data('id');
-        var deleteUrl = 'process/research_grants/delete.php?id=' + id;
+        var deleteUrl = 'process/intellectual_property/delete.php?id=' + id;
         
         // Show the confirmation modal
         $('#confirmDeleteModal').modal('show');
@@ -379,39 +435,7 @@ $(document).ready(function() {
 });
 
 
-$(document).ready(function() {
-    $('#yearPublished, #yearPublished2').on('change', function() {
-        // Get the values of both select elements
-        var startYear = parseInt($('#yearPublished').val());
-        var endYear = parseInt($('#yearPublished2').val());
 
-        // Check if both values are selected
-        if (startYear && endYear) {
-            if (startYear > endYear) {
-                alert("The end year must be greater than or equal to the start year.");
-                $('#yearPublished2').val(""); // Clear the end year selection
-            }
-        }
-    });
-
-});
-
-$(document).ready(function() {
-    $('#edityearPublished, #edityearPublished2').on('change', function() {
-        // Get the values of both select elements
-        var startYear = parseInt($('#edityearPublished').val());
-        var endYear = parseInt($('#edityearPublished2').val());
-
-        // Check if both values are selected
-        if (startYear && endYear) {
-            if (startYear > endYear) {
-                alert("The end year must be greater than or equal to the start year.");
-                $('#yearPublished2').val(""); // Clear the end year selection
-            }
-        }
-    });
-
-});
 </script>
 
 <?php $conn = null; ?>

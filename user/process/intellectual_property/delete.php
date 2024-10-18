@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
      $id = $_GET['id'];
 
     // Prepare and execute the SQL statement
-    $sql = "DELETE FROM faculty_researchgrants WHERE id = :id AND faculty_uid =:faculty_uid";
+    $sql = "DELETE FROM faculty_intellectualProperty WHERE id = :id AND faculty_uid =:faculty_uid";
     $stmt = $conn->prepare($sql);
 
     $stmt->bindParam(':id', $id, PDO::PARAM_INT);
