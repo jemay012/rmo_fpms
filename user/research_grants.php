@@ -321,7 +321,7 @@ Faculty Profile Management System 2024
 							<option value="">start</option>
 							<!-- Loop through years from 2024 down to 1900 -->
 							<?php
-							for ($year = 2024; $year >= 1900; $year--) {
+							for ($year = date("Y"); $year >= 1900; $year--) {
 								echo "<option value='$year'>$year</option>";
 							}
 							?>
@@ -333,7 +333,7 @@ Faculty Profile Management System 2024
 							<option value="">end</option>
 							<!-- Loop through years from 2024 down to 1900 -->
 							<?php
-							for ($year = 2024; $year >= 1900; $year--) {
+							for ($year = date("Y"); $year >= 1900; $year--) {
 								echo "<option value='$year'>$year</option>";
 							}
 							?>

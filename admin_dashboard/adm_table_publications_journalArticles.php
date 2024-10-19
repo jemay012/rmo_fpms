@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -68,367 +69,13 @@
 			</div>
 		</div>
 
-		<div class="header">
-			<div class="header-left">
-				<div class="menu-icon bi bi-list"></div>
-				<div
-					class="search-toggle-icon bi bi-search"
-					data-toggle="header_search"
-				></div>
-				<div class="header-search">
-					<form>
-						<div class="form-group mb-0">
-							<i class="dw dw-search2 search-icon"></i>
-							<input
-								type="text"
-								class="form-control search-input"
-								placeholder="Search Here"
-							/>
-							<div class="dropdown">
-								<a
-									class="dropdown-toggle no-arrow"
-									href="#"
-									role="button"
-									data-toggle="dropdown"
-								>
-									<i class="ion-arrow-down-c"></i>
-								</a>
-								<div class="dropdown-menu dropdown-menu-right">
-									<div class="form-group row">
-										<label class="col-sm-12 col-md-2 col-form-label"
-											>From</label
-										>
-										<div class="col-sm-12 col-md-10">
-											<input
-												class="form-control form-control-sm form-control-line"
-												type="text"
-											/>
-										</div>
-									</div>
-									<div class="form-group row">
-										<label class="col-sm-12 col-md-2 col-form-label">To</label>
-										<div class="col-sm-12 col-md-10">
-											<input
-												class="form-control form-control-sm form-control-line"
-												type="text"
-											/>
-										</div>
-									</div>
-									<div class="form-group row">
-										<label class="col-sm-12 col-md-2 col-form-label"
-											>Subject</label
-										>
-										<div class="col-sm-12 col-md-10">
-											<input
-												class="form-control form-control-sm form-control-line"
-												type="text"
-											/>
-										</div>
-									</div>
-									<div class="text-right">
-										<button class="btn btn-primary">Search</button>
-									</div>
-								</div>
-							</div>
-						</div>
-					</form>
-				</div>
-			</div>
-			<div class="header-right">
-				<div class="dashboard-setting user-notification d-none">
-					<div class="dropdown">
-						<a
-							class="dropdown-toggle no-arrow"
-							href="javascript:;"
-							data-toggle="right-sidebar"
-						>
-							<i class="dw dw-settings2"></i>
-						</a>
-					</div>
-				</div>
-				<div class="user-notification d-none">
-					<div class="dropdown">
-						<a
-							class="dropdown-toggle no-arrow"
-							href="#"
-							role="button"
-							data-toggle="dropdown"
-						>
-							<i class="icon-copy dw dw-notification"></i>
-							<span class="badge notification-active"></span>
-						</a>
-						<div class="dropdown-menu dropdown-menu-right">
-							<div class="notification-list mx-h-350 customscroll">
-								<ul>
-									<li>
-										<a href="#">
-											<img src="/rmo_fpms/vendors/images/img.jpg" alt="" />
-											<h3>John Doe</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<img src="vendors/images/photo1.jpg" alt="" />
-											<h3>Lea R. Frith</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<img src="vendors/images/photo2.jpg" alt="" />
-											<h3>Erik L. Richards</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<img src="vendors/images/photo3.jpg" alt="" />
-											<h3>John Doe</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<img src="vendors/images/photo4.jpg" alt="" />
-											<h3>Renee I. Hansen</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<img src="vendors/images/img.jpg" alt="" />
-											<h3>Vicki M. Coleman</h3>
-											<p>
-												Lorem ipsum dolor sit amet, consectetur adipisicing
-												elit, sed...
-											</p>
-										</a>
-									</li>
-								</ul>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="user-info-dropdown">
-					<div class="dropdown">
-						<a
-							class="dropdown-toggle"
-							href="#"
-							role="button"
-							data-toggle="dropdown"
-						>
-							<span class="user-icon">
-								<img src="/rmo_fpms/vendors/images/photo1.jpg" alt="" />
-							</span>
-							<span class="user-name">Adminstrator</span>
-						</a>
-						<div
-							class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list"
-						>
-							<a class="dropdown-item" href="profile.html"
-								><i class="dw dw-user1"></i> Profile</a
-							>
-							<a class="dropdown-item" href="profile.html"
-								><i class="dw dw-settings2"></i> Setting</a
-							>
-							<a class="dropdown-item" href="faq.html"
-								><i class="dw dw-help"></i> Help</a
-							>
-							<a class="dropdown-item" href="login.html"
-								><i class="dw dw-logout"></i> Log Out</a
-							>
-						</div>
-					</div>
-				</div>
-
-			</div>
-		</div>
-
-		<div class="right-sidebar">
-			<div class="sidebar-title">
-				<h3 class="weight-600 font-16 text-blue">
-					Layout Settings
-					<span class="btn-block font-weight-400 font-12"
-						>User Interface Settings</span
-					>
-				</h3>
-				<div class="close-sidebar" data-toggle="right-sidebar-close">
-					<i class="icon-copy ion-close-round"></i>
-				</div>
-			</div>
-			<div class="right-sidebar-body customscroll">
-				<div class="right-sidebar-body-content">
-					<h4 class="weight-600 font-18 pb-10">Header Background</h4>
-					<div class="sidebar-btn-group pb-30 mb-10">
-						<a
-							href="javascript:void(0);"
-							class="btn btn-outline-primary header-white active"
-							>White</a
-						>
-						<a
-							href="javascript:void(0);"
-							class="btn btn-outline-primary header-dark"
-							>Dark</a
-						>
-					</div>
-
-					<h4 class="weight-600 font-18 pb-10">Sidebar Background</h4>
-					<div class="sidebar-btn-group pb-30 mb-10">
-						<a
-							href="javascript:void(0);"
-							class="btn btn-outline-primary sidebar-light"
-							>White</a
-						>
-						<a
-							href="javascript:void(0);"
-							class="btn btn-outline-primary sidebar-dark active"
-							>Dark</a
-						>
-					</div>
-
-					<h4 class="weight-600 font-18 pb-10">Menu Dropdown Icon</h4>
-					<div class="sidebar-radio-group pb-10 mb-10">
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebaricon-1"
-								name="menu-dropdown-icon"
-								class="custom-control-input"
-								value="icon-style-1"
-								checked=""
-							/>
-							<label class="custom-control-label" for="sidebaricon-1"
-								><i class="fa fa-angle-down"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebaricon-2"
-								name="menu-dropdown-icon"
-								class="custom-control-input"
-								value="icon-style-2"
-							/>
-							<label class="custom-control-label" for="sidebaricon-2"
-								><i class="ion-plus-round"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebaricon-3"
-								name="menu-dropdown-icon"
-								class="custom-control-input"
-								value="icon-style-3"
-							/>
-							<label class="custom-control-label" for="sidebaricon-3"
-								><i class="fa fa-angle-double-right"></i
-							></label>
-						</div>
-					</div>
-
-					<h4 class="weight-600 font-18 pb-10">Menu List Icon</h4>
-					<div class="sidebar-radio-group pb-30 mb-10">
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-1"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-1"
-								checked=""
-							/>
-							<label class="custom-control-label" for="sidebariconlist-1"
-								><i class="ion-minus-round"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-2"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-2"
-							/>
-							<label class="custom-control-label" for="sidebariconlist-2"
-								><i class="fa fa-circle-o" aria-hidden="true"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-3"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-3"
-							/>
-							<label class="custom-control-label" for="sidebariconlist-3"
-								><i class="dw dw-check"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-4"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-4"
-								checked=""
-							/>
-							<label class="custom-control-label" for="sidebariconlist-4"
-								><i class="icon-copy dw dw-next-2"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-5"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-5"
-							/>
-							<label class="custom-control-label" for="sidebariconlist-5"
-								><i class="dw dw-fast-forward-1"></i
-							></label>
-						</div>
-						<div class="custom-control custom-radio custom-control-inline">
-							<input
-								type="radio"
-								id="sidebariconlist-6"
-								name="menu-list-icon"
-								class="custom-control-input"
-								value="icon-list-style-6"
-							/>
-							<label class="custom-control-label" for="sidebariconlist-6"
-								><i class="dw dw-next"></i
-							></label>
-						</div>
-					</div>
-
-					<div class="reset-options pt-30 text-center">
-						<button class="btn btn-danger" id="reset-settings">
-							Reset Settings
-						</button>
-					</div>
-				</div>
-			</div>
-		</div>
+			<!-- header -->
+			<?php 
+    $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/'; 
+    $basePath = $_SERVER['DOCUMENT_ROOT'] . '/rmo_fpms/';
+    include $basePath . 'includes/header.php';
+		?>
+		<!-- end header -->
 
 		<?php require "includes/sidebar.php"; ?>
 		<div class="mobile-menu-overlay"></div>
@@ -436,130 +83,184 @@
 		<div class="main-container">
 			<div class="pd-ltr-20 xs-pd-20-10">
 				<div class="min-height-200px">
-					<div class="page-header d-none">
-						<div class="row">
-							<div class="col-md-6 col-sm-12">
-								<div class="title">
-									<h4>DataTable</h4>
-								</div>
-								<nav aria-label="breadcrumb" role="navigation">
-									<ol class="breadcrumb">
-										<li class="breadcrumb-item">
-											<a href="profile.html">Home</a>
-										</li>
-										<li class="breadcrumb-item active" aria-current="page">
-											DataTable
-										</li>
-									</ol>
-								</nav>
-							</div>
-							<div class="col-md-6 col-sm-12 text-right">
-								<div class="dropdown">
-									<a
-										class="btn btn-primary dropdown-toggle"
-										href="#"
-										role="button"
-										data-toggle="dropdown"
-									>
-										January 2018
-									</a>
-									<div class="dropdown-menu dropdown-menu-right">
-										<a class="dropdown-item" href="#">Export List</a>
-										<a class="dropdown-item" href="#">Policies</a>
-										<a class="dropdown-item" href="#">View Assets</a>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
 							<!-- Export Datatable start -->
 							<div class="card-box mb-30 p-3">
 								<div class="row">
 								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Journal Articles 
 											
 										</div>
-								<div class="text-right col-lg-6 col-md-6 col-sm-12 pb-2 ">
-								<div class="dropdown">
-									<a
-										class="btn btn-primary dropdown-toggle"
-										href="#"
-										role="button"
-										data-toggle="dropdown"
-									>
-										Information
-									</a>
-									<div class="dropdown-menu dropdown-menu-right">
-										<a class="dropdown-item" href="?c=p">Personal Information</a>
-										<a class="dropdown-item" href="?c=a">Academic Background</a>
-										<a class="dropdown-item" href="?c=e"> Areas of Expertise</a>
-										<a class="dropdown-item" href="?c=s">Research Specialization/Subject Area</a>
-									</div>
+								<div class="text-right col-lg-6 col-md-6 col-sm-12 pb-2 " style="position:relative;">
+								<button class="print-btn btn-primary btn"  onclick="printTable()">
+									<i class="bi bi-printer"></i> 
+								</button>
+							</div>
+							<style>
+									/* CSS to hide the 3rd column (Header 3 and its data cells) when printing */
+									@media print {
+										.no-print { 
+											display: none; 
+										}
+									}
+								</style>
+								<script>
+									function printTable() {
+										// Create an iframe for printing
+										var printFrame = document.createElement('iframe');
+										printFrame.style.position = 'absolute';
+										printFrame.style.width = '0';
+										printFrame.style.height = '0';
+										printFrame.style.border = 'none';
+
+										document.body.appendChild(printFrame);
+
+										var printDoc = printFrame.contentWindow || printFrame.contentDocument.document || printFrame.contentDocument;
+										printDoc.document.open();
+										printDoc.document.write(`
+											<html>
+												<head>
+													<title>Print Table</title>
+													<style>
+														body {
+															font-family: Arial, sans-serif;
+															margin: 20px;
+															padding: 0;
+															background-color: #f4f4f4;
+														}
+														h1 {
+															text-align: center;
+															color: #870000;
+															font-size: 24px;
+															margin-bottom: 20px;
+														}
+														table {
+															width: 100%;
+															border-collapse: collapse;
+															margin-bottom: 20px;
+														}
+														th, td {
+															border: 1px solid #333;
+															padding: 10px;
+															text-align: left;
+														}
+														th {
+															background-color: #a60212;
+															color: white;
+														}
+														td {
+															background-color: #f5f5f5;
+														}
+														/* Hide the 3rd column when printing */
+														@media print {
+															.no-print { display: none; }
+														}
+													</style>
+												</head>
+												<body>
+													<h1>Report Title</h1> <!-- Add your heading title here -->
+													${document.getElementById('reportgrid').outerHTML}
+												</body>
+											</html>
+										`);
+										printDoc.document.close();
+										printFrame.contentWindow.focus();
+										printFrame.contentWindow.print();
+
+										// Remove the iframe after printing
+										document.body.removeChild(printFrame);
+									}
+								</script>	
+																
+
+
 								</div>
-							</div>
 
-					
-									
+									<table class="data-table table stripe hover nowrap  " id="reportgrid">
+							
+										<thead>
+											<tr>
+												<th>ID</th>
+												<th>Faculty UID</th>
+												<th>Faculty Name</th>
+												<th >Title of Research</th>
+												<th>Link</th>
+												<th>Year Published</th>
+												<th class="no-sort no-print">Action</th>		
+											</tr>
+										</thead>
+										<tbody>
+										<?php
+											require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 
-								<!--	<div class="pd-20 col-6 d-flex justify-content-end">
-									
-										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-										Open Form
-										</button>
-									</div> -->
-								</div>
-	
-								<table class="data-table table stripe hover nowrap  " id="reportgrid">
-								
-								<thead>
-									<tr>
-									<th class="table-plus">Faculty Name</th>
-									<th >Title of Research</th>
-										<th>Title of Journal Publication</th>
-										<th>Year Published</th>
-										<th class="no-sort">Action</th>		
-									</tr>
-								</thead>
-								<tbody>
-								<tr>
-								<td>Dela Cruz, Jeremy</td>
-						<td>Title of Research 1</td>
-						<td>Journal Title 1</td>
-						<td>2024</td>
-						<td>
-							<div class="table-actions">
-								<a href="#" data-color="#265ed7"
-									><i class="icon-copy dw dw-edit2"></i
-								></a>
-								<a href="#" data-color="#e95959"
-									><i class="icon-copy dw dw-delete-3"></i
-								></a>
-							</div>
-						</td>
+											class FacultyPublications {
+												private $conn;
 
-					</tr>
-					<tr>
-					<td>Newton, Isaac</td>
-						<td>Title of Research 3</td>
-						<td>Journal Title 3</td>
-						<td>2024</td>
-						<td>
-							<div class="table-actions">
-								<a href="#" data-color="#265ed7"
-									><i class="icon-copy dw dw-edit2"></i
-								></a>
-								<a href="#" data-color="#e95959"
-									><i class="icon-copy dw dw-delete-3"></i
-								></a>
-							</div>
-						</td>
+												public function __construct($dbConnection) {
+													$this->conn = $dbConnection;
+												}
 
-					</tr>
+												public function fetchPublications() {
+													try {
+														// SQL JOIN to fetch faculty name along with the publications
+														$stmt = $this->conn->prepare("
+															SELECT j.*, u.faculty_first_name, u.faculty_middle_name, u.faculty_last_name
+															FROM faculty_publications_journalarticles AS j
+															JOIN faculty_users AS u ON j.faculty_uid = u.faculty_uid
+														");
+														$stmt->execute();
+														return $stmt->fetchAll(PDO::FETCH_ASSOC);
+													} catch (PDOException $e) {
+														// Handle any errors during the fetch
+														echo "Error: " . $e->getMessage();
+														return [];
+													}
+												}
 
-					
-									
-									
-								</tbody>
-							</table>
+												public function displayPublications() {
+													$results = $this->fetchPublications();
+													
+													if ($results) {
+														foreach ($results as $row) {
+															echo '
+															<tr>
+																<td>' . htmlspecialchars($row["id"], ENT_QUOTES, 'UTF-8') . '</td>
+																<td>' . htmlspecialchars($row["faculty_uid"], ENT_QUOTES, 'UTF-8') . '</td>
+																<td>' . htmlspecialchars($row["faculty_first_name"] . " " . $row['faculty_middle_name'] ." ".$row['faculty_last_name'], ENT_QUOTES, 'UTF-8') . '</td>
+																<td>' . htmlspecialchars($row["research_title"], ENT_QUOTES, 'UTF-8') . '</td>
+																<td>
+																	<a target="_blank" rel="noopener noreferrer" href="' . htmlspecialchars($row["journal_publication_link"], ENT_QUOTES, 'UTF-8') . '">Link</a>
+																</td>
+																<td>' . htmlspecialchars($row["year_published"], ENT_QUOTES, 'UTF-8') . '</td>
+																<td class="no-print">
+																	<div class="table-actions">
+																		<a data-toggle="modal" data-target="#editModal" href="#" 
+																		data-id="' . htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8') . '" 
+																		data-title="' . htmlspecialchars($row['research_title'], ENT_QUOTES, 'UTF-8') . '" 
+																		data-url="' . htmlspecialchars($row['journal_publication_link'], ENT_QUOTES, 'UTF-8') . '" 
+																		data-year="' . htmlspecialchars($row['year_published'], ENT_QUOTES, 'UTF-8') . '"
+																		class="edit-btn">
+																		<i class="icon-copy dw dw-edit2"></i>
+																		</a>
+																		<a href="#" data-id="' . $row['id'] . '" class="delete-btn" data-color="#e95959">
+																			<i class="icon-copy dw dw-delete-3"></i>
+																		</a>
+																	</div>
+																</td>
+															</tr>';
+														}
+													} else {
+														// No results found for the current faculty_uid
+														echo '<tr><td colspan="6">No publications found.</td></tr>';
+													}
+												}
+											}
+
+											// Usage example
+											$publications = new FacultyPublications($conn); // Create an instance of FacultyPublications
+											$publications->displayPublications(); // Display the publications
+											?>
+											
+										</tbody>
+									</table>
 
 								<div class="pb-20 d-none">
 									<?php 

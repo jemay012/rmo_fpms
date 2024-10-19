@@ -7,32 +7,28 @@ $faculty_uid = $_SESSION['faculty_uid'];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
  $hiddenId = filter_input(INPUT_POST, 'hiddenId', FILTER_SANITIZE_NUMBER_INT);
- $partnerAgency = htmlspecialchars(trim($_POST['editpartneragency_name']));
- $natureOfLinkage = htmlspecialchars(trim($_POST['editresearch_natureoflinkages']));
- $scope = htmlspecialchars(trim($_POST['editscope']));
- $fromYear = filter_var(trim($_POST['edityearPublished']), FILTER_SANITIZE_NUMBER_INT);
- $toYear = filter_var(trim($_POST['edityearPublished2']), FILTER_SANITIZE_NUMBER_INT);
+ $editresearch_output_title = htmlspecialchars(trim($_POST['editresearch_output_title']));
+ $editintellectualProperty_type = htmlspecialchars(trim($_POST['editintellectualProperty_type']));
+ $year = filter_input(INPUT_POST, 'editissuance_year', FILTER_SANITIZE_NUMBER_INT);
+
+
 
   // Basic validation (server-side)
-  if (!empty($hiddenId) && !empty($partnerAgency) &&  !empty($natureOfLinkage) && !empty($scope)&& !empty($fromYear) && !empty($toYear)) {
+  if (!empty($hiddenId) && !empty($editresearch_output_title) &&  !empty($editintellectualProperty_type) && !empty($year)) {
       // Prepare an update statement
-      $sql = "UPDATE faculty_researchgrants
-              SET partneragency_name = :partnerAgency,
-               research_natureoflinkages = :natureOfLinkage,
-                research_scope = :scope,
-                 research_duration_start = :fromYear,
-                  research_duration_end = :toYear 
+      $sql = "UPDATE faculty_intellectualproperty
+              SET research_output_title = :editresearch_output_title,
+               intellectualProperty_type = :intellectualProperty_type,
+                issuance_year = :issuance_year
               WHERE id = :hiddenId AND faculty_uid =:faculty_uid";
 
       $stmt = $conn->prepare($sql);
 
       // Bind the values safely
       $stmt->bindParam(':hiddenId', $hiddenId, PDO::PARAM_INT);
-      $stmt->bindParam(':partnerAgency', $partnerAgency, PDO::PARAM_STR);
-      $stmt->bindParam(':natureOfLinkage', $natureOfLinkage, PDO::PARAM_STR);
-      $stmt->bindParam(':scope', $scope, PDO::PARAM_STR);
-      $stmt->bindParam(':fromYear', $fromYear, PDO::PARAM_INT);
-      $stmt->bindParam(':toYear', $toYear, PDO::PARAM_INT);
+      $stmt->bindParam(':editresearch_output_title', $editresearch_output_title, PDO::PARAM_STR);
+      $stmt->bindParam(':intellectualProperty_type', $editintellectualProperty_type, PDO::PARAM_STR);
+      $stmt->bindParam(':issuance_year', $year, PDO::PARAM_STR);
       $stmt->bindParam(':faculty_uid', $faculty_uid, PDO::PARAM_STR); 
 
       // Execute the query
@@ -44,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 title: "Updated",
              //   text: "Please contact your administrator",
             }).then(function() {
-                window.location.replace("../../research_grants.php");
+                window.location.replace("../../intellectual_property.php");
             });
         </script>
         <?php
@@ -56,7 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 title: "Error...",
                 text: "Please contact your administrator",
             }).then(function() {
-                window.location.replace("../../research_grants.php");
+                window.location.replace("../../intellectual_property.php");
             });
         </script>
         <?php
@@ -69,7 +65,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 title: "Error...",
                 text: "Please contact your administrator",
             }).then(function() {
-                window.location.replace("../../research_grants.php");
+                window.location.replace("../../intellectual_property.php");
             });
         </script>
         <?php

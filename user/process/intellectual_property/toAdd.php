@@ -17,7 +17,7 @@ $issuance_year = htmlspecialchars(trim($_POST['issuance_year']));
 
 
  echo "Form successfully submitted!";
-    $sql = "INSERT INTO faculty_intellectualProperty (faculty_uid, research_output_title, intellectualProperty_type, issuance_yea) 
+    $sql = "INSERT INTO faculty_intellectualProperty (faculty_uid, research_output_title, intellectualProperty_type, issuance_year) 
     VALUES (?, ?, ?, ?)";
 
     $stmt = $conn->prepare($sql);

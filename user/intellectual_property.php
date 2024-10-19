@@ -69,29 +69,7 @@ session_start();
 			src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973766580778258"
 			crossorigin="anonymous"
 		></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
 
-			gtag("config", "G-GBZ3SGGX85");
-		</script>
-		<!-- Google Tag Manager -->
-		<script>
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != "dataLayer" ? "&l=" + l : "";
-				j.async = true;
-				j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, "script", "dataLayer", "GTM-NXZMQSS");
-		</script>
-		<!-- End Google Tag Manager -->
 	</head>
 	<body>
 		<div class="pre-loader">
@@ -154,20 +132,16 @@ session_start();
 											<?php 
 											require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 											try {
-											// Create a PDO instance (connect to the database)
-											// Prepare a SQL query to fetch rows based on logged-in faculty_uid
 								
 											$stmt = $conn->prepare("SELECT * FROM faculty_intellectualproperty WHERE faculty_uid = :faculty_uid");
-											// Bind the logged-in faculty UID to the SQL query
+
 											$stmt->bindParam(':faculty_uid', $_SESSION['faculty_uid']);
-											// Execute the query
+
 											$stmt->execute();
-											// Fetch all the results as an associative array
+
 											$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
-			
-											// Check if any results were returned
+
 											if ($results) {
-											// Loop through and display each row in the table
 											foreach ($results as $row) {
 												echo '
 												<tr>
@@ -202,28 +176,8 @@ session_start();
 											echo "Error: " . $e->getMessage();
 											}
 											?>					
-									
-
-
-										<tr>
-								<td>Title of Research Output/Product/Creative work 1</td>
-								<td>Utility Model</td>
-								<td>2023</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-							</tr>	
 										</tbody>
 									</table>
-
-
 								</div>
 							</div>
 							<!-- Export Datatable End -->
@@ -308,7 +262,7 @@ Faculty Profile Management System 2024
             </div>
             <div class="modal-body">
                 <!-- Form starts here -->
-                <form id="edit" action="process/intellect_property/update.php" method="POST">
+                <form id="edit" action="process/intellectual_property/update.php" method="POST">
                     <input type="hidden" id="hiddenId" name="hiddenId" value="">
 					<div class="mb-3">
 					<label for="editresearch_output_title" class="form-label">Title of Research Output/Product/Creative work</label>
@@ -318,7 +272,7 @@ Faculty Profile Management System 2024
 			<label for="editintellectualProperty_type" class="form-label">Type of Journal Publication</label>
 			<select class="form-control" id="editintellectualProperty_type" name="editintellectualProperty_type" required>
 				<option value="" disabled selected>Select Type of Intellectual Property</option>
-				<option value=">Patent (Invention)">Patent (Invention)</option>
+				<option value="Patent (Invention)">Patent (Invention)</option>
 				<option value="Utility Model">Utility Model</option>
 				<option value="Industrial Design">Industrial Design</option>
 				<option value="Copyright">Copyright</option>

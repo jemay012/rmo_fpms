@@ -119,42 +119,6 @@ session_start();
 		<div class="main-container">
 			<div class="pd-ltr-20 xs-pd-20-10">
 				<div class="min-height-200px">
-					<div class="page-header d-none">
-						<div class="row">
-							<div class="col-md-6 col-sm-12">
-								<div class="title">
-									<h4>DataTable</h4>
-								</div>
-								<nav aria-label="breadcrumb" role="navigation">
-									<ol class="breadcrumb">
-										<li class="breadcrumb-item">
-											<a href="profile.html">Home</a>
-										</li>
-										<li class="breadcrumb-item active" aria-current="page">
-											DataTable
-										</li>
-									</ol>
-								</nav>
-							</div>
-							<div class="col-md-6 col-sm-12 text-right">
-								<div class="dropdown">
-									<a
-										class="btn btn-primary dropdown-toggle"
-										href="#"
-										role="button"
-										data-toggle="dropdown"
-									>
-										January 2018
-									</a>
-									<div class="dropdown-menu dropdown-menu-right">
-										<a class="dropdown-item" href="#">Export List</a>
-										<a class="dropdown-item" href="#">Policies</a>
-										<a class="dropdown-item" href="#">View Assets</a>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
 							<!--  Datatable start -->
 							<div class="card-box mb-30 p-3">
 								<div class="row">
@@ -164,14 +128,11 @@ session_start();
 									</div>
 									<div class="pd-20 col-6 d-flex justify-content-end">
 										<!-- Button trigger modal -->
-										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+										<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addModal">
 										Add 
 										</button>
 									</div>
 								</div>
-	
-					
-
 
 								<div class="pb-20">
 									<table
@@ -180,7 +141,7 @@ session_start();
 								
 										<thead>
 										<tr>
-												<th class="table-plus datatable-nosort">Title of Award</th>
+												<th class="table-plus datatable-nosort">Title of Award/Recognition</th>
 												<th>Type of Award/Recognition</th>
 												<th>Organizer/Conferring Body</th>
 												<th>Year Received</th>
@@ -188,45 +149,57 @@ session_start();
 											</tr>
 										</thead>
 										<tbody>
-										<tr>
-								<td>Award 1</td>
-								<td>National</td>
-								<td>Organizer 1</td>
-								<td>2022</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-		
-							</tr>
-										<tr>
-								<td>Award 2</td>
-								<td>International</td>
-								<td>Organizer 2</td>
-								<td>2021</td>
-								<td>
-									<div class="table-actions">
-										<a href="#" data-color="#265ed7"
-											><i class="icon-copy dw dw-edit2"></i
-										></a>
-										<a href="#" data-color="#e95959"
-											><i class="icon-copy dw dw-delete-3"></i
-										></a>
-									</div>
-								</td>
-		
-							</tr>
-						
 
-	
-											
-										</tbody>
+										<?php 
+											require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+											try {
+								
+											$stmt = $conn->prepare("SELECT * FROM faculty_awardsrecognitions WHERE faculty_uid = :faculty_uid");
+
+											$stmt->bindParam(':faculty_uid', $_SESSION['faculty_uid']);
+
+											$stmt->execute();
+
+											$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+											if ($results) {
+											foreach ($results as $row) {
+												echo '
+												<tr>
+													<td>'.htmlspecialchars($row["award_title"], ENT_QUOTES, 'UTF-8').'</td>
+													<td>'.htmlspecialchars($row["award_type"], ENT_QUOTES, 'UTF-8').'</td>
+													<td>'.htmlspecialchars($row["organizerConferringBody"], ENT_QUOTES, 'UTF-8').'</td>
+																						<td>'.htmlspecialchars($row["year_received"], ENT_QUOTES, 'UTF-8').'</td>	
+													<td>
+													
+														<div class="table-actions">
+															<!-- Edit Button -->
+															<a data-toggle="modal" data-target="#editModal" href="#" 
+															   data-id="'.htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8').'" 
+															   data-award_title="'.htmlspecialchars($row["award_title"], ENT_QUOTES, 'UTF-8').'" 
+															   data-award_type="'.htmlspecialchars($row['award_type'], ENT_QUOTES, 'UTF-8').'"
+															   data-organizer="'.htmlspecialchars($row["organizerConferringBody"], ENT_QUOTES, 'UTF-8').'"
+															   															   data-year_received="'.htmlspecialchars($row["year_received"], ENT_QUOTES, 'UTF-8').'"
+															   class="edit-btn">
+															   <i class="icon-copy dw dw-edit2"></i>
+															</a>
+															<a href="#" data-id="'.$row['id'].'" class="delete-btn" data-color="#e95959">
+																<i class="icon-copy dw dw-delete-3"></i>
+															</a>
+														</div>
+													</td>
+												</tr>';
+											}
+											} else {
+											// No results found for the current faculty_uid
+			
+											}
+											} catch (PDOException $e) {
+											// Display error message if something goes wrong
+											echo "Error: " . $e->getMessage();
+											}
+											?>				
+									</tbody>
 									</table>
 
 
@@ -257,7 +230,7 @@ Faculty Profile Management System 2024
         }
     </style>
 	<!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
@@ -268,7 +241,7 @@ Faculty Profile Management System 2024
       </div>
       <div class="modal-body">
         <!-- Form starts here -->
-		<form>
+		<form id="addForm" action="process/awardsrecognitions/toAdd.php" method="POST">
                         <div class="form-group">
                             <label for="titleOfAward">Title of Award</label>
                             <input type="text" class="form-control" id="titleOfAward" name="titleOfAward" placeholder="Enter title of award" required>
@@ -307,12 +280,91 @@ Faculty Profile Management System 2024
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-        <button type="submit" class="btn btn-primary" form="researchForm">Submit</button>
+        <button type="submit" class="btn btn-primary" form="addForm">Submit</button>
       </div>
     </div>
   </div>
 </div>
 <!-- end modal -->
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Edit Award</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" action="process/awardsrecognitions/update.php" method="POST">
+                    <input type="hidden" name="hiddenId" id="hiddenId">
+                    <div class="form-group">
+                        <label for="editTitleOfAward">Title of Award</label>
+                        <input type="text" class="form-control" id="editTitleOfAward" name="editTitleOfAward" placeholder="Enter title of award" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Type (check one)</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="editAwardType" id="editLocalRegional" value="localRegional">
+                            <label class="form-check-label" for="editLocalRegional">
+                                Local/Regional
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="editAwardType" id="editNational" value="national">
+                            <label class="form-check-label" for="editNational">
+                                National
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="editAwardType" id="editInternational" value="international">
+                            <label class="form-check-label" for="editInternational">
+                                International
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editOrganizer">Organizer/Conferring Body</label>
+                        <input type="text" class="form-control" id="editOrganizer" name="editOrganizer" placeholder="Enter organizer or conferring body" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editYearReceived">Year Received</label>
+                        <input type="number" class="form-control" id="editYearReceived" name="editYearReceived" placeholder="Enter year" min="1900" max="2099" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Award</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- delete modal-->
+
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmDeleteModalLabel">Confirm Delete</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete this record?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+        <a href="#" id="confirmDeleteBtn" class="btn btn-danger">Delete</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end modal -->
+
+
+
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 
 		</div>
@@ -346,6 +398,47 @@ Faculty Profile Management System 2024
 				style="display: none; visibility: hidden"
 			></iframe
 		></noscript>
-		<!-- End Google Tag Manager (noscript) -->
+		<script>
+$(document).ready(function() {
+    // Handle edit button click
+    $('.edit-btn').on('click', function() {
+        // Get data attributes from the clicked button
+        const id = $(this).data('id');
+        const title = $(this).data('award_title');
+        const type = $(this).data('award_type');
+        const organizer = $(this).data('organizer');
+        const year = $(this).data('year_received');
+
+        // Log values for debugging
+        console.log('ID:', id);
+        console.log('Title:', title);
+        console.log('Type:', type);
+        console.log('Organizer:', organizer);
+        console.log('Year:', year);
+
+        // Set the values in the modal
+        $('#hiddenId').val(id);
+        $('#editTitleOfAward').val(title);
+        $('input[name="editAwardType"][value="' + type + '"]').prop('checked', true);
+        $('#editOrganizer').val(organizer);
+        $('#editYearReceived').val(year);
+    });
+});
+$(document).ready(function() {
+    // Handle delete button click
+    $('.delete-btn').on('click', function(e) {
+        e.preventDefault();
+        var id = $(this).data('id');
+        var deleteUrl = 'process/awardsrecognitions/delete.php?id=' + id;
+        
+        // Show the confirmation modal
+        $('#confirmDeleteModal').modal('show');
+        
+        // Update the confirm delete button's URL
+        $('#confirmDeleteBtn').attr('href', deleteUrl);
+    });
+});
+</script>
+
 	</body>
 </html>
