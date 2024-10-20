@@ -306,13 +306,13 @@ Faculty Profile Management System 2024
 						<div class="form-group">
 							<label>Type of Creative Work (check one only)</label>
 							<div class="form-check">
-								<input class="form-check-input" type="checkbox" name="edittypeOfCreativeWork" id="editvisualArts" value="	Visual Arts" onclick="checkOnlyOne(this)">
+								<input class="form-check-input" type="checkbox" name="edittypeOfCreativeWork" id="editvisualArts" value="Visual Arts" onclick="checkOnlyOne(this)">
 								<label class="form-check-label" for="editvisualArts">
 									Visual Arts (painting, drawing, and sculpture)
 								</label>
 							</div>
 							<div class="form-check">
-								<input class="form-check-input" type="checkbox" name="edittypeOfCreativeWork" id="editperformingArts" value="editPerforming Arts" onclick="checkOnlyOne(this)">
+								<input class="form-check-input" type="checkbox" name="edittypeOfCreativeWork" id="editperformingArts" value="Performing Arts" onclick="checkOnlyOne(this)">
 								<label class="form-check-label" for="editperformingArts">
 									Performing Arts (theater/drama, dance, and music)
 								</label>

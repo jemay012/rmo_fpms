@@ -33,6 +33,8 @@
 								<li><a href="adm_table_publications_bookchapters.php">Book Chapters</a></li>
 								<li><a href="adm_table_intellectualProperty.php">List of Intellectual Properties</a></li>
 								<li><a href="adm_table_creativeWorks.php">List of Creative Works</a></li>
+								<li><a href="adm_table_professionalactivities.php">List of Professional Activities</a></li>
+								<li><a href="adm_table_awardsrecognitions.php">List of Awards & Recognitions</a></li>
 							</ul>
 						</li>
 						<li class="dropdown">

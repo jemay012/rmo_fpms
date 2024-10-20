@@ -234,7 +234,7 @@ Faculty Profile Management System 2024
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Research Information</h5>
+        <h5 class="modal-title" id="exampleModalLabel">Add</h5>
 		<button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -243,7 +243,7 @@ Faculty Profile Management System 2024
         <!-- Form starts here -->
 		<form id="addForm" action="process/awardsrecognitions/toAdd.php" method="POST">
                         <div class="form-group">
-                            <label for="titleOfAward">Title of Award</label>
+                            <label for="titleOfAward">Title of Award/Recognition</label>
                             <input type="text" class="form-control" id="titleOfAward" name="titleOfAward" placeholder="Enter title of award" required>
                         </div>
                         <div class="form-group">

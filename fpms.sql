@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 17, 2024 at 05:08 PM
+-- Generation Time: Oct 20, 2024 at 11:50 AM
 -- Server version: 10.4.24-MariaDB
 -- PHP Version: 7.4.24
 
@@ -191,7 +191,9 @@ CREATE TABLE `faculty_academicbackground_doctorate` (
 
 INSERT INTO `faculty_academicbackground_doctorate` (`id`, `faculty_uid`, `title_of_degree_course`, `university_name`) VALUES
 (4, 'user_cfae458f', 'Doctor of Business Administration (DBA)', 'Bulacan State University'),
-(5, 'user_cfae458f', 'Doctor of Philosophy', 'Bulacan State University');
+(5, 'user_cfae458f', 'Doctor of Philosophy', 'Bulacan State University'),
+(6, 'user_153866c8', 'Doctor of Education (Ed.D.) in Education and Language', 'Bulacan State University'),
+(7, 'user_153866c8', 'Doctor of Philosophy', 'Bulacan State University');
 
 -- --------------------------------------------------------
 
@@ -205,6 +207,14 @@ CREATE TABLE `faculty_academicbackground_masters` (
   `title_of_degree_course` varchar(100) NOT NULL,
   `university_name` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `faculty_academicbackground_masters`
+--
+
+INSERT INTO `faculty_academicbackground_masters` (`id`, `faculty_uid`, `title_of_degree_course`, `university_name`) VALUES
+(6, 'user_153866c8', 'Masters of Education (Ed.D.) in Education and Language', 'Bulacan State University'),
+(7, 'user_153866c8', 'Masters of Philosophy', 'Bulacan State University');
 
 -- --------------------------------------------------------
 
@@ -225,10 +235,10 @@ CREATE TABLE `faculty_academicbackground_otherstudies` (
 
 INSERT INTO `faculty_academicbackground_otherstudies` (`other_studies_id`, `faculty_uid`, `title_of_degree_course`, `university_name`) VALUES
 (4, 'user_6e5d2232', 'Masters of Education (Ed.D.) in Education and Lang', 'Bulacan State University'),
-(8, 'user_6e5d2232', 'Masters of Education (Ed.D.) in Education and Lang', 'wew'),
 (13, 'user_cfae458f', 'Masters of Education (Ed.D.) in Education and Language', 'Bulacan State University'),
 (16, 'user_cfae458f', 'Masters of Education in Education and Language', 'Bulacan State University'),
-(17, 'user_cfae458f', 'Masters of Education and Language', 'Bulacan State University');
+(17, 'user_cfae458f', 'Masters of Education and Language', 'Bulacan State University'),
+(18, 'user_153866c8', 'Doctor of Engineering', 'Bulacan State University');
 
 -- --------------------------------------------------------
 
@@ -242,8 +252,17 @@ CREATE TABLE `faculty_awardsrecognitions` (
   `award_title` varchar(150) NOT NULL,
   `award_type` varchar(20) NOT NULL,
   `organizerConferringBody` varchar(20) NOT NULL,
-  `year_received` int(4) NOT NULL
+  `year_received` int(4) NOT NULL,
+  `date_added` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `faculty_awardsrecognitions`
+--
+
+INSERT INTO `faculty_awardsrecognitions` (`id`, `faculty_uid`, `award_title`, `award_type`, `organizerConferringBody`, `year_received`, `date_added`) VALUES
+(2, 'user_153866c8', 'Community Service Award', 'international', 'Global Outreach', 2001, '2024-10-20 03:47:08'),
+(3, 'user_153866c8', 'Best Presentation', 'international', 'Research Conference', 2023, '2024-10-20 03:47:34');
 
 -- --------------------------------------------------------
 
@@ -256,8 +275,40 @@ CREATE TABLE `faculty_creativeworks` (
   `faculty_uid` varchar(50) NOT NULL,
   `creativeWork_title` varchar(255) NOT NULL,
   `creativeWork_type` varchar(50) NOT NULL,
-  `year_completed` int(4) NOT NULL
+  `year_completed` int(4) NOT NULL,
+  `date_added` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `faculty_creativeworks`
+--
+
+INSERT INTO `faculty_creativeworks` (`id`, `faculty_uid`, `creativeWork_title`, `creativeWork_type`, `year_completed`, `date_added`) VALUES
+(5, 'user_153866c8', 'Performing Play', 'Performing Arts', 1999, '2024-10-19 18:07:49'),
+(6, 'user_153866c8', 'Digital Output', 'Digital and Media Arts', 1999, '2024-10-20 03:40:58');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `faculty_intellectualproperty`
+--
+
+CREATE TABLE `faculty_intellectualproperty` (
+  `id` int(10) NOT NULL,
+  `faculty_uid` varchar(50) NOT NULL,
+  `research_output_title` varchar(150) NOT NULL,
+  `intellectualProperty_type` varchar(50) NOT NULL,
+  `issuance_year` int(4) NOT NULL,
+  `date_added` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `faculty_intellectualproperty`
+--
+
+INSERT INTO `faculty_intellectualproperty` (`id`, `faculty_uid`, `research_output_title`, `intellectualProperty_type`, `issuance_year`, `date_added`) VALUES
+(1, 'user_153866c8', 'Ferrari', 'Utility Model', 2024, '2024-10-19 05:01:17'),
+(2, 'user_153866c8', 'Coca-Cola', 'Utility Model', 2024, '2024-10-19 05:01:30');
 
 -- --------------------------------------------------------
 
@@ -279,7 +330,49 @@ CREATE TABLE `faculty_licensecertification` (
 INSERT INTO `faculty_licensecertification` (`id`, `faculty_uid`, `certificationLicense`, `type`) VALUES
 (1, 'user_cfae458f', 'Certified Teacher', 'License'),
 (2, 'user_cfae458f', 'Licensed Professional Engineer', 'License'),
-(4, 'user_153866c8', 'testtest certification', 'Certification');
+(4, 'user_153866c8', 'Nurse', 'License');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `faculty_professionalactivities_advisoryroles`
+--
+
+CREATE TABLE `faculty_professionalactivities_advisoryroles` (
+  `id` int(50) NOT NULL,
+  `faculty_uid` varchar(50) NOT NULL,
+  `nameofpartner` varchar(50) NOT NULL,
+  `date_added` int(11) NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `faculty_professionalactivities_advisoryroles`
+--
+
+INSERT INTO `faculty_professionalactivities_advisoryroles` (`id`, `faculty_uid`, `nameofpartner`, `date_added`) VALUES
+(5, 'user_153866c8', 'IT Consulting', 0);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `faculty_professionalactivities_publicationroles`
+--
+
+CREATE TABLE `faculty_professionalactivities_publicationroles` (
+  `id` int(50) NOT NULL,
+  `faculty_uid` varchar(50) NOT NULL,
+  `journalPublications_title` varchar(100) NOT NULL,
+  `journalPublications_type` varchar(50) NOT NULL,
+  `journalPublications_role` varchar(255) NOT NULL,
+  `date_added` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `faculty_professionalactivities_publicationroles`
+--
+
+INSERT INTO `faculty_professionalactivities_publicationroles` (`id`, `faculty_uid`, `journalPublications_title`, `journalPublications_type`, `journalPublications_role`, `date_added`) VALUES
+(5, 'user_153866c8', 'yyy', 'Local/Regional', 'Editor-in-Chief, Editorial Board Member, Associate Editor, Reviewer', '2024-10-19 18:23:22');
 
 -- --------------------------------------------------------
 
@@ -292,15 +385,16 @@ CREATE TABLE `faculty_publications_book` (
   `faculty_uid` varchar(50) NOT NULL,
   `book_title` varchar(150) NOT NULL,
   `year_published` int(4) NOT NULL,
-  `publisher_name` varchar(150) NOT NULL
+  `publisher_name` varchar(150) NOT NULL,
+  `date_added` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `faculty_publications_book`
 --
 
-INSERT INTO `faculty_publications_book` (`id`, `faculty_uid`, `book_title`, `year_published`, `publisher_name`) VALUES
-(1, 'user_153866c8', 'Book of life', 2020, 'Publication 123');
+INSERT INTO `faculty_publications_book` (`id`, `faculty_uid`, `book_title`, `year_published`, `publisher_name`, `date_added`) VALUES
+(1, 'user_153866c8', 'Book of life', 2020, 'Publication 123', '2024-10-19 12:27:01');
 
 -- --------------------------------------------------------
 
@@ -318,19 +412,12 @@ CREATE TABLE `faculty_publications_bookchapter` (
   `year_published` int(4) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- --------------------------------------------------------
-
 --
--- Table structure for table `faculty_publications_intellectualproperty`
+-- Dumping data for table `faculty_publications_bookchapter`
 --
 
-CREATE TABLE `faculty_publications_intellectualproperty` (
-  `id` int(10) NOT NULL,
-  `faculty_uid` varchar(50) NOT NULL,
-  `research_output_title` varchar(150) NOT NULL,
-  `intellectualProperty_type` varchar(50) NOT NULL,
-  `issuance_year` int(4) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT INTO `faculty_publications_bookchapter` (`id`, `faculty_uid`, `book_title`, `publisher_name`, `chapter_title`, `date_added`, `year_published`) VALUES
+(5, 'user_153866c8', 'Health Sample Book', 'Publisher ABC', 'Breathing Blue', '2024-10-20 03:22:18.384440', 2009);
 
 -- --------------------------------------------------------
 
@@ -354,7 +441,7 @@ CREATE TABLE `faculty_publications_journalarticles` (
 INSERT INTO `faculty_publications_journalarticles` (`id`, `faculty_uid`, `research_title`, `journal_publication_link`, `year_published`, `date_added`) VALUES
 (10, 'user_408d2859', 'qwe', 'https://www.bloomberg.com/quote/EEEG:SW', 1973, '2024-10-12 07:40:53.086851'),
 (12, 'user_cfae458f', 'Sample of Journal Publication', 'https://www.slideshare.net/slideshow/final-research-sample/6581613', 2021, '2024-10-12 07:40:53.086851'),
-(14, 'user_153866c8', 'test', 'https://docs.google.com/document/d/1Yg8TgVyb4GqGhgbgkcu0jRT3Zr7aabXFuGgGQJypZfw/edit?pli=1', 2013, '2024-10-12 07:40:53.086851');
+(14, 'user_153866c8', 'Health Research Publication', 'https://docs.google.com/document/d/1Yg8TgVyb4GqGhgbgkcu0jRT3Zr7aabXFuGgGQJypZfw/edit?pli=1', 2013, '2024-10-12 07:40:53.086851');
 
 -- --------------------------------------------------------
 
@@ -377,7 +464,7 @@ CREATE TABLE `faculty_researchgrants` (
 --
 
 INSERT INTO `faculty_researchgrants` (`id`, `faculty_uid`, `partneragency_name`, `research_natureoflinkages`, `research_scope`, `research_duration_start`, `research_duration_end`) VALUES
-(3, 'user_153866c8', 'test2', 'test2', 'Externally-funded project', 2008, 2022);
+(4, 'user_153866c8', 'test', 'National', 'Commissioned project', 2011, 2012);
 
 -- --------------------------------------------------------
 
@@ -400,7 +487,8 @@ INSERT INTO `faculty_research_division` (`id`, `faculty_uid`, `division`, `sub_c
 (12, 'user_cfae458f', 'Division VI', 'Digital Technology'),
 (13, 'user_408d2859', 'Division I', 'Heritage'),
 (14, 'user_408d2859', 'Division III', 'Humanities'),
-(15, 'user_153866c8', 'Division I', 'Culture');
+(16, 'user_153866c8', 'Division III', 'Social Science'),
+(17, 'user_153866c8', 'Division IV', 'Health Science and Wellness');
 
 -- --------------------------------------------------------
 
@@ -427,9 +515,10 @@ INSERT INTO `faculty_research_specialization` (`id`, `faculty_uid`, `division`, 
 (14, 'user_cfae458f', 'Agricultural and Biological Sciences', 'Forestry'),
 (15, 'user_cfae458f', 'Agricultural and Biological Sciences', 'General Agricultural and Biological Sciences'),
 (16, 'user_cfae458f', 'Business, Management, and Accounting\r\n', 'Business Administration'),
-(17, 'user_153866c8', 'Architecture, Engineering and Technology', 'Industrial Technology'),
-(18, 'user_153866c8', 'Arts and Humanities', 'Religious Studies'),
-(19, 'user_153866c8', 'Biochemistry and Molecular Biology', 'Biotechnology');
+(20, 'user_153866c8', 'Health Sciences', 'Health Informatics'),
+(21, 'user_153866c8', 'Health Sciences', 'Health Policies'),
+(22, 'user_153866c8', 'Health Sciences', 'Medicine'),
+(23, 'user_153866c8', 'Health Sciences', 'Nursing');
 
 -- --------------------------------------------------------
 
@@ -516,11 +605,32 @@ ALTER TABLE `faculty_creativeworks`
   ADD KEY `faculty_uid_fk` (`faculty_uid`);
 
 --
+-- Indexes for table `faculty_intellectualproperty`
+--
+ALTER TABLE `faculty_intellectualproperty`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `faculty_uid_fk` (`faculty_uid`);
+
+--
 -- Indexes for table `faculty_licensecertification`
 --
 ALTER TABLE `faculty_licensecertification`
   ADD PRIMARY KEY (`id`),
   ADD KEY `faculty_fkid` (`faculty_uid`);
+
+--
+-- Indexes for table `faculty_professionalactivities_advisoryroles`
+--
+ALTER TABLE `faculty_professionalactivities_advisoryroles`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `facuilty_uid_fk` (`faculty_uid`);
+
+--
+-- Indexes for table `faculty_professionalactivities_publicationroles`
+--
+ALTER TABLE `faculty_professionalactivities_publicationroles`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `facuilty_uid_fk` (`faculty_uid`);
 
 --
 -- Indexes for table `faculty_publications_book`
@@ -535,13 +645,6 @@ ALTER TABLE `faculty_publications_book`
 ALTER TABLE `faculty_publications_bookchapter`
   ADD PRIMARY KEY (`id`),
   ADD KEY `facuilty_uid_fk` (`faculty_uid`);
-
---
--- Indexes for table `faculty_publications_intellectualproperty`
---
-ALTER TABLE `faculty_publications_intellectualproperty`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `faculty_uid_fk` (`faculty_uid`);
 
 --
 -- Indexes for table `faculty_publications_journalarticles`
@@ -598,37 +701,55 @@ ALTER TABLE `category_research_specialization`
 -- AUTO_INCREMENT for table `faculty_academicbackground_doctorate`
 --
 ALTER TABLE `faculty_academicbackground_doctorate`
-  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `faculty_academicbackground_masters`
 --
 ALTER TABLE `faculty_academicbackground_masters`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `faculty_academicbackground_otherstudies`
 --
 ALTER TABLE `faculty_academicbackground_otherstudies`
-  MODIFY `other_studies_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `other_studies_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `faculty_awardsrecognitions`
 --
 ALTER TABLE `faculty_awardsrecognitions`
-  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `faculty_creativeworks`
 --
 ALTER TABLE `faculty_creativeworks`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `faculty_intellectualproperty`
+--
+ALTER TABLE `faculty_intellectualproperty`
+  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `faculty_licensecertification`
 --
 ALTER TABLE `faculty_licensecertification`
   MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `faculty_professionalactivities_advisoryroles`
+--
+ALTER TABLE `faculty_professionalactivities_advisoryroles`
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `faculty_professionalactivities_publicationroles`
+--
+ALTER TABLE `faculty_professionalactivities_publicationroles`
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `faculty_publications_book`
@@ -640,13 +761,7 @@ ALTER TABLE `faculty_publications_book`
 -- AUTO_INCREMENT for table `faculty_publications_bookchapter`
 --
 ALTER TABLE `faculty_publications_bookchapter`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT for table `faculty_publications_intellectualproperty`
---
-ALTER TABLE `faculty_publications_intellectualproperty`
-  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `faculty_publications_journalarticles`
@@ -658,19 +773,19 @@ ALTER TABLE `faculty_publications_journalarticles`
 -- AUTO_INCREMENT for table `faculty_researchgrants`
 --
 ALTER TABLE `faculty_researchgrants`
-  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `faculty_research_division`
 --
 ALTER TABLE `faculty_research_division`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `faculty_research_specialization`
 --
 ALTER TABLE `faculty_research_specialization`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `faculty_users`
@@ -695,16 +810,40 @@ ALTER TABLE `faculty_academicbackground_masters`
   ADD CONSTRAINT `faculty_academicbackground_masters_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
 
 --
+-- Constraints for table `faculty_awardsrecognitions`
+--
+ALTER TABLE `faculty_awardsrecognitions`
+  ADD CONSTRAINT `faculty_awardsrecognitions_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+
+--
 -- Constraints for table `faculty_creativeworks`
 --
 ALTER TABLE `faculty_creativeworks`
   ADD CONSTRAINT `faculty_creativeworks_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
 
 --
+-- Constraints for table `faculty_intellectualproperty`
+--
+ALTER TABLE `faculty_intellectualproperty`
+  ADD CONSTRAINT `faculty_intellectualproperty_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+
+--
 -- Constraints for table `faculty_licensecertification`
 --
 ALTER TABLE `faculty_licensecertification`
   ADD CONSTRAINT `faculty_licensecertification_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+
+--
+-- Constraints for table `faculty_professionalactivities_advisoryroles`
+--
+ALTER TABLE `faculty_professionalactivities_advisoryroles`
+  ADD CONSTRAINT `faculty_professionalactivities_advisoryroles_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+
+--
+-- Constraints for table `faculty_professionalactivities_publicationroles`
+--
+ALTER TABLE `faculty_professionalactivities_publicationroles`
+  ADD CONSTRAINT `faculty_professionalactivities_publicationroles_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
 
 --
 -- Constraints for table `faculty_publications_book`
@@ -717,12 +856,6 @@ ALTER TABLE `faculty_publications_book`
 --
 ALTER TABLE `faculty_publications_bookchapter`
   ADD CONSTRAINT `faculty_publications_bookchapter_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
-
---
--- Constraints for table `faculty_publications_intellectualproperty`
---
-ALTER TABLE `faculty_publications_intellectualproperty`
-  ADD CONSTRAINT `faculty_publications_intellectualproperty_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
 
 --
 -- Constraints for table `faculty_publications_journalarticles`

@@ -295,6 +295,179 @@ if (is_array($journalArticlesResult) && !empty($journalArticlesResult)) {
 // Set the value in the template processor
 $templateProcessor->setValue('journalArticles', $journalArticles);
 //-------------------------------------------------------------------------------------------------------------------------------------//
+//-------------------------------------------------------------------------------------------------------------------------------------//
+$bookchapterQuery = "SELECT book_title, chapter_title, year_published, publisher_name FROM faculty_publications_bookchapter WHERE faculty_uid = :faculty_uid";
+// Fetch all results using the fetchData function
+$bookchapterResult = fetchAll($conn, $bookchapterQuery, $faculty_uid, '------');
+
+// Initialize the doctorate degrees variable
+$bookchapter = '';
+$bookchapterList = []; // Initialize the list
+$htmlbookchapterList = []; // Initialize the list
+// Check if the result is an array and contains elements
+if (is_array($bookchapterResult) && !empty($bookchapterResult)) {
+
+    foreach ($bookchapterResult as $row) {
+        // Create a formatted string for each degree-university pair
+        $bookchapterList[] = htmlspecialchars($row['book_title']) . "\nChapter Title: " . htmlspecialchars($row['chapter_title']). "\nYear Published - " . htmlspecialchars($row['year_published']) . "\nPublisher Name - " . htmlspecialchars($row['publisher_name']);
+        $htmlbookchapterList[] = htmlspecialchars($row['book_title']) . "<br>Chapter Title:" . htmlspecialchars($row['chapter_title']). "<br>Year Published - " . htmlspecialchars($row['year_published']) . "<br>Publisher name: " . htmlspecialchars($row['publisher_name']);
+        
+        
+    }
+    
+    // Join the entries with new lines
+    $bookchapter = implode("\n\n", $bookchapterList);
+} else {
+    // Set a default message or leave it blank
+    $bookchapter = '-----'; // Or simply ''
+}
+
+// Set the value in the template processor
+$templateProcessor->setValue('bookchapter', $bookchapter);
+//-------------------------------------------------------------------------------------------------------------------------------------//
+
+$bookQuery = "SELECT book_title, year_published, publisher_name FROM faculty_publications_book WHERE faculty_uid = :faculty_uid";
+$bookResult = fetchAll($conn, $bookQuery, $faculty_uid, '------');
+
+$book = '';
+$bookList = []; 
+$htmlbookList = []; 
+
+if (is_array($bookResult) && !empty($bookResult)) {
+    foreach ($bookResult as $row) {
+        $bookList[] = htmlspecialchars($row['book_title']) . "\nYear Published - " . htmlspecialchars($row['year_published']) . "\nPublisher Name - " . htmlspecialchars($row['publisher_name']);
+        $htmlbookList[] = htmlspecialchars($row['book_title']). "<br>Year Published - " . htmlspecialchars($row['year_published']) . "<br>Publisher name: " . htmlspecialchars($row['publisher_name']);       
+    }
+    // Join the entries with new lines
+    $book = implode("\n\n", $bookList);
+} else {
+    $book = '-----'; 
+}
+$templateProcessor->setValue('book', $book);
+//-------------------------------------------------------------------------------------------------------------------------------------//
+$researchgrantsQuery = "SELECT partneragency_name, research_natureoflinkages, research_scope, research_duration_start, research_duration_end FROM faculty_researchgrants WHERE faculty_uid = :faculty_uid";
+$researchgrantsResult = fetchAll($conn, $researchgrantsQuery, $faculty_uid, '------');
+$researchgrants = '';
+$researchgrantsList = []; 
+$htmlresearchgrantsList = []; 
+
+if (is_array($researchgrantsResult) && !empty($researchgrantsResult)) {
+    foreach ($researchgrantsResult as $row) {
+        $researchgrantsList[] = htmlspecialchars($row['partneragency_name']) . "\nNature of Linkage - " . htmlspecialchars($row['research_scope']) . "\nScope - " . htmlspecialchars($row['research_natureoflinkages']) . "\nDuration:  " . htmlspecialchars($row['research_duration_start']). " to " . htmlspecialchars($row['research_duration_end']);
+        $htmlresearchgrantsList[] = htmlspecialchars($row['partneragency_name']) . "<br>Nature of Linkage - " . htmlspecialchars($row['research_scope']) . "<br>Scope - " . htmlspecialchars($row['research_natureoflinkages']) . "<br>Duration:  " . htmlspecialchars($row['research_duration_start']). " to " . htmlspecialchars($row['research_duration_end']);
+    }
+
+    // Join the entries with new lines
+    $researchgrants = implode("\n\n", $researchgrantsList);
+} else {
+    $researchgrants = '-----'; 
+}
+$templateProcessor->setValue('researchgrants', $researchgrants);
+
+//-------------------------------------------------------------------------------------------------------------------------------------//
+$intellectualpropertyQuery = "SELECT research_output_title, intellectualProperty_type, issuance_year FROM faculty_intellectualproperty WHERE faculty_uid = :faculty_uid";
+$intellectualpropertyResult = fetchAll($conn, $intellectualpropertyQuery, $faculty_uid, '------');
+$intellectualproperty = '';
+$intellectualpropertyList = []; 
+$htmlintellectualpropertyList = []; 
+
+if (is_array($intellectualpropertyResult) && !empty($intellectualpropertyResult)) {
+    foreach ($intellectualpropertyResult as $row) {
+        $intellectualpropertyList[] = htmlspecialchars($row['research_output_title']) . "\n" . htmlspecialchars($row['intellectualProperty_type']) . "\n" . htmlspecialchars($row['issuance_year']);
+        $htmlintellectualpropertyList[] = htmlspecialchars($row['research_output_title']) . "<br>" . htmlspecialchars($row['intellectualProperty_type']) . "<br>" . htmlspecialchars($row['issuance_year']);
+    }
+
+    // Join the entries with new lines
+    $intellectualproperty = implode("\n\n", $intellectualpropertyList);
+} else {
+    $intellectualproperty = '-----'; 
+}
+$templateProcessor->setValue('intellectualproperty', $intellectualproperty);
+//-------------------------------------------------------------------------------------------------------------------------------------//
+$creativeworksQuery = "SELECT creativeWork_title, creativeWork_type, year_completed FROM faculty_creativeworks WHERE faculty_uid = :faculty_uid";
+$creativeworksResult = fetchAll($conn, $creativeworksQuery, $faculty_uid, '------');
+$creativeworks = '';
+$creativeworksList = []; 
+$htmlcreativeworksList = []; 
+
+if (is_array($creativeworksResult) && !empty($creativeworksResult)) {
+    foreach ($creativeworksResult as $row) {
+        $creativeworksList[] = htmlspecialchars($row['creativeWork_title']) . "\n" . htmlspecialchars($row['creativeWork_type']) . "\n" . htmlspecialchars($row['year_completed']);
+        $htmlcreativeworksList[] = htmlspecialchars($row['creativeWork_title']) . "<br>" . htmlspecialchars($row['creativeWork_type']) . "<br>" . htmlspecialchars($row['year_completed']);
+    }
+
+    // Join the entries with new lines
+    $creativeworks = implode("\n\n", $creativeworksList);
+} else {
+    $creativeworks = '-----'; 
+}
+$templateProcessor->setValue('creativeworks', $creativeworks);
+//-------------------------------------------------------------------------------------------------------------------------------------//
+$advisoryrolesQuery = "SELECT nameofpartner FROM faculty_professionalactivities_advisoryroles WHERE faculty_uid = :faculty_uid";
+$advisoryrolesResult = fetchAll($conn, $advisoryrolesQuery, $faculty_uid, '------');
+$advisoryroles = '';
+$advisoryrolesList = []; 
+$htmladvisoryrolesList = []; 
+
+if (is_array($advisoryrolesResult) && !empty($advisoryrolesResult)) {
+    foreach ($advisoryrolesResult as $row) {
+        $advisoryrolesList[] = htmlspecialchars($row['nameofpartner']) ."\n";
+        $htmladvisoryrolesList[] = htmlspecialchars($row['nameofpartner']) . "<br>";
+    }
+
+    // Join the entries with new lines
+    $advisoryroles = implode("\n\n", $advisoryrolesList);
+} else {
+    $advisoryroles = '-----'; 
+}
+$templateProcessor->setValue('advisoryroles', $advisoryroles);
+
+//-------------------------------------------------------------------------------------------------------------------------------------//
+$publicationrolesQuery = "SELECT journalPublications_title, journalPublications_type, journalPublications_role FROM faculty_professionalactivities_publicationroles WHERE faculty_uid = :faculty_uid";
+$publicationrolesResult = fetchAll($conn, $publicationrolesQuery, $faculty_uid, '------');
+$publicationrolesList[]='';
+$htmlpublicationrolesList[]='';
+
+if (is_array($publicationrolesResult) && !empty($publicationrolesResult)) {
+    foreach ($publicationrolesResult as $row) {
+        // Split journalPublications_role by commas
+        $rolesArray = explode(',', $row['journalPublications_role']);
+        $formattedRoles = implode("/", array_map('trim', $rolesArray)); // For text
+        $htmlFormattedRoles = implode("/", array_map('trim', $rolesArray)); // For HTML
+
+        $publicationrolesList[] = htmlspecialchars($row['journalPublications_title']) . "\n" . htmlspecialchars($row['journalPublications_type']) . "\n" . htmlspecialchars($formattedRoles);
+        $htmlpublicationrolesList[] = htmlspecialchars($row['journalPublications_title']) . "<br>" . htmlspecialchars($row['journalPublications_type']) . "<br>" . htmlspecialchars($htmlFormattedRoles);
+    }
+
+    // Join the entries with new lines
+    $publicationroles = implode("\n\n", $publicationrolesList);
+} else {
+    $publicationroles = '-----'; 
+}
+$templateProcessor->setValue('publicationroles', $publicationroles);
+//-------------------------------------------------------------------------------------------------------------------------------------//
+//-------------------------------------------------------------------------------------------------------------------------------------//
+$awardsrecognitionsQuery = "SELECT award_title, award_type, organizerConferringBody, year_received FROM faculty_awardsrecognitions WHERE faculty_uid = :faculty_uid";
+$awardsrecognitionsResult = fetchAll($conn, $awardsrecognitionsQuery, $faculty_uid, '------');
+$awardsrecognitions = '';
+$awardsrecognitionsList = []; 
+$htmlawardsrecognitionsList = []; 
+
+if (is_array($awardsrecognitionsResult) && !empty($awardsrecognitionsResult)) {
+    foreach ($awardsrecognitionsResult as $row) {
+        $awardsrecognitionsList[] = htmlspecialchars($row['award_title']) ."\n" . htmlspecialchars($row['award_type']) . "\n". htmlspecialchars($row['organizerConferringBody']) . "\n". htmlspecialchars($row['year_received']);
+        $htmlawardsrecognitionsList[] =  htmlspecialchars($row['award_title']) ."<br>" . htmlspecialchars($row['award_type']) . "<br>". htmlspecialchars($row['organizerConferringBody']) . "<br>". htmlspecialchars($row['year_received']);
+    }
+
+    // Join the entries with new lines
+    $awardsrecognitions = implode("\n\n", $awardsrecognitionsList);
+} else {
+    $awardsrecognitions = '-----'; 
+}
+$templateProcessor->setValue('awardsrecognitions', $awardsrecognitions);
+
+//-------------------------------------------------------------------------------------------------------------------------------------//
+
 
 
 // Set faculty full name, or blank if not available
@@ -460,15 +633,83 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['download_docx'])) {
         <p><?php echo htmlspecialchars($list); ?></p>
     <?php endforeach; ?>
     
-<h2>Publications</h2>
-    <strong>Journal Articles: </strong><br>
+    <h2>Publications</h2>
+<strong>Journal Articles: </strong><br>
     <?php foreach ($htmljournalArticlesList as $list): ?>
         <p><?php echo $list; ?></p>
     <?php endforeach; ?>
+  
+    <br>
+
+    <strong>Book Chapters: </strong><br>
+    <?php foreach ($htmlbookchapterList as $list): ?>
+        <p><?php echo $list; ?></p>
+    <?php endforeach; ?>
     </div>
+    <br>
+
+<strong>Book </strong><br>
+<?php foreach ($htmlbookList as $list): ?>
+    <p><?php echo $list; ?></p>
+<?php endforeach; ?>
+
+<h2>Research Grants</h2>
+
+    <?php foreach ($htmlresearchgrantsList as $list): ?>
+        <p><?php echo $list; ?></p>
+    <?php endforeach;
+    ?>
+
+<h2>Intellectual Property</h2>
+
+<?php foreach ($htmlintellectualpropertyList as $list): ?>
+    <p><?php echo $list; ?></p>
+<?php endforeach;
+?>
+  
+    <br>
+
+    <h2>Creative Works</h2>
+
+<?php foreach ($htmlcreativeworksList as $list): ?>
+    <p><?php echo $list; ?></p>
+<?php endforeach;
+?>
+
+<h2>Professional Activities</h2>
+
+
+<strong>Consulting and Advisory Roles</strong>
+    <?php foreach ($htmladvisoryrolesList as $list): ?>
+        <p><?php echo $list; ?></p>
+    <?php endforeach; ?><br>
+    <strong>Journal Publication Roles</strong>
+    <?php foreach ($htmlpublicationrolesList as $list): ?>
+        <p><?php echo $list; ?></p>
+    <?php endforeach; ?>
+
+
+    <h2>Awards</h2>
+
+
+<strong>
+	Research awards and recognitions
+</strong>
+    <?php foreach ($htmlawardsrecognitionsList as $list): ?>
+        <p><?php echo $list; ?></p>
+    <?php endforeach; ?><br>
+
+
+
+  
+    <br>
+
+
 
 
 </div>
+
+
 
 </body>
 </html>

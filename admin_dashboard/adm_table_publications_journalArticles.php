@@ -190,73 +190,11 @@
 										<tbody>
 										<?php
 											require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+											include $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/admin_dashboard/class/class.php";
+							
 
-											class FacultyPublications {
-												private $conn;
-
-												public function __construct($dbConnection) {
-													$this->conn = $dbConnection;
-												}
-
-												public function fetchPublications() {
-													try {
-														// SQL JOIN to fetch faculty name along with the publications
-														$stmt = $this->conn->prepare("
-															SELECT j.*, u.faculty_first_name, u.faculty_middle_name, u.faculty_last_name
-															FROM faculty_publications_journalarticles AS j
-															JOIN faculty_users AS u ON j.faculty_uid = u.faculty_uid
-														");
-														$stmt->execute();
-														return $stmt->fetchAll(PDO::FETCH_ASSOC);
-													} catch (PDOException $e) {
-														// Handle any errors during the fetch
-														echo "Error: " . $e->getMessage();
-														return [];
-													}
-												}
-
-												public function displayPublications() {
-													$results = $this->fetchPublications();
-													
-													if ($results) {
-														foreach ($results as $row) {
-															echo '
-															<tr>
-																<td>' . htmlspecialchars($row["id"], ENT_QUOTES, 'UTF-8') . '</td>
-																<td>' . htmlspecialchars($row["faculty_uid"], ENT_QUOTES, 'UTF-8') . '</td>
-																<td>' . htmlspecialchars($row["faculty_first_name"] . " " . $row['faculty_middle_name'] ." ".$row['faculty_last_name'], ENT_QUOTES, 'UTF-8') . '</td>
-																<td>' . htmlspecialchars($row["research_title"], ENT_QUOTES, 'UTF-8') . '</td>
-																<td>
-																	<a target="_blank" rel="noopener noreferrer" href="' . htmlspecialchars($row["journal_publication_link"], ENT_QUOTES, 'UTF-8') . '">Link</a>
-																</td>
-																<td>' . htmlspecialchars($row["year_published"], ENT_QUOTES, 'UTF-8') . '</td>
-																<td class="no-print">
-																	<div class="table-actions">
-																		<a data-toggle="modal" data-target="#editModal" href="#" 
-																		data-id="' . htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8') . '" 
-																		data-title="' . htmlspecialchars($row['research_title'], ENT_QUOTES, 'UTF-8') . '" 
-																		data-url="' . htmlspecialchars($row['journal_publication_link'], ENT_QUOTES, 'UTF-8') . '" 
-																		data-year="' . htmlspecialchars($row['year_published'], ENT_QUOTES, 'UTF-8') . '"
-																		class="edit-btn">
-																		<i class="icon-copy dw dw-edit2"></i>
-																		</a>
-																		<a href="#" data-id="' . $row['id'] . '" class="delete-btn" data-color="#e95959">
-																			<i class="icon-copy dw dw-delete-3"></i>
-																		</a>
-																	</div>
-																</td>
-															</tr>';
-														}
-													} else {
-														// No results found for the current faculty_uid
-														echo '<tr><td colspan="6">No publications found.</td></tr>';
-													}
-												}
-											}
-
-											// Usage example
-											$publications = new FacultyPublications($conn); // Create an instance of FacultyPublications
-											$publications->displayPublications(); // Display the publications
+											$table = new FacultyTable($conn); 
+											$table->displayTable('faculty_publications_journalArticles');
 											?>
 											
 										</tbody>

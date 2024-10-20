@@ -144,8 +144,8 @@
 									echo '
 									<tr>
 										<td>'.htmlspecialchars($row["partneragency_name"], ENT_QUOTES, 'UTF-8').'</td>
-										<td>'.htmlspecialchars($row["research_natureoflinkages"], ENT_QUOTES, 'UTF-8').'</td>
 										<td>'.htmlspecialchars($row["research_scope"], ENT_QUOTES, 'UTF-8').'</td>
+										<td>'.htmlspecialchars($row["research_natureoflinkages"], ENT_QUOTES, 'UTF-8').'</td>
 										<td>'.htmlspecialchars($row["research_duration_start"], ENT_QUOTES, 'UTF-8').'</td>
 										<td>'.htmlspecialchars($row["research_duration_end"], ENT_QUOTES, 'UTF-8').'</td>
 										<td>
@@ -224,18 +224,14 @@ Faculty Profile Management System 2024
                 </div>
       <div class="modal-body">
         <!-- Form starts here -->
-        <form id="addForm" action="process/research_grant/toAdd.php" method="POST">
+        <form id="addForm" action="process/research_grants/toAdd.php" method="POST">
 
 		<div class="mb-3">
             <label for="partneragency_name" class="form-label">Partner Agency</label>
             <input type="text" class="form-control" id="partneragency_name" name="partneragency_name" placeholder="Enter Partner Agency" required>
           </div>
-		  <div class="mb-3">
-            <label for="research_natureoflinkages" class="form-label">Nature of Linkage</label>
-            <input type="text" class="form-control" id="research_natureoflinkages" name="research_natureoflinkages" placeholder="Enter Nature of Linkage" required>
-          </div>
 		  <div class="form-group">
-		<label for="scope">Scope</label>
+		<label for="scope">Nature of Linkage</label>
 			<select class="form-control" id="scope" name="scope" required>
 				<option value="" disabled selected>Select scope</option>
 				<option value="Externally-funded project">Externally-funded project</option>
@@ -244,6 +240,16 @@ Faculty Profile Management System 2024
 				<option value="Research output utilization/transfer">Research output utilization/transfer</option>
 			</select>
 		</div>
+		  <div class="mb-3">
+		  <label for="research_natureoflinkages" class="form-label">Scope</label>
+		  <select class="form-control" id="research_natureoflinkages" name="research_natureoflinkages" required>
+				<option value="" disabled selected>Select Scope</option>
+				<option value="Local/Regional">Local/Regional</option>
+				<option value="National">National</option>
+				<option value="International">International</option>
+			</select>
+          </div>
+
 		<div class="form-row">
 					<div class="form-group col-md-6">
 				<label for="fromYear">From Year</label>
@@ -294,7 +300,7 @@ Faculty Profile Management System 2024
             </div>
             <div class="modal-body">
                 <!-- Form starts here -->
-                <form id="edit" action="process/research_grant/update.php" method="POST">
+                <form id="edit" action="process/research_grants/update.php" method="POST">
                     <input type="hidden" id="hiddenId" name="hiddenId" value="">
                     <div class="mb-3">
                         <label for="editpartneragency_name" class="form-label">Partner Agency</label>
@@ -302,10 +308,6 @@ Faculty Profile Management System 2024
                     </div>
                     <div class="mb-3">
                         <label for="editresearch_natureoflinkages" class="form-label">Nature of Linkage</label>
-                        <input type="text" class="form-control" id="editresearch_natureoflinkages" name="editresearch_natureoflinkages" placeholder="Enter book title" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="editscope">Scope</label>
                         <select class="form-control" id="editscope" name="editscope" required>
                             <option value="" disabled selected>Select scope</option>
                             <option value="Externally-funded project">Externally-funded project</option>
@@ -313,6 +315,17 @@ Faculty Profile Management System 2024
                             <option value="Research consultancy/technical services">Research consultancy/technical services</option>
                             <option value="Research output utilization/transfer">Research output utilization/transfer</option>
                         </select>
+						
+                    </div>
+                    <div class="mb-3">
+                        <label for="editscope">Scope</label>
+
+						<select class="form-control" id="editresearch_natureoflinkages" name="editresearch_natureoflinkages" required>
+							<option value="" disabled selected>Select Scope</option>
+							<option value="Local/Regional">Local/Regional</option>
+							<option value="National">National</option>
+							<option value="International">International</option>
+						</select>
                     </div>
                     <div class="form-row">
 					<div class="form-group col-md-6">

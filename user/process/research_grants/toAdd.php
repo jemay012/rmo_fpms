@@ -36,7 +36,7 @@ $toYear = filter_var(trim($_POST['yearPublished2']), FILTER_SANITIZE_NUMBER_INT)
         header("Location: ../../research_grants.php"); // Redirect to the main page after successful insertion
     } else {
         echo "Error: " . $sql;
-        header("Location:  ../../research_grants.php.php"); // Redirect to the main page after successful insertion
+        header("Location:  ../../research_grants.php"); // Redirect to the main page after successful insertion
     }
 }
 else {

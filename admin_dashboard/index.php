@@ -103,7 +103,7 @@
 
 				<div class="row pb-10">
 				<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
-					<div class="card-box height-100-p widget-style3">
+					<div class="card-box height-100-p-remove widget-style3" style="max-height: 100px;">
 						<div class="d-flex flex-wrap">
 							<div class="widget-data">
 								<div class="weight-700 font-24 text-dark">
@@ -150,16 +150,11 @@
 				</div>
 
 				<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
-					<div class="card-box height-100-p widget-style3">
+					<div class="card-box height-100-p-remove widget-style3" style="max-height: 100px;">
 						<div class="d-flex flex-wrap">
 							<div class="widget-data">
 								<div class="weight-700 font-24 text-dark">
-									<?php
-									
-										echo $dashboardData->getTotalCount('faculty_publications_journalArticles');
-
-									?>
-								
+									<?php echo $dashboardData->getTotalCount('faculty_publications_journalArticles');?>
 								</div>
 								<div class="font-14 text-secondary weight-500">Journal Articles</div>
 							</div>
@@ -173,10 +168,12 @@
 				</div>
 
 				<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
-					<div class="card-box height-100-p widget-style3">
+					<div class="card-box height-100-p-remove widget-style3" style="max-height: 100px;">
 						<div class="d-flex flex-wrap">
 							<div class="widget-data">
-								<div class="weight-700 font-24 text-dark">0</div>
+								<div class="weight-700 font-24 text-dark">
+								<?php echo $dashboardData->getTotalCount('faculty_publications_bookchapter');?>
+								</div>
 								<div class="font-14 text-secondary weight-500">Book Chapters</div>
 							</div>
 							<div class="widget-icon"  style="background-color: #a60212;">
@@ -189,10 +186,12 @@
 				</div>
 
 				<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
-					<div class="card-box height-100-p widget-style3">
+					<div class="card-box height-100-p-remove widget-style3" style="max-height: 100px;">
 						<div class="d-flex flex-wrap">
 							<div class="widget-data">
-								<div class="weight-700 font-24 text-dark">0</div>
+								<div class="weight-700 font-24 text-dark">
+								<?php echo $dashboardData->getTotalCount('faculty_publications_book');?>
+								</div>
 								<div class="font-14 text-secondary weight-500">Books</div>
 							</div>
 							<div class="widget-icon"  style="background-color: #a60212;">
@@ -205,10 +204,12 @@
 				</div>
 
 				<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
-					<div class="card-box height-100-p widget-style3">
+					<div class="card-box height-100-p-remove widget-style3" style="max-height: 100px;">
 						<div class="d-flex flex-wrap">
 							<div class="widget-data">
-								<div class="weight-700 font-24 text-dark">0</div>
+								<div class="weight-700 font-24 text-dark">
+								<?php echo $dashboardData->getTotalCount('faculty_intellectualproperty');?>
+								</div>
 								<div class="font-14 text-secondary weight-500">Intellectual Property</div>
 							</div>
 							<div class="widget-icon"  style="background-color: #a60212;">
@@ -221,10 +222,12 @@
 				</div>
 
 				<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
-					<div class="card-box height-100-p widget-style3">
+					<div class="card-box height-100-p-remove widget-style3" style="max-height: 100px;">
 						<div class="d-flex flex-wrap">
 							<div class="widget-data">
-								<div class="weight-700 font-24 text-dark">0</div>
+								<div class="weight-700 font-24 text-dark">
+								<?php echo $dashboardData->getTotalCount('faculty_creativeworks');?>
+								</div>
 								<div class="font-14 text-secondary weight-500">Creative Works</div>
 							</div>
 							<div class="widget-icon"  style="background-color: #a60212;">
@@ -237,15 +240,21 @@
 				</div>
 
 				<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
-					<div class="card-box height-100-p widget-style3">
+					<div class="card-box height-100-p-remove widget-style3" style="max-height: 100px;">
 						<div class="d-flex flex-wrap">
 							<div class="widget-data">
-								<div class="weight-700 font-24 text-dark">213</div>
-								<div class="font-14 text-secondary weight-500">Inactive Research</div>
+								<div class="weight-700 font-24 text-dark"   style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"> 
+								<?php echo $dashboardData->getTotalCount('faculty_awardsrecognitions');?>
+								</div>
+								<div class="font-14 text-secondary weight-500" 
+									style="white-space: normal; overflow: hidden; text-overflow: ellipsis; font-size: clamp(10px, 1.5vw, 14px);">
+									Awards/Recognitions
+								</div>
+
 							</div>
 							<div class="widget-icon"  style="background-color: #a60212;">
 								<div class="icon"  data-color="#f5ab29">
-									<i class="icon-copy bi bi-journal-x"></i> <!-- Inactive research icon -->
+									<i class="icon-copy bi bi-journal-check"></i> <!-- Inactive research icon -->
 								</div>
 							</div>
 						</div>
@@ -253,11 +262,13 @@
 				</div>
 
 				<div class="col-xl-3 col-lg-3 col-md-6 mb-20">
-					<div class="card-box height-100-p widget-style3">
+					<div class="card-box height-100-p-remove widget-style3" style="max-height: 100px;">
 						<div class="d-flex flex-wrap">
 							<div class="widget-data">
-								<div class="weight-700 font-24 text-dark">1,213</div>
-								<div class="font-14 text-secondary weight-500">Published Research</div>
+								<div class="weight-700 font-24 text-dark">
+								<?php echo $dashboardData->getTotalCount('faculty_professionalactivities_publicationroles');?>
+								</div>
+								<div class="font-14 text-secondary weight-500">Journal Publication</div>
 							</div>
 							<div class="widget-icon"  style="background-color: #a60212;">
 								<div class="icon" data-color="#f5ab29">
@@ -283,7 +294,7 @@
 					</div>
 					<div class="content">
 						<h3 class="h4">Pending Registration</h3>
-						<p class="max-width-200">
+						<p class="">
 						Manage user registrations that are awaiting confirmation. Review and approve pending accounts as needed.
 						</p>
 					</div>
@@ -296,7 +307,7 @@
 					</div>
 					<div class="content">
 						<h3 class="h4">View Faculty List</h3>
-						<p class="max-width-200">
+						<p class="">
 						Access and manage the complete list of faculty members, including their roles and contact information..
 						</p>
 					</div>
@@ -309,7 +320,7 @@
 					</div>
 					<div class="content">
 						<h3 class="h4">View Publications</h3>
-						<p class="max-width-200">
+						<p class="">
 						Browse and manage all publications associated with the faculty, including articles, papers, and research findings.
 						</p>
 					</div>
@@ -390,7 +401,7 @@
 
 				<div class="row d-none">
 					<div class="col-lg-4 col-md-6 mb-20">
-						<div class="card-box height-100-p pd-20 min-height-200px">
+						<div class="card-box height-100-p-remove pd-20 min-height-200px">
 							<div class="d-flex justify-content-between pb-10">
 								<div class="h5 mb-0">Top Doctors</div>
 								<div class="dropdown">
@@ -545,7 +556,7 @@
 						</div>
 					</div>
 					<div class="col-lg-4 col-md-6 mb-20">
-						<div class="card-box height-100-p pd-20 min-height-200px">
+						<div class="card-box height-100-p-remove pd-20 min-height-200px">
 							<div class="d-flex justify-content-between">
 								<div class="h5 mb-0">Diseases Report</div>
 								<div class="dropdown">
@@ -578,7 +589,7 @@
 						</div>
 					</div>
 					<div class="col-lg-4 col-md-12 mb-20">
-						<div class="card-box height-100-p pd-20 min-height-200px">
+						<div class="card-box height-100-p-remove pd-20 min-height-200px">
 							<div class="max-width-300 mx-auto">
 								<img src="/rmo_fpms/vendors/images/upgrade.svg" alt="" />
 							</div>

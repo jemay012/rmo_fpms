@@ -1,0 +1,253 @@
+<?php
+
+session_start();
+
+?>
+<!DOCTYPE html>
+<html>
+<head>
+		<!-- Basic Page Info -->
+		<meta charset="utf-8" />
+		<title>FPMS</title>
+
+		<!-- Site favicon -->
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="/rmo_fpms/vendors/images/apple-touch-icon.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="/rmo_fpms/vendors/images/favicon-32x32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="/rmo_fpms/vendors/images/favicon-16x16.png"
+		/>
+
+		<!-- Mobile Specific Metas -->
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, maximum-scale=1"
+		/>
+
+		<!-- Google Font -->
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<!-- CSS -->
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/core.css" />
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="/rmo_fpms/vendors/styles/icon-font.min.css"
+		/>
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="/rmo_fpms/src/plugins/datatables/css/dataTables.bootstrap4.min.css"
+		/>
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="/rmo_fpms/src/plugins/datatables/css/responsive.bootstrap4.min.css"
+		/>
+		<link rel="stylesheet" type="text/css" href="/rmo_fpms/vendors/styles/style.css" />
+	</head>
+	<body>
+		<div class="pre-loader">
+			<div class="pre-loader-box">
+				<div class="loader-logo">
+					<img src="vendors/images/bfms-logo.svg" alt="" />
+				</div>
+				<div class="loader-progress" id="progress_div">
+					<div class="bar" id="bar1"></div>
+				</div>
+				<div class="percent" id="percent1">0%</div>
+				<div class="loading-text">Loading...</div>
+			</div>
+		</div>
+
+			<!-- header -->
+			<?php 
+    $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/'; 
+    $basePath = $_SERVER['DOCUMENT_ROOT'] . '/rmo_fpms/';
+    include $basePath . 'includes/header.php';
+		?>
+		<!-- end header -->
+
+		<?php require "includes/sidebar.php"; ?>
+		<div class="mobile-menu-overlay"></div>
+
+		<div class="main-container">
+			<div class="pd-ltr-20 xs-pd-20-10">
+				<div class="min-height-200px">
+
+							<!-- Export Datatable start -->
+							<div class="card-box mb-30 p-3">
+								<div class="row">
+								<div class="h5 col-lg-6 col-md-6 col-sm-12 text-blue">List of Awards and Recognition
+											
+										</div>
+								<div class="text-right col-lg-6 col-md-6 col-sm-12 pb-2 ">
+
+							</div>
+
+								</div>
+	
+								<table
+										class="data-table table stripe hover   "
+									>
+								
+										<thead>
+										<tr>
+										<th>ID</th>
+										<th>Faculty UID</th>
+										<th class="table-plus">Faculty Name</th>
+										<th >Title of Award/Recognition</th>
+												<th>Type of Award/Recognition</th>
+												<th>Organizer/Conferring Body</th>
+												<th>Year Received</th>
+												<th class="no-sort">Action</th>			
+											</tr>
+										</thead>
+										<tbody>
+										<?php
+									require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+									include $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/admin_dashboard/class/class.php";
+					
+
+									$table = new FacultyTable($conn); 
+									$table->displayTable('faculty_awardsrecognitions');
+									?>
+										</tbody>
+									</table>
+
+			
+							</div>
+							<!-- Export Datatable End -->
+			
+			
+			
+				</div>
+				<div class="footer-wrap pd-20 mb-20 card-box">
+Faculty Profile Management System 2024
+				</div>
+			</div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Modal Form</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form>
+                    <div class="modal-body">
+                        <!-- Text Input -->
+                        <div class="form-group">
+                            <label for="textInput">Text Input</label>
+                            <input type="text" class="form-control" id="textInput" placeholder="Enter text">
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="form-group">
+                            <label for="passwordInput">Password Input</label>
+                            <input type="password" class="form-control" id="passwordInput" placeholder="Password">
+                        </div>
+
+                        <!-- Email Input -->
+                        <div class="form-group">
+                            <label for="emailInput">Email Input</label>
+                            <input type="email" class="form-control" id="emailInput" placeholder="Enter email">
+                        </div>
+
+                        <!-- Select Input -->
+                        <div class="form-group">
+                            <label for="selectInput">Select Input</label>
+                            <select class="form-control" id="selectInput">
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="option1">Option 1</option>
+                                <option value="option2">Option 2</option>
+                                <option value="option3">Option 3</option>
+                            </select>
+                        </div>
+
+                        <!-- Checkbox Input -->
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="checkboxInput">
+                            <label class="form-check-label" for="checkboxInput">
+                                Checkbox Option
+                            </label>
+                        </div>
+
+                        <!-- Radio Buttons -->
+                        <div class="form-group">
+                            <label>Radio Buttons</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="radioOptions" id="radio1" value="option1">
+                                <label class="form-check-label" for="radio1">
+                                    Radio Option 1
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="radioOptions" id="radio2" value="option2">
+                                <label class="form-check-label" for="radio2">
+                                    Radio Option 2
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Date Input -->
+                        <div class="form-group">
+                            <label for="dateInput">Date Input</label>
+                            <input type="date" class="form-control" id="dateInput">
+                        </div>
+
+                        <!-- File Input -->
+                        <div class="form-group">
+                            <label for="fileInput">File Input</label>
+                            <input type="file" class="form-control-file" id="fileInput">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+		</div>
+		<!-- js -->
+		<script src="/rmo_fpms/vendors/scripts/core.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/script.min.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/process.js"></script>
+		<script src="/rmo_fpms/vendors/scripts/layout-settings.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+		<!-- buttons for Export datatable -->
+		<script src="/rmo_fpms/src/plugins/datatables/js/dataTables.buttons.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.print.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.html5.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/buttons.flash.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/pdfmake.min.js"></script>
+		<script src="/rmo_fpms/src/plugins/datatables/js/vfs_fonts.js"></script>
+		<!-- Datatable Setting js -->
+		<script src="/rmo_fpms/vendors/scripts/datatable-setting.js"></script>
+	</body>
+</html>
