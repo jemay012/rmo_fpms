@@ -140,8 +140,9 @@ session_start()
 									echo '
 									<tr>
 										<td>'.htmlspecialchars($row["book_title"], ENT_QUOTES, 'UTF-8').'</td>
-										<td>'.htmlspecialchars($row["year_published"], ENT_QUOTES, 'UTF-8').'</td>
 										<td>'.htmlspecialchars($row["publisher_name"], ENT_QUOTES, 'UTF-8').'</td>
+										<td>'.htmlspecialchars($row["year_published"], ENT_QUOTES, 'UTF-8').'</td>
+
 										<td>
 										
 											<div class="table-actions">
