@@ -234,7 +234,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 								
 										<li>
 											<span>Academic Rank: 
-												<span style="font-size: 0.8em; display: inline;">
+												<span style="font-size: 0.8em; display: inline; font-weight: 600">
 													<?php if ($edit === 1): ?>
 														<a href="#" data-toggle="modal" data-target="#academicModal" style="display: inline;">
 															<i class="bi bi-pencil"></i> Edit Academic Rank
@@ -290,7 +290,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										<span>College:
 												<span style="font-size: 0.8em; display: inline;">
 													<?php if ($edit === 1): ?>
-														<a href="#" data-toggle="modal" data-target="#collegeModal" style="display: inline;">
+														<a href="#" data-toggle="modal" data-target="#collegeModal" style="display: inline; font-weight: 600">
 															<i class="bi bi-pencil"></i> Edit College
 														</a>
 													<?php endif; ?>
@@ -345,7 +345,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										<span>Campus:
 												<span style="font-size: 0.8em; display: inline;">
 													<?php if ($edit === 1): ?>
-														<a href="#" data-toggle="modal" data-target="#campusModal" style="display: inline;">
+														<a href="#" data-toggle="modal" data-target="#campusModal" style="display: inline; font-weight: 600">
 															<i class="bi bi-pencil"></i> Edit Campus
 														</a>
 													<?php endif; ?>
@@ -630,7 +630,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 									<span >Expertise:
 										<span style="font-size: 0.8em; display: inline;">
 											<?php if ($edit === 1): ?>
-											<a href="#" data-toggle="modal" data-target="#exampleModal" style="display: inline;">
+											<a href="#" data-toggle="modal" data-target="#exampleModal" style="display: inline; font-weight: 600">
 											<i class="bi bi-pencil"></i> Edit expertise
 											</a>
 											<?php endif; ?>
@@ -723,7 +723,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 										</li>
 										<li>
 										<span >Research Specialization/Subject Area:
-										<span style="font-size: 0.8em; display: inline;">
+										<span style="font-size: 0.8em; display: inline; font-weight: 600">
 											<?php if ($edit === 1): ?>
 											<a href="#" data-toggle="modal" data-target="#exampleModal2">
 											<i class="bi bi-pencil"></i> Edit Specialization/Subject

@@ -3,7 +3,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content p-4">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">BulSU Research Division
+                    <h5 class="modal-title" id="exampleModalLabel">Expertise
 </h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>

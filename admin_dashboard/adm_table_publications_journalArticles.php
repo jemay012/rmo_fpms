@@ -90,7 +90,7 @@
 											
 										</div>
 								<div class="text-right col-lg-6 col-md-6 col-sm-12 pb-2 " style="position:relative;">
-								<button class="print-btn btn-primary btn"  onclick="printTable()">
+								<button class="print-btn btn-primary btn d-none"  onclick="printTable()">
 									<i class="bi bi-printer"></i> 
 								</button>
 							</div>

@@ -220,8 +220,10 @@ $researchDivision = "SELECT sub_category FROM faculty_research_division WHERE fa
 // Fetch all results using the fetchData function
 $researchDivisionResult = fetchAll($conn, $researchDivision, $faculty_uid, '------');
 // Check if the result is an array and contains elements
+$researchDivisionList = [];
 if (is_array($researchDivisionResult) && !empty($researchDivisionResult)) {
     $results = [];
+
     foreach ($researchDivisionResult as $row) {
         $results[] = ['sub_category' => htmlspecialchars($row['sub_category'])];
     }
@@ -245,8 +247,10 @@ $researchDivision = "SELECT sub_category FROM faculty_research_specialization WH
 // Fetch all results using the fetchData function
 $researchDivisionResult = fetchAll($conn, $researchDivision, $faculty_uid, '------');
 // Check if the result is an array and contains elements
+$researchSpecializationList =[];
 if (is_array($researchDivisionResult) && !empty($researchDivisionResult)) {
     $results = [];
+   
     foreach ($researchDivisionResult as $row) {
         $results[] = ['sub_category' => htmlspecialchars($row['sub_category'])];
     }

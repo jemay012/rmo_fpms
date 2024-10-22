@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content p-4">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">BulSU Research Division</h5>
+                <h5 class="modal-title" id="exampleModalLabel">Academic Rank</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -12,7 +12,15 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label for="academicRank" class="form-label">Academic Rank</label>
-                        <input type="text" class="form-control" id="academicRank" name="academic_rank" value='<?php echo $_SESSION['faculty_academic_rank'] ?>'required placeholder="Enter your academic rank">
+                        <input list="academicRanks" class="form-control" id="academicRank" name="academic_rank" value='<?php echo $_SESSION['faculty_academic_rank']; ?>' required placeholder="Enter your academic rank">
+                            <datalist id="academicRanks">
+                                <option value="Professor">
+                                <option value="Associate Professor">
+                                <option value="Assistant Professor">
+                                <option value="Lecturer">
+                                <option value="Researcher">
+                                <!-- Add more options as needed -->
+                            </datalist>
                     </div>
                 </div>
                 <div class="modal-footer">

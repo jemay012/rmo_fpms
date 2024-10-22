@@ -371,7 +371,7 @@ Faculty Profile Management System 2024
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Add Consulting and Advisory Roles </h5>
+        <h5 class="modal-title" id="exampleModalLabel">Add Journal </h5>
 		<button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -449,14 +449,15 @@ Faculty Profile Management System 2024
             </div>
         </div>
 
-        <!-- Submit Button -->
-        <button type="submit" class="btn btn-primary"  form="addForm">Submit</button>
-        </form>
+        <!-- Submit Button 
+        <button type="submit" class="btn btn-primary"  form="addForm">Submit</button>-->
+     
         <!-- Form ends here -->
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="submit" class="btn btn-primary" form="addForm2">Submit</button>
+        </form>
       </div>
     </div>
   </div>
