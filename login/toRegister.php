@@ -161,7 +161,7 @@ else {
         exit;
     } else {
         // Check if email ends with allowed domains add if applicable
-        $allowed_domains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com', 'me.com', 'mac.com', 'zoho.com', 'fastmail.com', 'mail.com', 'gmx.com', 'bulsu.edu.ph'];
+        $allowed_domains = ['gmail.com', 'ymail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com', 'me.com', 'mac.com', 'zoho.com', 'fastmail.com', 'mail.com', 'gmx.com', 'bulsu.edu.ph'];
         
         $domain = substr($email, strpos($email, '@') + 1);
         if (!in_array(strtolower($domain), $allowed_domains)) {

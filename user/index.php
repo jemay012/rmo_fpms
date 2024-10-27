@@ -7,6 +7,11 @@ if (!isset($_SESSION['faculty_uid'])) {
     header("Location: /rmo_fpms/login/");
     exit; // Ensure the script stops after redirection
 }
+
+if (isset($_SESSION['admin'])) {
+    header("Location: /rmo_fpms/admin_dashboard/");
+    exit; 
+}
  
 $faculty_uid = $_SESSION['faculty_uid'];
 

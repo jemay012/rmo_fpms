@@ -9,6 +9,11 @@ if (isset($_SESSION['faculty_uid'])) {
     exit; 
 }
 
+if (isset($_SESSION['admin'])) {
+    header("Location: /rmo_fpms/admin_dashboard/");
+    exit; 
+}
+
 $folderLevel ='one';
 $setDirectory='';
 if ($folderLevel === 'one'){

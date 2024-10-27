@@ -22,9 +22,12 @@
 						<div
 							class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list"
 						>
-							<a class="dropdown-item" href="<?php echo htmlspecialchars($baseUrl . 'test.php'); ?>"
-								><i class="dw dw-user1"></i> Profile Summary</a
-							>
+							<a class="dropdown-item <?php if (isset($_SESSION['admin'])) {echo "d-none";}?>" href="<?php echo
+							 htmlspecialchars($baseUrl . 'test.php'); ?>"
+								><i class="dw dw-user1"></i>Profile Summary</a>
+
+
+
 							<a class="dropdown-item" href="<?php echo htmlspecialchars($baseUrl . 'login/toLogout.php'); ?>"
 								><i class="dw dw-logout"></i> Log Out</a
 							>

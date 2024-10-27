@@ -12,7 +12,15 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label for="editCampus" class="form-label">Campus</label>
-                        <input type="text" class="form-control" id="editCampus" name="editCampus" value='<?php echo $_SESSION['faculty_campus'] ?>'required placeholder="Enter Campus">
+                        <input type="text" class="form-control" id="editCampus" name="editCampus" value='<?php echo $_SESSION['faculty_campus'] ?>'required placeholder="Enter Campus" list="campusSuggestions">
+                        <datalist id="campusSuggestions">
+                        <option value="Main Campus">
+                        <option value="Bustos Campus">
+                            <option value="Meneses Campus">
+                            <option value="Sarmiento Campus">
+                            <option value="Hagonoy Campus">
+                            <option value="San Rafael Campus">
+                        </datalist>
                     </div>
                 </div>
                 <div class="modal-footer">

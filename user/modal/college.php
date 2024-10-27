@@ -16,14 +16,20 @@
                value='<?php echo htmlspecialchars($_SESSION['faculty_college'], ENT_QUOTES); ?>' 
                required placeholder="Enter College" list="collegeSuggestions">
         <datalist id="collegeSuggestions">
-            <option value="College of Sample and Sample">
-            <option value="College of Sample and Sample2">
-            <option value="College of Sample and Sample3">
-            <option value="College of Sample and Sample4">
-            <option value="College of Sample and Sample5">
-            <option value="College of Sample and Sample6">
-            <option value="College of Sample and Sample7">
-            <!-- Add more suggestions as needed -->
+            <option value="College of Architecture and Fine Arts (CAFA)">
+            <option value="College of Arts and Letters (CAL)">
+            <option value="College of Business Education and Accountancy (CBEA)">
+            <option value="College of Criminal Justice Education (CCJE)">
+            <option value="College of Hospitality and Tourism Management (CHTM)">
+            <option value="College of Information and Communications Technology (CICT)">
+            <option value="College of Industrial Technology (CIT)">
+            <option value="College of Law (CLaw)">
+            <option value="College of Nursing (CN)">
+            <option value="College of Science (CS)">
+            <option value="College of Sports, Exercise and Recreation (CSER)">
+            <option value="College of Social Sciences and Philosophy (CSSP)">
+            <option value="Graduate School (GS)">
+
         </datalist>
                     </div>
                 </div>

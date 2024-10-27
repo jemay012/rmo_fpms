@@ -27,7 +27,7 @@ $row = $stmt->fetch(PDO::FETCH_ASSOC); // Fetch the single row data
   <h3>Edit Course</h3>
   <form action="update_course.php" method="POST">
   <input type="hidden" name="faculty_id" value="<?php echo $row['faculty_uid']; ?>">
-  <input type="hidden" name="osid" value="<?php echo $row['other_studies_id']; ?>">
+  <input type="hidden" name="osid" value="<?php echo $row['id']; ?>">
     <div class="mb-3">
       <label for="courseTitle" class="form-label">Course Title</label>
       <input type="text" class="form-control" id="courseTitle" name="course_title" value="<?php echo $row['title_of_degree_course']; ?>" required>

@@ -2,13 +2,13 @@
 require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $faculty_id = htmlspecialchars(filter_input(INPUT_POST, 'faculty_id', FILTER_DEFAULT), ENT_QUOTES, 'UTF-8');
+     $faculty_id = htmlspecialchars(filter_input(INPUT_POST, 'faculty_id', FILTER_DEFAULT), ENT_QUOTES, 'UTF-8');
     $course_title = htmlspecialchars(filter_input(INPUT_POST, 'course_title', FILTER_DEFAULT), ENT_QUOTES, 'UTF-8');
-    $osid = filter_input(INPUT_POST, 'osid', FILTER_VALIDATE_INT);
+       $osid = filter_input(INPUT_POST, 'osid', FILTER_VALIDATE_INT);
     $university_name = htmlspecialchars(filter_input(INPUT_POST, 'university_name', FILTER_DEFAULT), ENT_QUOTES, 'UTF-8');
 
     // Prepare SQL statement with placeholders
-    $sql = "UPDATE faculty_academicBackground_doctorate SET title_of_degree_course = :title_of_degree_course, university_name = :university_name WHERE faculty_uid = :faculty_id AND id = :osid";
+    $sql = "UPDATE faculty_academicbackground_doctorate SET title_of_degree_course = :title_of_degree_course, university_name = :university_name WHERE faculty_uid = :faculty_id AND id = :osid";
     $stmt = $conn->prepare($sql);
 
     // Bind parameters to prevent SQL injection

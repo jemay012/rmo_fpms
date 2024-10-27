@@ -1,3 +1,11 @@
+<?php session_start();
+if (!isset($_SESSION['admin'])) {
+    header("Location:../login/"); // Redirect to login if not authenticated
+    exit();
+}
+require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+include $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/admin_dashboard/class/class.php";
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -436,42 +444,6 @@
 		<div class="main-container">
 			<div class="pd-ltr-20 xs-pd-20-10">
 				<div class="min-height-200px">
-					<div class="page-header d-none">
-						<div class="row">
-							<div class="col-md-6 col-sm-12">
-								<div class="title">
-									<h4>DataTable</h4>
-								</div>
-								<nav aria-label="breadcrumb" role="navigation">
-									<ol class="breadcrumb">
-										<li class="breadcrumb-item">
-											<a href="profile.html">Home</a>
-										</li>
-										<li class="breadcrumb-item active" aria-current="page">
-											DataTable
-										</li>
-									</ol>
-								</nav>
-							</div>
-							<div class="col-md-6 col-sm-12 text-right">
-								<div class="dropdown">
-									<a
-										class="btn btn-primary dropdown-toggle"
-										href="#"
-										role="button"
-										data-toggle="dropdown"
-									>
-										January 2018
-									</a>
-									<div class="dropdown-menu dropdown-menu-right">
-										<a class="dropdown-item" href="#">Export List</a>
-										<a class="dropdown-item" href="#">Policies</a>
-										<a class="dropdown-item" href="#">View Assets</a>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
 							<!-- Export Datatable start -->
 							<div class="card-box mb-30 p-3">
 								<div class="row">
@@ -496,7 +468,9 @@
 									<table class="data-table table stripe hover">
 									<thead>
 									<tr>
-									<th class="table-plus datatable-nosort">Applicant Name</th>
+									<th class="table-plus datatable-nosort"> ID</th>
+									<th class="table-plus datatable-nosort"> UID</th>
+									<th class="table-plus datatable-nosort"> Name</th>
 									<th>Email Address</th>
 									
 									<th>Registration Date</th>
@@ -505,59 +479,59 @@
 									</tr>
 									</thead>
 									<tbody>
-									<tr>
-									<td>John Smith</td>
-									<td>john.smith@example.com</td>
+									<?php
+
+					
+
+									try {
+										$table = new FacultyTable($conn);
+										$results = $table->fetchTableWhere('faculty_users', 'u.account_status = :status', ['status' => 'Active']);
+										if ($results) {
+											foreach ($results as $row) {
+												echo '
+                                                <tr>
+                                                    <td>' . htmlspecialchars($row["faculty_id"], ENT_QUOTES, 'UTF-8') . '</td>
+                                                    <td>' . htmlspecialchars($row["faculty_uid"], ENT_QUOTES, 'UTF-8') . '</td>
+                                                    <td><a href="../test.php?id='.$row['faculty_uid'].'" target="_blank">' . htmlspecialchars($row["faculty_first_name"] . " " . $row['faculty_middle_name'] . " " . $row['faculty_last_name'], ENT_QUOTES, 'UTF-8') . '</a></td>
+                                                    <td>' . htmlspecialchars($row["faculty_email"], ENT_QUOTES, 'UTF-8') . '</td>
+                                                    <td>' . htmlspecialchars($row["account_created"], ENT_QUOTES, 'UTF-8') . '</td>
+                                                    <td>' . htmlspecialchars($row["account_status"], ENT_QUOTES, 'UTF-8') . '</td>
+                                                    <td class="no-print">
+                                                        <div class="table-actions">
+                                                            <form action="process/approve_deny.php" method="post" style="display: inline;">
+                                                                <input type="hidden" name="faculty_id" value="' . htmlspecialchars($row["faculty_id"], ENT_QUOTES, 'UTF-8') . '">
+                                                                <input type="hidden" name="action" value="approve">
+                                                                <button type="submit" class="approve-btn" style="background-color: #265ed7; color: white; border: none; padding: 8px 12px; border-radius: 4px;" title="Approve">
+                                                                    Approve
+                                                                </button>
+                                                            </form>
+                                                            <form action="process/approve_deny.php" method="post" style="display: inline; margin-left: 5px;">
+                                                                <input type="hidden" name="faculty_id" value="' . htmlspecialchars($row["faculty_id"], ENT_QUOTES, 'UTF-8') . '">
+                                                                <input type="hidden" name="action" value="deny">
+                                                                <button type="submit" class="deny-btn" style="background-color: #e95959; color: white; border: none; padding: 8px 12px; border-radius: 4px;" title="Deny">
+                                                                    Deny
+                                                                </button>
+                                                            </form>
+                                                        </div>
+                                                    </td>
+                                                </tr>';
+											}
+										}else {
+												// No results found for the current faculty_uid
+												echo '<tr><td colspan="6">No publications found.</td></tr>';
+											}
+										
+										
+										if ($results === false) {
+											echo "An error occurred while fetching data.";
+										} else {
+											// Process $results
+										}
+									} catch (PDOException $e) {
+										echo "Error: " . $e->getMessage();
+									}
+									?>
 								
-									<td>09-20-2024</td>
-									<td>Pending</td>
-									<td>
-									<div class="table-actions">
-									<a href="#" data-color="#265ed7"><i class="icon-copy dw dw-check"></i></a>
-									<a href="#" data-color="#e95959"><i class="icon-copy dw dw-delete-3"></i></a>
-									</div>
-									</td>
-									</tr>
-									<tr>
-									<td>Jane Doe</td>
-									<td>jane.doe@example.com</td>
-									
-									<td>09-22-2024</td>
-									<td>Pending</td>
-									<td>
-									<div class="table-actions">
-									<a href="#" data-color="#265ed7"><i class="icon-copy dw dw-check"></i></a>
-									<a href="#" data-color="#e95959"><i class="icon-copy dw dw-delete-3"></i></a>
-									</div>
-									</td>
-									</tr>
-									<tr>
-									<td>Michael Johnson</td>
-									<td>michael.johnson@example.com</td>
-								
-									<td>09-25-2024</td>
-									<td>Approved</td>
-									<td>
-									<div class="table-actions">
-									<a href="#" data-color="#265ed7"><i class="icon-copy dw dw-edit2"></i></a>
-									<a href="#" data-color="#e95959"><i class="icon-copy dw dw-delete-3"></i></a>
-									</div>
-									</td>
-									</tr>
-									<tr>
-									<td>Emily Brown</td>
-									<td>emily.brown@example.com</td>
-									
-									<td>09-26-2024</td>
-									<td>Rejected</td>
-									<td>
-									<div class="table-actions">
-									<a href="#" data-color="#265ed7"><i class="icon-copy dw dw-edit2"></i></a>
-									<a href="#" data-color="#e95959"><i class="icon-copy dw dw-delete-3"></i></a>
-									</div>
-									</td>
-									</tr>
-									<!-- Add more rows as needed -->
 									</tbody>
 									</table>
 			

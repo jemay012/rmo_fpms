@@ -1,7 +1,10 @@
-<?php
-
-session_start();
-
+<?php session_start();
+if (!isset($_SESSION['admin'])) {
+    header("Location:../login/"); // Redirect to login if not authenticated
+    exit();
+}
+require_once $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+include $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/admin_dashboard/class/class.php";
 ?>
 <!DOCTYPE html>
 <html>
@@ -176,8 +179,7 @@ session_start();
 										</thead>
 										<tbody>
 										<?php
-									require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
-									include $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/admin_dashboard/class/class.php";
+								
 					
 
 									$table = new FacultyTable($conn); 
@@ -348,3 +350,5 @@ Faculty Profile Management System 2024
 		<script src="/rmo_fpms/vendors/scripts/datatable-setting.js"></script>
 	</body>
 </html>
+
+<?php $conn = null; ?>

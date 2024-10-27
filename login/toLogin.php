@@ -36,7 +36,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           exit;
         } else {
             //the email is valid
-            
             $faculty_password = password_hash($_POST['password'], PASSWORD_DEFAULT);
             require_once '../database/connection.php';
             $query = "SELECT * FROM faculty_users WHERE faculty_email = :email";
@@ -48,6 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             if ($row && password_verify($_POST['password'], $row['faculty_password'])) {
                 session_start(); 
+                session_regenerate_id(true); 
                 $_SESSION['email'] = $email; 
                $_SESSION['faculty_academic_rank'] = $row['faculty_academic_rank'];
                    $_SESSION['faculty_uid'] = $row['faculty_uid'];

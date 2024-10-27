@@ -1,6 +1,7 @@
+
 <div class="left-side-bar">
 			<div class="brand-logo">
-				<a href="index.php">
+				<a href="dashboard.php">
 					<img src="/rmo_fpms/vendors/images/bfms-logo.svg" alt="" class="dark-logo" />
 					<img
 						src="/rmo_fpms/vendors/images/bfms-logo-white.svg"
@@ -16,7 +17,7 @@
 				<div class="sidebar-menu">
 					<ul id="accordion-menu">
 					<li>
-							<a href="index.php" class="dropdown-toggle no-arrow">
+							<a href="dashboard.php" class="dropdown-toggle no-arrow">
 								<span class="micon bi bi-house"></span
 								><span class="mtext">Home</span>
 							</a>
@@ -57,11 +58,30 @@
     }
 </style>
 							<ul class="submenu">
-								<li><a href="#">Create User</a></li>
-								<li style="position: relative;">
-    <a href="adm_table_pendingRegistration.php">Pending Registration</a>
-    <span class="notification-bubble">2</span>
+							<li style="position: relative;">
+    <a href="adm_table_infoRegistration.php">Users </a>
+
 </li>
+							<li style="position: relative;">
+    <a href="adm_table_pendingRegistration.php">Pending Registration</a>
+    <span class="notification-bubble">
+	<?php
+									require_once $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+									include_once $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/admin_dashboard/class/class.php";
+												
+						
+$table2 = new FacultyTable($conn);
+$bubbleresult = $table2->bubbleCounter(); // Calling the method
+echo count($bubbleresult)
+?>
+
+	</span>
+</li>
+<li style="position: relative;">
+    <a href="adm_table_deniedRegistration.php">Denied </a>
+
+</li>
+
 							<!-- <li><a href="adm_table_faculty.php">View Users List</a></li> -->
 								
 							</ul>

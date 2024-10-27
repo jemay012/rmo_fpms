@@ -1,4 +1,13 @@
-<?php session_start(); ?>
+<?php
+
+
+session_start();
+if (!isset($_SESSION['admin'])) {
+    header("Location:../login/"); // Redirect to login if not authenticated
+    exit();
+}
+
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -147,8 +156,7 @@
 								</thead>
 								<tbody>
 								<?php
-										require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
-										require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/admin_dashboard/class/class.php";
+										
 																	
 										$table = new FacultyTable($conn); 
 										$table->displayTable('faculty_publications_book');

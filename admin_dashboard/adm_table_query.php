@@ -1,3 +1,9 @@
+<?php session_start();
+if (!isset($_SESSION['admin'])) {
+    header("Location:../login/"); // Redirect to login if not authenticated
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html>
 <head>

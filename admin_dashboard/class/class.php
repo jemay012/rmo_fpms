@@ -17,8 +17,37 @@ class FacultyTable {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function getPendingAccounts() {
+        $stmt = $this->conn->prepare("SELECT * FROM faculty_users WHERE account_status = :status");
+        $stmt->execute(['status' => 'Pending']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+    public function getDeniedAccounts() {
+        $stmt = $this->conn->prepare("SELECT * FROM faculty_users WHERE account_status = :status");
+        $stmt->execute(['status' => 'Denied']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    public function fetchTableWhere($tableName, $condition = '', $params = []) {
+        $query = "
+            SELECT j.*, u.faculty_first_name, u.faculty_middle_name, u.faculty_last_name
+            FROM " . $tableName . " AS j
+            JOIN faculty_users AS u ON j.faculty_uid = u.faculty_uid
+        ";
+        
+        if ($condition) {
+            $query .= " WHERE " . $condition;
+        }
+    
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute($params);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function displayTable($tableName) {
         $results = $this->fetchTable($tableName);
+        
       switch($tableName){
         case 'faculty_publications_journalArticles':
         if ($results) {
@@ -304,8 +333,58 @@ class FacultyTable {
                                     }
                                     break;
 
+                                    case 'faculty_users':
+                                 //       $results = $this->getPendingAccounts();
+                                        if ($results) {
+                                            foreach ($results as $row) {
+                                                echo '
+                                                <tr>
+                                                    <td>' . htmlspecialchars($row["faculty_id"], ENT_QUOTES, 'UTF-8') . '</td>
+                                                    <td>' . htmlspecialchars($row["faculty_uid"], ENT_QUOTES, 'UTF-8') . '</td>
+                                                    <td><a href="../test.php?id='.$row['faculty_uid'].'" target="_blank">' . htmlspecialchars($row["faculty_first_name"] . " " . $row['faculty_middle_name'] . " " . $row['faculty_last_name'], ENT_QUOTES, 'UTF-8') . '</a></td>
+                                                    <td>' . htmlspecialchars($row["faculty_email"], ENT_QUOTES, 'UTF-8') . '</td>
+                                                    <td>' . htmlspecialchars($row["account_created"], ENT_QUOTES, 'UTF-8') . '</td>
+                                                    <td>' . htmlspecialchars($row["account_status"], ENT_QUOTES, 'UTF-8') . '</td>
+                                                    <td class="no-print">
+                                                        <div class="table-actions">
+                                                            <form action="process/approve_deny.php" method="post" style="display: inline;">
+                                                                <input type="hidden" name="faculty_id" value="' . htmlspecialchars($row["faculty_id"], ENT_QUOTES, 'UTF-8') . '">
+                                                                <input type="hidden" name="action" value="approve">
+                                                                <button type="submit" class="approve-btn" style="background-color: #265ed7; color: white; border: none; padding: 8px 12px; border-radius: 4px;" title="Approve">
+                                                                    Approve
+                                                                </button>
+                                                            </form>
+                                                            <form action="process/approve_deny.php" method="post" style="display: inline; margin-left: 5px;">
+                                                                <input type="hidden" name="faculty_id" value="' . htmlspecialchars($row["faculty_id"], ENT_QUOTES, 'UTF-8') . '">
+                                                                <input type="hidden" name="action" value="deny">
+                                                                <button type="submit" class="deny-btn" style="background-color: #e95959; color: white; border: none; padding: 8px 12px; border-radius: 4px;" title="Deny">
+                                                                    Deny
+                                                                </button>
+                                                            </form>
+                                                        </div>
+                                                    </td>
+                                                </tr>';
+                                                
+                                            }
+                                            
+                                        } else {
+                                            // No results found for the current faculty_uid
+                                            echo '<tr><td colspan="6">No found.</td></tr>';
+                                        }
+                                        break;
+
     }
-}
-}
+} // end of public table
+
+    public function bubbleCounter(){
+        $stmt = $this->conn->prepare("SELECT * FROM faculty_users WHERE account_status = :status");
+        $stmt->execute(['status' => 'Active']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function __destruct() {
+    //    $this->conn = null; 
+    }
+} //parent class
 
 ?>

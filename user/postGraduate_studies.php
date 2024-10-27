@@ -94,7 +94,7 @@ session_start();
                   <td>' . htmlspecialchars($row['university_name']) . '</td>
                   <td>
                     <a href="modal/other_studies/edit_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['other_studies_id']) . '" class="btn btn-warning btn-sm">Edit</a>
-                    <a href="modal/other_studies/delete_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['other_studies_id']) . '" class="btn btn-danger btn-sm" onclick="return confirm(\'Are you sure you want to delete this course?\');">Delete</a>
+                    <a href="modal/other_studies/delete_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['other_studies_id']) . '" class="btn btn-danger btn-sm" );">Delete</a>
                   </td>
                 </tr>';
       }
