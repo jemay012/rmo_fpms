@@ -1,11 +1,10 @@
 <?php 
 session_start();
 
-// Check if the user is already logged in by checking a session variable
+
 if (!isset($_SESSION['faculty_uid'])) {
-    // Redirect the user to the dashboard or another page
     header("Location: /rmo_fpms/login/");
-    exit; // Ensure the script stops after redirection
+    exit; 
 }
 
 if (isset($_SESSION['admin'])) {

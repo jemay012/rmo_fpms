@@ -82,7 +82,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             Swal.fire({
                 icon: "error",
                 title: "An error occurred. Please try again later.",
-            });
+            }).then(function() {
+                    window.location.replace("../login/");
+                });
         </script>';
     }
 }

@@ -1,11 +1,12 @@
 <?php
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
-    // Sanitize input
-    $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_STRING);
+session_start();
+    $faculty_uid = $_SESSION['faculty_uid'];
+     $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_STRING);
     $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
     $subject = filter_input(INPUT_POST, 'subject', FILTER_SANITIZE_STRING);
     $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_STRING);
+    $message_status = 'New';
 
     // Initialize error array
     $errors = [];
@@ -33,12 +34,35 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // If no errors, process the form (e.g., send email)
     if (empty($errors)) {
-        // Here you can add mail functionality or database storage
 
-        // Example:
-        // mail($email, $subject, $message);
+        try {
+            require $_SERVER['DOCUMENT_ROOT'] . "/rmo_fpms/database/connection.php";
         
-        echo "Your message has been sent successfully!";
+            $sql = "INSERT INTO faculty_messages (faculty_uid, faculty_message, message_status, faculty_subject) VALUES (:faculty_uid, :faculty_message, :message_status, :faculty_subject)";
+            
+            $stmt = $conn->prepare($sql);
+            
+            // Bind parameters to the SQL query
+            $stmt->bindParam(':faculty_uid', $faculty_uid);
+            $stmt->bindParam(':faculty_message', $message);
+            $stmt->bindParam(':message_status', $message_status);
+            $stmt->bindParam(':faculty_subject', $subject);
+        echo "twe'";
+            // Execute the statement
+            if ($stmt->execute()) {
+                header("Location: contactUs.php"); // Redirect to the main page after successful insertion
+                echo "Your message has been sent successfully!";
+            } else {
+                echo "Error executing query.";
+            }
+        } catch (PDOException $e) {
+            // Display a user-friendly error message
+            echo "An error occurred while sending your message. Please try again later.";
+            
+            // Log the error details for debugging (optional)
+            error_log("Database error: " . $e->getMessage());
+        }
+        
     } else {
         // Handle errors (you can modify this to display on the form page)
         foreach ($errors as $error) {
@@ -46,4 +70,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
+else {
+
+    include $_SERVER['DOCUMENT_ROOT'] . '/rmo_fpms/user/error/400.php'; // For file operations
+    
+      
+    }
+
 ?>

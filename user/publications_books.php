@@ -1,6 +1,14 @@
 <?php 
-session_start()
+session_start();
+if (!isset($_SESSION['faculty_uid'])) {
+    header("Location: /rmo_fpms/login/");
+    exit; 
+}
 
+if (isset($_SESSION['admin'])) {
+    header("Location: /rmo_fpms/admin_dashboard/");
+    exit; 
+}
 ?>
 <!DOCTYPE html>
 <html>
