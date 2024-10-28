@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 20, 2024 at 11:50 AM
+-- Generation Time: Oct 28, 2024 at 05:45 PM
 -- Server version: 10.4.24-MariaDB
 -- PHP Version: 7.4.24
 
@@ -20,6 +20,29 @@ SET time_zone = "+00:00";
 --
 -- Database: `fpms`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admin_users`
+--
+
+CREATE TABLE `admin_users` (
+  `admin_id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `role` enum('super_admin','admin') DEFAULT 'admin',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `last_login` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `admin_users`
+--
+
+INSERT INTO `admin_users` (`admin_id`, `username`, `password`, `email`, `role`, `created_at`, `last_login`) VALUES
+(1, 'rmo2024', '$2y$10$Ngy6BlzYcuiy.MsTnNSu6OxuAwCdTkhmq0MOTezLtpTsT28pHw8h6', 'rmo@bulsu.edu.ph', 'admin', '2024-10-23 07:42:51', NULL);
 
 -- --------------------------------------------------------
 
@@ -192,8 +215,8 @@ CREATE TABLE `faculty_academicbackground_doctorate` (
 INSERT INTO `faculty_academicbackground_doctorate` (`id`, `faculty_uid`, `title_of_degree_course`, `university_name`) VALUES
 (4, 'user_cfae458f', 'Doctor of Business Administration (DBA)', 'Bulacan State University'),
 (5, 'user_cfae458f', 'Doctor of Philosophy', 'Bulacan State University'),
-(6, 'user_153866c8', 'Doctor of Education (Ed.D.) in Education and Language', 'Bulacan State University'),
-(7, 'user_153866c8', 'Doctor of Philosophy', 'Bulacan State University');
+(8, 'user_153866c8', 'Doctor of Education (Ed.D.) in Education and Language', 'Bulacan State University'),
+(9, 'user_153866c8', 'Doctor of Education (Ed.D.) in Education and Language2', 'Bulacan State University2');
 
 -- --------------------------------------------------------
 
@@ -213,8 +236,7 @@ CREATE TABLE `faculty_academicbackground_masters` (
 --
 
 INSERT INTO `faculty_academicbackground_masters` (`id`, `faculty_uid`, `title_of_degree_course`, `university_name`) VALUES
-(6, 'user_153866c8', 'Masters of Education (Ed.D.) in Education and Language', 'Bulacan State University'),
-(7, 'user_153866c8', 'Masters of Philosophy', 'Bulacan State University');
+(9, 'user_153866c8', 'Master of Education (Ed.D.) in Education and Language2', 'Bulacan State University');
 
 -- --------------------------------------------------------
 
@@ -238,7 +260,7 @@ INSERT INTO `faculty_academicbackground_otherstudies` (`other_studies_id`, `facu
 (13, 'user_cfae458f', 'Masters of Education (Ed.D.) in Education and Language', 'Bulacan State University'),
 (16, 'user_cfae458f', 'Masters of Education in Education and Language', 'Bulacan State University'),
 (17, 'user_cfae458f', 'Masters of Education and Language', 'Bulacan State University'),
-(18, 'user_153866c8', 'Doctor of Engineering', 'Bulacan State University');
+(19, 'user_153866c8', 'Masters of Education (Ed.D.) in Education and Language', 'Bulacan State University');
 
 -- --------------------------------------------------------
 
@@ -331,6 +353,28 @@ INSERT INTO `faculty_licensecertification` (`id`, `faculty_uid`, `certificationL
 (1, 'user_cfae458f', 'Certified Teacher', 'License'),
 (2, 'user_cfae458f', 'Licensed Professional Engineer', 'License'),
 (4, 'user_153866c8', 'Nurse', 'License');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `faculty_messages`
+--
+
+CREATE TABLE `faculty_messages` (
+  `id` int(50) NOT NULL,
+  `faculty_uid` varchar(50) NOT NULL,
+  `faculty_message` text NOT NULL,
+  `message_created` timestamp NOT NULL DEFAULT current_timestamp(),
+  `message_status` varchar(50) NOT NULL,
+  `faculty_subject` varchar(75) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `faculty_messages`
+--
+
+INSERT INTO `faculty_messages` (`id`, `faculty_uid`, `faculty_message`, `message_created`, `message_status`, `faculty_subject`) VALUES
+(1, 'user_153866c8', 'rtyqwe', '2024-10-28 10:56:40', 'New', 'rt');
 
 -- --------------------------------------------------------
 
@@ -549,13 +593,23 @@ CREATE TABLE `faculty_users` (
 --
 
 INSERT INTO `faculty_users` (`faculty_id`, `faculty_uid`, `faculty_first_name`, `faculty_middle_name`, `faculty_last_name`, `faculty_academic_rank`, `faculty_college`, `faculty_campus`, `faculty_email`, `faculty_password`, `account_status`, `isAccount_verified`, `unique_token`, `account_created`, `last_login`) VALUES
-(7, 'user_cfae458f', 'Jemay', '', 'Dela Cruz', 'Professor II', 'College of Information and Communication Technology', 'Main Campus', 'jemay012@gmail.com', '$2y$10$lH3lHYQTYshHMBGoZmIm.uraPkUrrlfFjIwvtIzuSGmqz.Tc1z25S', 'Active', 'No', '', '2024-09-24 16:48:58', '0000-00-00 00:00:00'),
-(8, 'user_408d2859', 'Juan', '', 'Dela Cruz', 'Professor II', 'College of Information and Communication Technology', 'Main Campus', 'juantest@bulsu.edu.ph', '$2y$10$Zd9IGx5lDSerTYBJGMeJheJpayPef1vuFjBrgosX92r2sXdCj0lKW', 'Active', 'No', '', '2024-10-07 17:04:08', '0000-00-00 00:00:00'),
-(10, 'user_153866c8', 'Test', '', 'Test', 'Proffesor I', 'College of Education', 'Sarmiento', 'test@gmail.com', '$2y$10$P1C6OYI9oPHqHJqNXRfbb.jjGStnTTD/kkaTLd9LRjx1nnhXFZdPm', 'Active', 'No', '', '2024-10-12 12:55:47', '0000-00-00 00:00:00');
+(7, 'user_cfae458f', 'Jemay', '', 'Dela Cruz', 'Professor II', 'College of Information and Communication Technology', 'Main Campus', 'jemay012@gmail.com', '$2y$10$lH3lHYQTYshHMBGoZmIm.uraPkUrrlfFjIwvtIzuSGmqz.Tc1z25S', 'Approved', 'No', '', '2024-09-24 16:48:58', '0000-00-00 00:00:00'),
+(8, 'user_408d2859', 'Juan', '', 'Dela Cruz', 'Professor II', 'College of Information and Communication Technology', 'Main Campus', 'juantest@bulsu.edu.ph', '$2y$10$Zd9IGx5lDSerTYBJGMeJheJpayPef1vuFjBrgosX92r2sXdCj0lKW', 'Denied', 'No', '', '2024-10-07 17:04:08', '0000-00-00 00:00:00'),
+(10, 'user_153866c8', 'Test', '', 'Test', 'Professor I', 'College of Education', 'Sarmiento', 'test@gmail.com', '$2y$10$P1C6OYI9oPHqHJqNXRfbb.jjGStnTTD/kkaTLd9LRjx1nnhXFZdPm', 'Approved', 'No', '', '2024-10-12 12:55:47', '0000-00-00 00:00:00'),
+(11, 'user_7bdab447', 'Dummy', '', 'Dummy', '', '', '', 'dummy@gmail.com', '$2y$10$xYHNnLbmR7.9B5sf92YdkuLJgPMtwu29Ecws9pfvEafKDQBpW9ti2', 'Approved', 'No', '', '2024-10-23 15:37:33', '0000-00-00 00:00:00'),
+(12, 'user_bb50f893', 'Wew', '', 'Wew', '', '', '', 'te2st@gmail.com', '$2y$10$Ngy6BlzYcuiy.MsTnNSu6OxuAwCdTkhmq0MOTezLtpTsT28pHw8h6', 'Denied', 'No', '', '2024-10-23 15:54:29', '0000-00-00 00:00:00'),
+(13, 'user_504855be', 'Ew', '', 'Ew', '', '', '', 'jemay01272dc@gmail.com', '$2y$10$xpYCcczPZRIFPSyjagPPD.6.yYWgUExT7qwzfMtTG5CGxo9FPG3ce', 'Denied', 'No', 'fbcb2030c20a3b5209e21763feb3d0f1', '2024-10-24 15:19:32', '0000-00-00 00:00:00');
 
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `admin_users`
+--
+ALTER TABLE `admin_users`
+  ADD PRIMARY KEY (`admin_id`),
+  ADD UNIQUE KEY `username` (`username`);
 
 --
 -- Indexes for table `category_research_division`
@@ -617,6 +671,13 @@ ALTER TABLE `faculty_intellectualproperty`
 ALTER TABLE `faculty_licensecertification`
   ADD PRIMARY KEY (`id`),
   ADD KEY `faculty_fkid` (`faculty_uid`);
+
+--
+-- Indexes for table `faculty_messages`
+--
+ALTER TABLE `faculty_messages`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `faculty_fkid` (`faculty_uid`);
 
 --
 -- Indexes for table `faculty_professionalactivities_advisoryroles`
@@ -686,6 +747,12 @@ ALTER TABLE `faculty_users`
 --
 
 --
+-- AUTO_INCREMENT for table `admin_users`
+--
+ALTER TABLE `admin_users`
+  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT for table `category_research_division`
 --
 ALTER TABLE `category_research_division`
@@ -701,19 +768,19 @@ ALTER TABLE `category_research_specialization`
 -- AUTO_INCREMENT for table `faculty_academicbackground_doctorate`
 --
 ALTER TABLE `faculty_academicbackground_doctorate`
-  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `faculty_academicbackground_masters`
 --
 ALTER TABLE `faculty_academicbackground_masters`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `faculty_academicbackground_otherstudies`
 --
 ALTER TABLE `faculty_academicbackground_otherstudies`
-  MODIFY `other_studies_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `other_studies_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `faculty_awardsrecognitions`
@@ -738,6 +805,12 @@ ALTER TABLE `faculty_intellectualproperty`
 --
 ALTER TABLE `faculty_licensecertification`
   MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `faculty_messages`
+--
+ALTER TABLE `faculty_messages`
+  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `faculty_professionalactivities_advisoryroles`
@@ -791,7 +864,7 @@ ALTER TABLE `faculty_research_specialization`
 -- AUTO_INCREMENT for table `faculty_users`
 --
 ALTER TABLE `faculty_users`
-  MODIFY `faculty_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `faculty_id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- Constraints for dumped tables
@@ -832,6 +905,12 @@ ALTER TABLE `faculty_intellectualproperty`
 --
 ALTER TABLE `faculty_licensecertification`
   ADD CONSTRAINT `faculty_licensecertification_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
+
+--
+-- Constraints for table `faculty_messages`
+--
+ALTER TABLE `faculty_messages`
+  ADD CONSTRAINT `faculty_messages_ibfk_1` FOREIGN KEY (`faculty_uid`) REFERENCES `faculty_users` (`faculty_uid`);
 
 --
 -- Constraints for table `faculty_professionalactivities_advisoryroles`
