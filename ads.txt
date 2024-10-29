@@ -6,3 +6,5 @@ there's two different style.css used in this website, the one start with src/ an
 PHPWord Library
 
 Change #142127 to #a60212 (which is Alab BulSU main color)
+
+The process in modal comes with 3 modals below of the php file

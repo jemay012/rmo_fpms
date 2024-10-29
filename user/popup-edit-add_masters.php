@@ -76,7 +76,7 @@ if (isset($_SESSION['admin'])) {
     </div>
   </div>
 
-  <h6 class="mt-2">Doctorate Degree</h6>
+  <h6 class="mt-2">Masters Degree</h6>
   <div class="row">
     <?php
     require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
