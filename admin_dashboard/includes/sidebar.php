@@ -62,19 +62,21 @@
     <a href="adm_table_infoRegistration.php">Users </a>
 
 </li>
-							<li style="position: relative;">
-    <a href="adm_table_pendingRegistration.php">Pending Registration</a>
-    <span class="notification-bubble">
-	<?php
-									require_once $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
-									include_once $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/admin_dashboard/class/class.php";
-												
-						
-$table2 = new FacultyTable($conn);
-$bubbleresult = $table2->bubbleCounter(); // Calling the method
-echo count($bubbleresult)
-?>
 
+<?php
+	require_once $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+	include_once $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/admin_dashboard/class/class.php";
+
+
+	$table2 = new FacultyTable($conn);
+	$bubbleresult = $table2->bubbleCounter(); // Calling the method
+	 $bubblecount = count($bubbleresult)
+
+?>
+<li style="position: relative;">
+    <a href="adm_table_pendingRegistration.php">Pending Registration</a>
+    <span class="notification-bubble <?php if ($bubblecount==0){echo 'd-none';} ?>">
+<?php echo $bubblecount; ?>
 	</span>
 </li>
 <li style="position: relative;">

@@ -38,7 +38,7 @@ session_start();
         try {
             require $_SERVER['DOCUMENT_ROOT'] . "/rmo_fpms/database/connection.php";
         
-            $sql = "INSERT INTO faculty_messages (faculty_uid, faculty_message, message_status, faculty_subject) VALUES (:faculty_uid, :faculty_message, :message_status, :faculty_subject)";
+            $sql = "INSERT INTO faculty_messages2 (faculty_uid, faculty_message, message_status, faculty_subject) VALUES (:faculty_uid, :faculty_message, :message_status, :faculty_subject)";
             
             $stmt = $conn->prepare($sql);
             
@@ -47,10 +47,10 @@ session_start();
             $stmt->bindParam(':faculty_message', $message);
             $stmt->bindParam(':message_status', $message_status);
             $stmt->bindParam(':faculty_subject', $subject);
-        echo "twe'";
+
             // Execute the statement
             if ($stmt->execute()) {
-                header("Location: contactUs.php"); // Redirect to the main page after successful insertion
+                header("Location: contactUs.php?status=success"); // Redirect to the main page after successful insertion
                 echo "Your message has been sent successfully!";
             } else {
                 echo "Error executing query.";

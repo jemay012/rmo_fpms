@@ -518,7 +518,7 @@ include $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/admin_dashboard/class/class.php";
 											}
 										}else {
 												// No results found for the current faculty_uid
-												echo '<tr><td colspan="6">No publications found.</td></tr>';
+												echo '<tr><td colspan="6">No Results found.</td></tr>';
 											}
 										
 										
@@ -546,7 +546,7 @@ Faculty Profile Management System 2024
 				</div>
 			</div>
 
-    <!-- Modal -->
+  <!-- Modal -->
     <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">

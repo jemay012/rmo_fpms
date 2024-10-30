@@ -18,22 +18,27 @@ class FacultyTable {
     }
 
     public function getPendingAccounts() {
-        $stmt = $this->conn->prepare("SELECT * FROM faculty_users WHERE account_status = :status");
+        $stmt = $this->conn->prepare("SELECT faculty_id, faculty_uid, faculty_first_name, faculty_middle_name, faculty_last_name, faculty_email, account_created, account_status FROM faculty_users WHERE account_status = :status");
         $stmt->execute(['status' => 'Pending']);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
     public function getDeniedAccounts() {
-        $stmt = $this->conn->prepare("SELECT * FROM faculty_users WHERE account_status = :status");
+        $stmt = $this->conn->prepare("SELECT faculty_id, faculty_uid, faculty_first_name, faculty_middle_name, faculty_last_name, faculty_email, account_created, account_status FROM faculty_users WHERE account_status = :status");
         $stmt->execute(['status' => 'Denied']);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-
+    public function getApprovedAccounts() {
+        $stmt = $this->conn->prepare("SELECT faculty_id, faculty_uid, faculty_first_name, faculty_middle_name, faculty_last_name, faculty_email, account_created, account_status  FROM faculty_users WHERE account_status = :status");
+        $stmt->execute(['status' => 'Approved']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 
     public function fetchTableWhere($tableName, $condition = '', $params = []) {
         $query = "
             SELECT j.*, u.faculty_first_name, u.faculty_middle_name, u.faculty_last_name
             FROM " . $tableName . " AS j
             JOIN faculty_users AS u ON j.faculty_uid = u.faculty_uid
+         
         ";
         
         if ($condition) {
