@@ -46,6 +46,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $row = $stmt->fetch(PDO::FETCH_ASSOC); // Fetch the hashed password from the database
 
             if ($row && password_verify($_POST['password'], $row['faculty_password'])) {
+                if($row['isAccount_verified']=='No'){
+                  ?>
+                  <script>
+                  Swal.fire({
+                  icon: "error",
+                  title: "Please Verified your account or contact fpms.research@bulsu.edu.ph",
+                 
+                  }).then(function() {
+                      window.location.replace("index.php");
+                  });
+                  </script>
+                  <?php
+                  exit;
+                }
                 session_start(); 
                 session_regenerate_id(true); 
                 $_SESSION['email'] = $email; 

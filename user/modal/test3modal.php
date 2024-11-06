@@ -69,7 +69,7 @@
       
       // PHP to fetch data from the database
       require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php"; // Your database connection
-      $sql = "SELECT * FROM faculty_academicBackground_otherStudies";
+      $sql = "SELECT * FROM faculty_academicbackground_otherstudies";
       $stmt = $conn->prepare($sql); // Prepare the SQL statement
       $stmt->execute(); // Execute the statement
       

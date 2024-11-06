@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
     // Prepare the SQL statement using PDO to prevent SQL injection
-    $sql = "INSERT INTO faculty_academicBackground_doctorate(faculty_uid, title_of_degree_course, university_name) VALUES (:faculty_id, :course_title, :university_name)";
+    $sql = "INSERT INTO faculty_academicbackground_doctorate(faculty_uid, title_of_degree_course, university_name) VALUES (:faculty_id, :course_title, :university_name)";
     
     $stmt = $conn->prepare($sql);
     

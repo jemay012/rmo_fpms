@@ -4,7 +4,7 @@ require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
 $id = htmlspecialchars(filter_input(INPUT_GET, 'id', FILTER_DEFAULT), ENT_QUOTES, 'UTF-8');
 $osid = filter_input(INPUT_GET, 'osid', FILTER_VALIDATE_INT);
 
-$sql = "DELETE FROM faculty_academicBackground_doctorate WHERE faculty_uid = :id AND id = :osid";
+$sql = "DELETE FROM faculty_academicbackground_doctorate WHERE faculty_uid = :id AND id = :osid";
 $stmt = $conn->prepare($sql);
 
 // Bind the ID parameter to the query

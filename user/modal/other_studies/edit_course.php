@@ -5,7 +5,7 @@ $id = htmlspecialchars(filter_input(INPUT_GET, 'id', FILTER_DEFAULT), ENT_QUOTES
 $osid = filter_input(INPUT_GET, 'osid', FILTER_VALIDATE_INT);
 
 
-$sql = "SELECT * FROM faculty_academicBackground_otherStudies WHERE faculty_uid = :id AND other_studies_id = :osid";
+$sql = "SELECT * FROM faculty_academicbackground_otherstudies WHERE faculty_uid = :id AND other_studies_id = :osid";
 $stmt = $conn->prepare($sql);
 $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 $stmt->bindParam(':osid', $osid, PDO::PARAM_INT);

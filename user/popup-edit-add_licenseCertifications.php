@@ -84,7 +84,7 @@ if (isset($_SESSION['admin'])) {
             <div class="row">
                 <?php
                 require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
-                $sql = "SELECT * FROM faculty_licenseCertification WHERE faculty_uid = :faculty_uid";
+                $sql = "SELECT * FROM faculty_licensecertification WHERE faculty_uid = :faculty_uid";
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(':faculty_uid', $_SESSION['faculty_uid']);
                 $stmt->execute();

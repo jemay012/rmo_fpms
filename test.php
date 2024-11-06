@@ -501,7 +501,7 @@ $sanitizedFacultyName = str_replace(' ', '_', $sanitizedFacultyName);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['download_docx'])) {
     // Sanitize and generate the filename
 
-    $filename = "{$sanitizedFacultyName}-RMO_FPMS.docx";
+    $filename = "{$sanitizedFacultyName}-rmo_fpms.docx";
 
     // Generate and save the DOCX file
     $templateProcessor->saveAs($filename);

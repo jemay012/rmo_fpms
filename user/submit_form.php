@@ -19,7 +19,7 @@ $selected_subcategories_by_division = [];
 
 // Check if the form was submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    require $_SERVER["DOCUMENT_ROOT"].'/RMO_FPMS/database/connection.php';
+    require $_SERVER["DOCUMENT_ROOT"].'/rmo_fpms/database/connection.php';
     // Check if any subcategories were selected
     if (isset($_POST['subcategories']) && is_array($_POST['subcategories'])) {
         // Sanitize and store the selected subcategories

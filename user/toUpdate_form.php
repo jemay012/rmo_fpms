@@ -2,7 +2,7 @@
 // Database connection credentials
 session_start();
 
-require $_SERVER["DOCUMENT_ROOT"].'/RMO_FPMS/database/connection.php';
+require $_SERVER["DOCUMENT_ROOT"].'/rmo_fpms/database/connection.php';
 
 // Define the divisions and their subcategories
 // Fetch divisions and subcategories from the database

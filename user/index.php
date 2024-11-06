@@ -592,7 +592,7 @@ $baseUrl = 'http://' . $_SERVER['HTTP_HOST'] . '/rmo_fpms/';
 																	try {
 																		// Create a PDO instance (connect to the database)
 																		// Prepare a SQL query to fetch rows based on logged-in faculty_uid
-																		$stmt = $conn->prepare("SELECT * FROM faculty_licenseCertification WHERE faculty_uid = :faculty_uid");
+																		$stmt = $conn->prepare("SELECT * FROM faculty_licensecertification WHERE faculty_uid = :faculty_uid");
 																		// Bind the logged-in faculty UID to the SQL query
 																		$stmt->bindParam(':faculty_uid', $faculty_uid);
 																		// Execute the query

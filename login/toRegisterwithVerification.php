@@ -72,7 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   
         else {
         // Capitalize first letter of each word
-            echo $fname = ucwords(strtolower($fname));
+             $fname = ucwords(strtolower($fname));
         }
        
     }
@@ -85,7 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 /* ///////////////                                                            ////////////// */
 /* ////////////////////////////////////////////////////////////////////////////////////////// */
 if (empty($_POST["lname"])) {
-    echo  $lnameErr = "Last Name is required";
+      $lnameErr = "Last Name is required";
     ?>
         <script>
             Swal.fire({
@@ -120,7 +120,7 @@ else {
     } 
     else {
     // Capitalize first letter of each word
-        echo $lname = ucwords(strtolower($lname));
+         $lname = ucwords(strtolower($lname));
     }
     
 }
@@ -247,7 +247,7 @@ try {
 
     $stmt2->execute();
 // Create the verification link with the token as a query parameter 'id'
-$verificationLink = "localhost/verify.php?id=$verificationToken";
+$verificationLink = "https://gold-armadillo-984630.hostingersite.com/rmo_fpms/login/verify.php?id=$verificationToken";
 
     $mail = new PHPMailer(true);
     try {
@@ -255,13 +255,13 @@ $verificationLink = "localhost/verify.php?id=$verificationToken";
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com'; // Set your SMTP server
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'jeremy.delacruz@bulsu.edu.ph'; // SMTP username
-        $mail->Password   = 'biwmyelkwuuzlpji'; // SMTP password
+        $mail->Username   = 'fpms.research@bulsu.edu.ph'; // SMTP username
+        $mail->Password   = 'payi lqqv hiux sbuv'; // SMTP password
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
-
+        $mail->addReplyTo('fpms.research@bulsu.edu.ph', 'No Reply');
         // Recipients
-        $mail->setFrom('jeremy.delacruz@bulsu.edu.ph', 'Jeremy');
+        $mail->setFrom('fpms.research@bulsu.edu.ph', 'Faculty Profile Management System');
         $mail->addAddress($email); // Add the recipient
 
         // Content
@@ -272,21 +272,25 @@ $verificationLink = "localhost/verify.php?id=$verificationToken";
              
 
         $mail->send();
-        echo '<script>alert("Registration successful! Please check your email to verify your account.");</script>';
+        ?>
+                    <script>
+            Swal.fire({
+            icon: "success",
+            title: "Success",
+            text: "Registration successful! Please check your email to verify your account. If you don\'t see the email in your inbox, please check your spam folder.",
+            }).then(function() {
+                window.location.replace("index.php");
+            });
+            </script>
+        <?php
+        
+       // echo '<script>alert("Registration successful! Please check your email to verify your account. If you don\'t see the email in your inbox, please check your spam folder.");</script>';
     } catch (Exception $e) {
         echo '<script>alert("Failed to send verification email. Mailer Error: ' . $mail->ErrorInfo . '");</script>';
     }
 
 ?>
-            <script>
-            Swal.fire({
-            icon: "success",
-            title: "Success",
-            text: "Account Created!",
-            }).then(function() {
-                window.location.replace("index.php");
-            });
-            </script>
+
             <?php
 
         } catch(PDOException $e) {

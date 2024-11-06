@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $type = htmlspecialchars(filter_input(INPUT_POST, 'type', FILTER_DEFAULT), ENT_QUOTES, 'UTF-8');
 
     // Prepare SQL statement with placeholders
-    $sql = "UPDATE faculty_licenseCertification SET certificationLicense = :title, type = :type WHERE faculty_uid = :faculty_id AND id = :osid";
+    $sql = "UPDATE faculty_licensecertification SET certificationLicense = :title, type = :type WHERE faculty_uid = :faculty_id AND id = :osid";
     $stmt = $conn->prepare($sql);
 
     // Bind parameters to prevent SQL injection
