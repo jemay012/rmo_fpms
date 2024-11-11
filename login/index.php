@@ -4,15 +4,17 @@ header("Content-Security-Policy: script-src 'self'");
 
 session_start();
 
+if (isset($_SESSION['admin'])) {
+    header("Location: /rmo_fpms/admin_dashboard/");
+    exit; 
+}
+
 if (isset($_SESSION['faculty_uid'])) {
     header("Location: /rmo_fpms/user/");
     exit; 
 }
 
-if (isset($_SESSION['admin'])) {
-    header("Location: /rmo_fpms/admin_dashboard/");
-    exit; 
-}
+
 
 $folderLevel ='one';
 $setDirectory='';

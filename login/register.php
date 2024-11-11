@@ -51,7 +51,7 @@ input::placeholder {
 							<div class="login-title">
 								<h2 class="text-center" style="color:#f5ab29">Registration</h2>
 							</div>
-							<form id="registrationForm" action="toRegister.php" method="POST">
+							<form id="registrationForm" action="toRegisterwithVerification.php" method="POST">
 								<div class="row">
 
 								<div class="input-group custom col-6">

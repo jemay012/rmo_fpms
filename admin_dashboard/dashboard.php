@@ -1,4 +1,5 @@
-<?php session_start();
+<?php 
+session_start();
 if (!isset($_SESSION['admin'])) {
     header("Location:../login/"); // Redirect to login if not authenticated
     exit();
@@ -159,7 +160,7 @@ if (!isset($_SESSION['admin'])) {
 						<div class="d-flex flex-wrap">
 							<div class="widget-data">
 								<div class="weight-700 font-24 text-dark">
-									<?php echo $dashboardData->getTotalCount('faculty_publications_journalArticles');?>
+									<?php echo $dashboardData->getTotalCount('faculty_publications_journalarticles');?>
 								</div>
 								<div class="font-14 text-secondary weight-500">Journal Articles</div>
 							</div>

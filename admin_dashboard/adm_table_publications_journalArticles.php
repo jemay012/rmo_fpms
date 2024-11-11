@@ -200,7 +200,7 @@ include $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/admin_dashboard/class/class.php";
 
 
 											$table = new FacultyTable($conn); 
-											$table->displayTable('faculty_publications_journalArticles');
+											$table->displayTable('faculty_publications_journalarticles');
 											?>
 											
 										</tbody>

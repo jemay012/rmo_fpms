@@ -21,6 +21,8 @@ if (isset($_GET['id'])) {
         // Execute the query
         $stmt->execute();
 
+        
+
         // Check if the token exists
         if ($stmt->rowCount() > 0) {
             // User found, now update the account verification status

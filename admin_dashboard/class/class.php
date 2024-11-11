@@ -54,7 +54,7 @@ class FacultyTable {
         $results = $this->fetchTable($tableName);
         
       switch($tableName){
-        case 'faculty_publications_journalArticles':
+        case 'faculty_publications_journalarticles':
         if ($results) {
             foreach ($results as $row) {
                 echo '

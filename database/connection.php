@@ -3,9 +3,9 @@
 $servername = "localhost";
 $username = "root";
 $password = "";
-$dbname = "fpms"
-*/
+$dbname = "fpms";
 
+*/
 $servername = "127.0.0.1:3306";
 $username = "u362019225_root";
 $password = "Profile@2024";
