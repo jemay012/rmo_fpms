@@ -2,12 +2,23 @@
 session_start();
 
 if(!isset($_GET['id'])){
-    $faculty_uid = $_SESSION['faculty_uid'];
-}
-else{
+    if(empty($_SESSION['facuilty_uid'])){
+       //redirect to somehting 
    
-    $faculty_uid = $_GET['id'];
-}
+
+            // Redirect to the 'login' folder
+            header("Location: /rmo_fpms/error/");
+
+            // Ensure the script stops executing after the redirect
+            exit;
+    }
+    else{
+        $faculty_uid = $_SESSION['faculty_uid'];
+    }
+    
+    }else{
+        $faculty_uid = $_GET['id'];
+    }
 
 
 require 'vendor/autoload.php';

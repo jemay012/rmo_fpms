@@ -14,18 +14,40 @@ if (isset($_GET['id'])) {
     try {
         // Create a PDO instance and prepare the query
         $stmt = $conn->prepare($sql);
-        
-        // Bind the token parameter
         $stmt->bindParam(':token', $token, PDO::PARAM_STR);
-        
-        // Execute the query
         $stmt->execute();
 
         
-
         // Check if the token exists
         if ($stmt->rowCount() > 0) {
             // User found, now update the account verification status
+            $row = $stmt->fetch(PDO::FETCH_ASSOC); // fetch a single row as an associative array
+            if($row['isAccount_verified'] == 'Yes'){
+                echo '
+            
+                <script>
+                Swal.fire({
+                    title: "Error!",
+                    text: "Your account already verified!",
+                    icon: "error",
+                    confirmButtonText: "Click here to login",
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    showCancelButton: false,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "<a href=\'https://gold-armadillo-984630.hostingersite.com/rmo_fpms/login/\' target=\'_blank\'>Click here to login</a>",
+                    didOpen: () => {
+                        Swal.getConfirmButton().onclick = () => {
+                            window.location.href = "https://gold-armadillo-984630.hostingersite.com/rmo_fpms/login/"; // Redirect to login page
+                        };
+                    }
+                });
+                </script>';
+                exit;
+
+            }
+            else
             $updateSql = "UPDATE faculty_users SET isAccount_verified = 'Yes' WHERE unique_token = :token";
 
             // Prepare the update query

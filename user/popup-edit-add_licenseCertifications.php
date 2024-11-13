@@ -1,53 +1,60 @@
 <?php
 session_start();
 if (!isset($_SESSION['faculty_uid'])) {
-    header("Location: /rmo_fpms/login/");
-    exit; 
+  header("Location: /rmo_fpms/login/");
+  exit; 
 }
 
 if (isset($_SESSION['admin'])) {
-    header("Location: /rmo_fpms/admin_dashboard/");
-    exit; 
+  header("Location: /rmo_fpms/admin_dashboard/");
+  exit; 
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Course Management</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        body {
-            background-color: #f4f7fa;
-        }
-        .modal-footer {
-            justify-content: space-between;
-        }
-        .toast {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1050;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f4f7fa;
+    }
+    .card {
+      margin-bottom: 20px;
+    }
+    .modal-footer {
+      justify-content: space-between;
+    }
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1050;
+    }
+  </style>
 </head>
 <body>
-
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <div class="container">
-        <a class="navbar-brand" href="#">Academic Background / License/Certification</a>
-    </div>
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Academic Background / License/Certification</a>
+  </div>
 </nav>
 
-<div class="container mt-1">
-    <button type="button" class="btn btn-primary mb-4" data-toggle="modal" data-target="#courseModal">
-        <i class="fas fa-plus"></i> Add License/Certification
-    </button>
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="fw-bold mb-0">License/Certification Records</h5>
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#courseModal">
+        <i class="bi bi-plus-lg"></i> Add License/Certification
+      </button>
+    </div>
 
-    <div class="modal fade" id="courseModal" tabindex="-1" aria-labelledby="courseModalLabel" aria-hidden="true">
+    <div class="card-body">
+      <!-- Modal -->
+      <div class="modal fade" id="courseModal" tabindex="-1" aria-labelledby="courseModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -78,56 +85,62 @@ if (isset($_SESSION['admin'])) {
         </div>
     </div>
 
-    <div class="card">
-        <div class="card-body">
-            <h5 class="card-title">Licenses/Certifications</h5>
-            <div class="row">
-                <?php
-                require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
-                $sql = "SELECT * FROM faculty_licensecertification WHERE faculty_uid = :faculty_uid";
-                $stmt = $conn->prepare($sql);
-                $stmt->bindParam(':faculty_uid', $_SESSION['faculty_uid']);
-                $stmt->execute();
-                $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+      <!-- Degree Table -->
+      <?php
+      require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+      $sql = "SELECT * FROM faculty_licensecertification WHERE faculty_uid = :faculty_uid";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindParam(':faculty_uid', $_SESSION['faculty_uid']);
+      $stmt->execute();
+      $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                if (count($results) > 0) {
-                    foreach ($results as $row) {
-                        echo '<div class="col-md-4 mb-3">
-                                <div class="border rounded p-3">
-                                    <h6 class="card-subtitle mb-2 text-muted">' . htmlspecialchars($row['certificationLicense']) . '</h6>
-                                    <p class="card-text">Type: ' . htmlspecialchars($row['type']) . '</p>
-                                    <a href="modal/licenseCertifications/edit_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['id']) . '" class="btn btn-warning btn-sm">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </a>
-                                    <a href="modal/licenseCertifications/delete_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['id']) . '" class="btn btn-danger btn-sm">
-                                        <i class="fas fa-trash"></i> Delete
-                                    </a>
-                                </div>
-                            </div>';
-                    }
-                } else {
-                    echo '<div class="col-12 alert alert-info" style="margin: 0; padding: 10px;">No courses available.</div>';
-                }
-                ?>
-            </div>
-        </div>
+      if (count($results) > 0) {
+          echo '<div class="table-responsive">';
+          echo '<table class="table table-hover align-middle">';
+          echo '<thead class="table-light">
+                  <tr>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th class="text-center">Actions</th>
+                  </tr>
+                </thead>';
+          echo '<tbody>';
+          foreach ($results as $row) {
+              echo '<tr>
+                      <td>' . htmlspecialchars($row['certificationLicense']) . '</td>
+                      <td>' . htmlspecialchars($row['type']) . '</td>
+                      <td class="text-center">
+                         <a href="modal/licenseCertifications/edit_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['id']) . '" class="btn btn-warning btn-sm">Edit</a>
+                       <a href="modal/licenseCertifications/delete_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['id']) . '" class="btn btn-danger btn-sm" );">Delete</a>
+                      </td>
+                    </tr>';
+          }
+          echo '</tbody></table>';
+          echo '</div>';
+      } else {
+          echo '<div class="alert alert-info text-center mb-0">No records available.</div>';
+      }
+      ?>
     </div>
 
-    <div class="alert alert-info mt-4 p-1" role="alert">
-        Note: Close this window to refresh the page and take effect.
+    <div class="card-footer text-center">
+      <small>Note: Close this window to refresh the page and take effect.</small>
     </div>
-    <div class="modal-footer">
-        <button type="button" class="btn btn-primary" id="closeButton">Done</button>
-    </div>
+  </div>
 </div>
 
 <script>
-    document.getElementById('closeButton').addEventListener('click', function() {
-        window.close(); // Attempt to close the current window
-    });
+  document.getElementById('closeButton').addEventListener('click', function() {
+      window.close(); // Attempt to close the current window
+  });
 </script>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.5.0/font/bootstrap-icons.min.css" rel="stylesheet">
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
+<?php $conn = null; ?>

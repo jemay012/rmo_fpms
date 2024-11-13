@@ -7,7 +7,7 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #f8d7da;
+            background-color: #fff;
             color: #721c24;
             text-align: center;
             padding: 50px;
@@ -27,6 +27,6 @@
 <body>
     <h1>Error - Access Denied</h1>
     <p>You do not have permission to access this directory.</p>
-    <p>Please return to the <a href="/rmo_fpms/home.php">home page</a>.</p>
+    <p>Please return to the <a href="/rmo_fpms/">home page</a>.</p>
 </body>
 </html>

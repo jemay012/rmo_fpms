@@ -37,19 +37,24 @@ if (isset($_SESSION['admin'])) {
   </style>
 </head>
 <body>
-
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
   <div class="container">
-    <a class="navbar-brand" href="#">Academic Background / Master's Degree</a>
+    <a class="navbar-brand fw-bold" href="#">Academic Background / Doctorate Degree</a>
   </div>
 </nav>
 
-<div class="container mt-1">
-  <button type="button" class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#courseModal">
-    Add Master's Degree
-  </button>
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="fw-bold mb-0">Master's Degree Records</h5>
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#courseModal">
+        <i class="bi bi-plus-lg"></i> Add Master's Degree
+      </button>
+    </div>
 
-  <div class="modal fade" id="courseModal" tabindex="-1" aria-labelledby="courseModalLabel" aria-hidden="true">
+    <div class="card-body">
+      <!-- Modal -->
+      <div class="modal fade" id="courseModal" tabindex="-1" aria-labelledby="courseModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header">
@@ -76,55 +81,62 @@ if (isset($_SESSION['admin'])) {
     </div>
   </div>
 
-  <h6 class="mt-2">Masters Degree</h6>
-  <div class="row">
-    <?php
-    require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
-    $sql = "SELECT * FROM faculty_academicbackground_masters WHERE faculty_uid = :faculty_uid";
-    $stmt = $conn->prepare($sql);
-    $stmt->bindParam(':faculty_uid', $_SESSION['faculty_uid']);
-    $stmt->execute();
-    $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+      <!-- Degree Table -->
+      <?php
+      require $_SERVER['DOCUMENT_ROOT']."/rmo_fpms/database/connection.php";
+      $sql = "SELECT * FROM faculty_academicbackground_masters WHERE faculty_uid = :faculty_uid";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindParam(':faculty_uid', $_SESSION['faculty_uid']);
+      $stmt->execute();
+      $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    if (count($results) > 0) {
-      echo '<table class="table table-striped">';
-      echo '<thead>
-              <tr>
-                <th>Course Title</th>
-                <th>University Name</th>
-                <th>Actions</th>
-              </tr>
-            </thead>';
-      echo '<tbody>';
-      foreach ($results as $row) {
-          echo '<tr>
-                  <td>' . htmlspecialchars($row['title_of_degree_course']) . '</td>
-                  <td>' . htmlspecialchars($row['university_name']) . '</td>
-                  <td>
-                    <a href="modal/masters/edit_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['id']) . '" class="btn btn-warning btn-sm">Edit</a>
-                    <a href="modal/masters/delete_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['id']) . '" class="btn btn-danger btn-sm" );">Delete</a>
-                  </td>
-                </tr>';
+      if (count($results) > 0) {
+          echo '<div class="table-responsive">';
+          echo '<table class="table table-hover align-middle">';
+          echo '<thead class="table-light">
+                  <tr>
+                    <th>Course Title</th>
+                    <th>University Name</th>
+                    <th class="text-center">Actions</th>
+                  </tr>
+                </thead>';
+          echo '<tbody>';
+          foreach ($results as $row) {
+              echo '<tr>
+                      <td>' . htmlspecialchars($row['title_of_degree_course']) . '</td>
+                      <td>' . htmlspecialchars($row['university_name']) . '</td>
+                      <td class="text-center">
+                         <a href="modal/masters/edit_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['id']) . '" class="btn btn-warning btn-sm">Edit</a>
+                       <a href="modal/masters/delete_course.php?id=' . htmlspecialchars($row['faculty_uid']) . '&osid=' . htmlspecialchars($row['id']) . '" class="btn btn-danger btn-sm" );">Delete</a>
+                      </td>
+                    </tr>';
+          }
+          echo '</tbody></table>';
+          echo '</div>';
+      } else {
+          echo '<div class="alert alert-info text-center mb-0">No doctorate degree records available.</div>';
       }
-      echo '</tbody></table>';
-  } else {
-      echo '<div class="col-6 alert alert-info" style="display: inline-block; max-width: 300px; margin: 0; padding: 10px;">No courses available.</div>';
-  }
-    ?>
+      ?>
+    </div>
+
+    <div class="card-footer text-center">
+      <small>Note: Close this window to refresh the page and take effect.</small>
+    </div>
   </div>
-  <div class="alert alert-info mt-4 p-1" role="alert">
-    Note: Close this window to refresh the page and take effect.
-  </div>
-      <div class="modal-footer">
-      <button type="submit" class="btn btn-primary" id="closeButton">Done</button>
-<script>
-    document.getElementById('closeButton').addEventListener('click', function() {
-        window.close(); // Attempt to close the current window
-    });
-</script>
-            </div>
 </div>
+
+<script>
+  document.getElementById('closeButton').addEventListener('click', function() {
+      window.close(); // Attempt to close the current window
+  });
+</script>
+
+<!-- Bootstrap Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.5.0/font/bootstrap-icons.min.css" rel="stylesheet">
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
+<?php $conn = null; ?>
