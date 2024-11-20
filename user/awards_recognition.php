@@ -258,19 +258,19 @@ Faculty Profile Management System 2024
                         <div class="form-group">
                             <label>Type (check one)</label>
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="awardType" id="localRegional" value="localRegional">
+                                <input class="form-check-input" type="radio" name="awardType" id="localRegional" value="Local/Regional">
                                 <label class="form-check-label" for="localRegional">
                                     Local/Regional
                                 </label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="awardType" id="national" value="national">
+                                <input class="form-check-input" type="radio" name="awardType" id="national" value="National">
                                 <label class="form-check-label" for="national">
                                     National
                                 </label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="awardType" id="international" value="international">
+                                <input class="form-check-input" type="radio" name="awardType" id="international" value="International">
                                 <label class="form-check-label" for="international">
                                     International
                                 </label>
@@ -316,19 +316,19 @@ Faculty Profile Management System 2024
                     <div class="form-group">
                         <label>Type (check one)</label>
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="editAwardType" id="editLocalRegional" value="localRegional">
+                            <input class="form-check-input" type="radio" name="editAwardType" id="editLocalRegional" value="Local/Regional">
                             <label class="form-check-label" for="editLocalRegional">
                                 Local/Regional
                             </label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="editAwardType" id="editNational" value="national">
+                            <input class="form-check-input" type="radio" name="editAwardType" id="editNational" value="National">
                             <label class="form-check-label" for="editNational">
                                 National
                             </label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="editAwardType" id="editInternational" value="international">
+                            <input class="form-check-input" type="radio" name="editAwardType" id="editInternational" value="International">
                             <label class="form-check-label" for="editInternational">
                                 International
                             </label>
